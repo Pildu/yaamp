@@ -83,9 +83,11 @@ yarn build:src && yarn electron
 
 | Команда | Что собирает |
 |---|---|
-| `yarn pack:mac` | `.pkg` для macOS, x64 и arm64 |
+| `yarn pack:mac` | `.pkg` и `.zip` для macOS, x64 и arm64 |
 | `yarn pack:win` | веб-установщик для Windows x64 |
 | `yarn pack:linux` | AppImage и `.deb` для Linux x64 |
+
+Все три собираются и на Mac, wine и Docker не нужны. Перед `pack:win` и `pack:linux` выполните `yarn build`.
 
 При первом запуске откроется окно входа в Яндекс. Токен и настройки хранятся в папке данных приложения (на macOS — `~/Library/Application Support/yaamp`).
 
