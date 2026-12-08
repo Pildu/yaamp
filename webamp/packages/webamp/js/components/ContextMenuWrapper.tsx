@@ -83,22 +83,36 @@ export default function ContextMenuWraper({
     }
 
     const adjustMenu = () => {
-      const menuEl = document.querySelector(
+      const menuEl = document.querySelector<HTMLElement>(
         "#webamp-context-menu .context-menu"
       );
       if (!menuEl) {
         return;
       }
 
-      window.updateElectronWindowBounds?.();
-
-      const menuRect = menuEl.getBoundingClientRect();
       const area = window.getContextMenuArea?.() ?? {
         left: 0,
         top: 0,
         right: document.documentElement.clientWidth,
         bottom: document.documentElement.clientHeight,
       };
+
+      // Меню выше доступной области экрана (крупный масштаб интерфейса или
+      // окно низко на экране) уменьшаем целиком, вместе с подменю: иначе его
+      // низ уходит за край экрана (#60). offsetHeight не зависит от transform.
+      const naturalHeight = menuEl.offsetHeight;
+      const available = area.bottom - area.top;
+      const scale =
+        naturalHeight > available && available > 0
+          ? available / naturalHeight
+          : 1;
+      menuEl.style.transformOrigin = "0 0";
+      menuEl.style.transform = scale < 1 ? `scale(${scale})` : "";
+
+      window.updateElectronWindowBounds?.();
+
+      // Размеры с учётом уменьшения.
+      const menuRect = menuEl.getBoundingClientRect();
       const { x: clickX, y: clickY } = openPosition;
       const nextX = placeMenu(clickX, menuRect.width, area.left, area.right);
       const nextY = placeMenu(clickY, menuRect.height, area.top, area.bottom);

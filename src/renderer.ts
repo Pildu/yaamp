@@ -89,10 +89,35 @@ ipcRenderer.on('lockWindow', () => {
   }
 });
 
+// Сохраняет видимость окон при любом её изменении: кнопки EQ/PL, крестики
+// окон, контекстное меню, хоткеи. Раньше часть этих путей состояние не
+// сохраняла, и закрытые окна открывались снова после перезапуска (#82).
+function persistWindowVisibility() {
+  const getOpenWindows = () => {
+    const genWindows = webamp.store.getState().windows.genWindows;
+    return Object.fromEntries(
+      Object.entries(genWindows).map(([windowId, w]: [string, any]) => [windowId, !!w.open])
+    );
+  };
+
+  let lastOpen = getOpenWindows();
+  webamp.store.subscribe(() => {
+    const open = getOpenWindows();
+    for (const [windowId, visible] of Object.entries(open)) {
+      if (lastOpen[windowId] !== visible) {
+        ipcRenderer.invoke('saveWindowState', { windowId, visible });
+      }
+    }
+    lastOpen = open;
+  });
+}
+
 webamp.renderWhenReady(document.getElementById('app')).then(() => {
   // Раскладку восстанавливаем первой: ошибка в интеграциях с ОС (превью,
   // кнопки панели задач) не должна оставлять окна в раскладке по умолчанию.
-  restoreSavedLayout();
+  // Подписку на видимость ставим после восстановления, чтобы раскладка по
+  // умолчанию не перезаписала сохранённую.
+  restoreSavedLayout().then(persistWindowVisibility);
   try {
     window.webampRendered();
   } catch (error) {

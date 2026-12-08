@@ -35719,7 +35719,7 @@ const sprites = {
     height: 9
   }]
   /*
-    We don't currently support the Media Library, so there are disabled
+   We don't currently support the Media Library, so there are disabled
   GENEX: [
     {
       name: "GENEX_BUTTON_BACKGROUND_LEFT_UNPRESSED",
@@ -38644,19 +38644,30 @@ function ContextMenuWraper(_ref) {
       return;
     }
     const adjustMenu = () => {
-      var _window$updateElectro2, _window2, _window$getContextMen, _window$getContextMen2, _window3;
+      var _window$getContextMen, _window$getContextMen2, _window2, _window$updateElectro2, _window3;
       const menuEl = document.querySelector("#webamp-context-menu .context-menu");
       if (!menuEl) {
         return;
       }
-      (_window$updateElectro2 = (_window2 = window).updateElectronWindowBounds) === null || _window$updateElectro2 === void 0 ? void 0 : _window$updateElectro2.call(_window2);
-      const menuRect = menuEl.getBoundingClientRect();
-      const area = (_window$getContextMen = (_window$getContextMen2 = (_window3 = window).getContextMenuArea) === null || _window$getContextMen2 === void 0 ? void 0 : _window$getContextMen2.call(_window3)) !== null && _window$getContextMen !== void 0 ? _window$getContextMen : {
+      const area = (_window$getContextMen = (_window$getContextMen2 = (_window2 = window).getContextMenuArea) === null || _window$getContextMen2 === void 0 ? void 0 : _window$getContextMen2.call(_window2)) !== null && _window$getContextMen !== void 0 ? _window$getContextMen : {
         left: 0,
         top: 0,
         right: document.documentElement.clientWidth,
         bottom: document.documentElement.clientHeight
       };
+
+      // Меню выше доступной области экрана (крупный масштаб интерфейса или
+      // окно низко на экране) уменьшаем целиком, вместе с подменю: иначе его
+      // низ уходит за край экрана (#60). offsetHeight не зависит от transform.
+      const naturalHeight = menuEl.offsetHeight;
+      const available = area.bottom - area.top;
+      const scale = naturalHeight > available && available > 0 ? available / naturalHeight : 1;
+      menuEl.style.transformOrigin = "0 0";
+      menuEl.style.transform = scale < 1 ? `scale(${scale})` : "";
+      (_window$updateElectro2 = (_window3 = window).updateElectronWindowBounds) === null || _window$updateElectro2 === void 0 ? void 0 : _window$updateElectro2.call(_window3);
+
+      // Размеры с учётом уменьшения.
+      const menuRect = menuEl.getBoundingClientRect();
       const {
         x: clickX,
         y: clickY

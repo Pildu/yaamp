@@ -7,8 +7,8 @@
     "main": false
   },
   "scripts": {
-    "copy": "xcopy bundled dist /e /Y && xcopy res dist /e /Y",
-    "clean": "rmdir /s /q node_modules && del /f yarn.lock && yarn cache clean && yarn install",
+    "copy": "node scripts/copy.js",
+    "clean": "node scripts/clean.js node_modules && yarn cache clean && yarn install",
     "clean:build": "node scripts/clean.js dist artifacts",
     "clean:dist": "node scripts/clean.js dist",
     "build": "yarn run clean:dist && yarn run build:webamp && yarn run copy && yarn build:src",
@@ -16,12 +16,12 @@
     "build:src": "npx parcel build --no-source-maps --public-url ./ ./src/index.html",
     "watch": "npx parcel watch --public-url ./ --hmr-hostname 127.0.0.1 --hmr-port 54439 ./src/index.html",
     "test": "jest",
-    "electron": "./node_modules/.bin/electron .",
+    "electron": "electron .",
     "start": "yarn run build && electron .",
     "prepack:win": "yarn run clean:build && yarn run build",
     "pack:win": "electron-builder build -w --x64 --config.win.signAndEditExecutable=false",
     "pack:linux": "electron-builder build -l --x64 --config.npmRebuild=false",
-    "pack:mac": "electron-builder build -m --x64",
+    "pack:mac": "electron-builder build -m --x64 --arm64",
     "pack": "yarn run pack:win && yarn run pack:linux && yarn run pack:mac",
     "dist": "yarn run build && build --x64",
     "deploy-webamp": "yarn run build:webamp"

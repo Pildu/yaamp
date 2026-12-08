@@ -176,11 +176,18 @@ function updateElectronWindowBounds() {
   const contextMenu = document.getElementById('webamp-context-menu');
   if (contextMenu) {
     const menuEl = contextMenu.querySelector('.context-menu');
+    // Меню может быть уменьшено через transform (см. ContextMenuWrapper):
+    // getBoundingClientRect возвращает видимые размеры, а style.top подменю
+    // задаётся в неуменьшенных пикселях.
+    let menuScale = 1;
     if (menuEl) {
       const menuRect = menuEl.getBoundingClientRect();
       if (menuRect.width > 0 && menuRect.height > 0) {
         maxRight = Math.max(maxRight, menuRect.right);
         maxBottom = Math.max(maxBottom, menuRect.bottom);
+        if (menuEl.offsetHeight > 0) {
+          menuScale = menuRect.height / menuEl.offsetHeight;
+        }
       }
     }
 
@@ -199,17 +206,18 @@ function updateElectronWindowBounds() {
       parentEl.classList.toggle("submenu-left", !fitsRight && fitsLeft);
 
       // Сдвиг вверх, чтобы подменю не уходило за нижний край экрана.
+      // naturalTop хранится в неуменьшенных пикселях, расчёт — в видимых.
       if (submenu.dataset.naturalTop === undefined) {
         submenu.style.top = "";
         submenuRect = submenu.getBoundingClientRect();
-        submenu.dataset.naturalTop = String(submenuRect.top - parentRect.top);
+        submenu.dataset.naturalTop = String((submenuRect.top - parentRect.top) / menuScale);
       }
-      const naturalTop = Number(submenu.dataset.naturalTop);
+      const naturalTop = Number(submenu.dataset.naturalTop) * menuScale;
       const top = Math.max(
         area.top - parentRect.top,
         Math.min(naturalTop, area.bottom - submenuRect.height - parentRect.top)
       );
-      submenu.style.top = `${top}px`;
+      submenu.style.top = `${top / menuScale}px`;
 
       submenuRect = submenu.getBoundingClientRect();
       if (submenuRect.width > 0 && submenuRect.height > 0) {
