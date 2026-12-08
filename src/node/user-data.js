@@ -50,7 +50,7 @@ const getEQFromFile = async () => {
 
 const getSettingsFromFile = async () => {
   try {
-    const result = await readFile(settingsPath, 'binary');
+    const result = await readFile(settingsPath, 'utf8');
     const parsed = JSON.parse(result);
     settingsData = {
       ...settingsData,

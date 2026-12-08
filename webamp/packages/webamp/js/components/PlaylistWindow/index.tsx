@@ -17,6 +17,7 @@ import ListMenu from "./ListMenu";
 import PlaylistResizeTarget from "./PlaylistResizeTarget";
 import PlaylistActionArea from "./PlaylistActionArea";
 import TrackList from "./TrackList";
+import PlaylistSourceHeader from "./PlaylistSourceHeader";
 import PlaylistScrollBar from "./PlaylistScrollBar";
 
 import "../../../css/playlist-window.css";
@@ -41,6 +42,7 @@ function PlaylistWindow({ analyser }: Props) {
   const maxTrackIndex = useTypedSelector(_maxTrackIndex);
   const skinPlaylistStyle = useTypedSelector(Selectors.getSkinPlaylistStyle);
   const getWindowPixelSize = useTypedSelector(Selectors.getWindowPixelSize);
+  const hasSource = Boolean(useTypedSelector(Selectors.getPlaylistSource));
 
   const selected = selectedWindow === WINDOWS.PLAYLIST;
   const playlistShade = Boolean(getWindowShade(WINDOWS.PLAYLIST));
@@ -65,13 +67,14 @@ function PlaylistWindow({ analyser }: Props) {
     ) => {
       const top = e.clientY - targetCoords.y;
       const atIndex = clamp(
-        offset + Math.round((top - 23) / TRACK_HEIGHT),
+        offset +
+          Math.round((top - 23 - (hasSource ? TRACK_HEIGHT : 0)) / TRACK_HEIGHT),
         0,
         maxTrackIndex + 1
       );
       loadMedia(e, LOAD_STYLE.NONE, atIndex);
     },
-    [loadMedia, maxTrackIndex, offset]
+    [loadMedia, maxTrackIndex, offset, hasSource]
   );
 
   if (playlistShade) {
@@ -120,7 +123,12 @@ function PlaylistWindow({ analyser }: Props) {
         </div>
         <div className="playlist-middle draggable">
           <div className="playlist-middle-left draggable" />
-          <div className="playlist-middle-center">
+          <div
+            className={classnames("playlist-middle-center", {
+              "with-source": hasSource,
+            })}
+          >
+            <PlaylistSourceHeader />
             <TrackList />
           </div>
           <div className="playlist-middle-right draggable">

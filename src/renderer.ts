@@ -7,6 +7,7 @@ import {
   normalizeWindowPositions,
 } from './yaamp-layout';
 import { setupMediaSession } from './media-session';
+import { setupPlaySource } from './play-source';
 
 const { ipcRenderer } = window.require('electron');
 
@@ -175,51 +176,7 @@ ipcRenderer.invoke('getEq').then((rs: any) => {
   }
 });
 
-ipcRenderer.invoke('getLikedTracks').then((rs: any) => {
-  rs.result.forEach((element: any) => {
-    let artist: any[] = [];
-
-    if (element) {
-      element.artists.forEach((a: any) => {
-        artist.push(a.name);
-      });
-
-      if (element.durationMs) {
-        webamp.appendTracks([{ metaData: {artist: artist.join(', '), title: element.title}, url: element.id, duration: Math.floor(element.durationMs / 1000) }]);
-      }
-    }
-  });
-
-  webamp.appendTracks(trackList);
-});
-
-// Добавляет треки Яндекс Музыки в конец плейлиста, пропуская те,
-// что уже в нём есть.
-function appendYandexTracks(data: any[]) {
-  const state = webamp.store.getState();
-  const existingIds = new Set(
-    state.playlist.trackOrder.map((id: number) => state.tracks[id]?.url)
-  );
-
-  data.forEach((element: any) => {
-    if (!element?.durationMs || existingIds.has(String(element.id))) {
-      return;
-    }
-
-    const artist = element.artists.map((a: any) => a.name);
-    webamp.appendTracks([{ metaData: {artist: artist.join(', '), title: element.title}, url: element.id, duration: Math.floor(element.durationMs / 1000) }]);
-    existingIds.add(String(element.id));
-  });
-}
-
-ipcRenderer.on("setTracks", (event:any, data: any) => {
-  webamp.setTracksToPlay([]);
-  appendYandexTracks(data);
-});
-
-ipcRenderer.on("appendTracks", (event:any, data: any) => {
-  appendYandexTracks(data);
-});
+setupPlaySource(webamp);
 
 ipcRenderer.on("setLoader", (event:any) => {
   const el = document.createElement('div');

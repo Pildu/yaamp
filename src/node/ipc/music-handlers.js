@@ -5,6 +5,8 @@ const playbackState = require('../playback-state');
 const userData = require('../user-data');
 const history = require('../history');
 const { rpc, sessionId } = require('../discord');
+const { createPlaySources } = require('../play-sources');
+const { normalizeRotorSeeds } = require('yandex-music-client/rotorSession');
 
 const DEFAULT_WHEEL_SEEDS = ['user:onyourwave'];
 const RADIO_FROM = 'web-main-rup-radio-main';
@@ -30,21 +32,28 @@ function handle(channel, fn, errorMessage = API_ERROR_MESSAGE) {
   });
 }
 
-// Растёт при каждой замене плейлиста; по нему фоновая догрузка радио
-// понимает, что пользователь уже переключился на другой плейлист.
-let playlistGeneration = 0;
-
-function replaceTracks(tracks) {
-  playlistGeneration++;
-  sendToRenderer('setTracks', tracks);
-}
-
 function logError(context) {
   return (error) => console.error(`[${context}]`, error);
 }
 
 function registerMusicHandlers(client) {
   const { accountData } = playbackState;
+  const sources = createPlaySources({ client, accountData, userData, sendToRenderer });
+
+  // Сменить источник плейлиста; nowPlaylist нужен меню («Рекомендации по
+  // плейлисту»), он заполнен только для плейлистов.
+  const playSource = (source) => {
+    playbackState.nowPlaylist = source.type === 'playlist'
+      ? { uid: source.uid, kind: source.kind, title: source.title }
+      : [];
+    return sources.play(source);
+  };
+
+  handle('restoreSource', async () => sources.restore());
+  handle('waveMore', async () => sources.loadMore());
+  handle('waveFeedback', async (event, { type, trackId, totalPlayedSeconds }) => {
+    sources.sendFeedback(type, trackId, totalPlayedSeconds != null ? { totalPlayedSeconds } : {});
+  });
 
   handle('getLikedTracks', async () => {
     playbackState.nowPlaylist = [];
@@ -151,37 +160,15 @@ function registerMusicHandlers(client) {
   });
 
   handle('setWave', async (event, data) => {
-    playbackState.nowPlaylist = [];
-
     if (data.seeds) {
       saveWheelSeeds(data.seeds);
     }
-
-    sendToRenderer('setLoader');
-
-    const { tracks } = await client.rotor.getRotorSessionTracksBySeed(data, 10);
-
-    replaceTracks(tracks);
-    sendToRenderer('hideLoader');
-
+    await playSource({ type: 'wave', seeds: normalizeRotorSeeds(data), title: data.name });
     return true;
   });
 
   handle('setPlaylist', async (event, data) => {
-    await client.playlists.getPlaylistById(data.uid, data.kind).then(async (playlistData) => {
-      playbackState.nowPlaylist = {
-        uid: playlistData.result.uid,
-        kind: playlistData.result.kind,
-        title: playlistData.result.title,
-      };
-
-      const trackIds = playlistData.result.tracks.map((element) => element.id);
-
-      await client.tracks.getTracks({ 'track-ids': trackIds }).then((tracksData) => {
-        replaceTracks(tracksData.result);
-      });
-    });
-
+    await playSource({ type: 'playlist', uid: data.uid, kind: data.kind, title: data.title });
     return true;
   });
 
@@ -198,16 +185,7 @@ function registerMusicHandlers(client) {
   });
 
   handle('setArtist', async (event, data) => {
-    sendToRenderer('setLoader');
-
-    try {
-      const artistData = await client.artists.getPopularTracks(data.id);
-      const tracksData = await client.tracks.getTracks({ 'track-ids': artistData.result.tracks });
-      replaceTracks(tracksData.result);
-    } finally {
-      sendToRenderer('hideLoader');
-    }
-
+    await playSource({ type: 'artist', id: data.id, title: data.title });
     return true;
   });
 
@@ -236,16 +214,7 @@ function registerMusicHandlers(client) {
   });
 
   handle('setAlbum', async (event, data) => {
-    playbackState.nowPlaylist = [];
-
-    await client.albums.getAlbumsWithTracks(data.id).then(async (albumData) => {
-      const trackIds = albumData.result.volumes[0].map((element) => element.id);
-
-      await client.tracks.getTracks({ 'track-ids': trackIds }).then((tracksData) => {
-        replaceTracks(tracksData.result);
-      });
-    });
-
+    await playSource({ type: 'album', id: data.id });
     return true;
   });
 
@@ -264,71 +233,19 @@ function registerMusicHandlers(client) {
     return stations;
   });
 
-  // Треки станции приходят порциями, и каждая следующая зависит от последнего
-  // трека предыдущей. Первую порцию показываем сразу, остальные дописываем
-  // в конец плейлиста по мере загрузки.
-  const loadRadioTracks = async (stationId, iterations) => {
-    let lastTrackID = null;
-    let generation = null;
-
-    await client.rotor.sendStationFeedback(
-      stationId,
-      { type: 'radioStarted', from: RADIO_FROM, timestamp: new Date().toISOString() },
-      null,
-    );
-
-    sendToRenderer('setLoader');
-
-    try {
-      for (let i = 0; i < iterations; i++) {
-        const data = await client.rotor.getStationTracks(stationId, true, lastTrackID);
-        const tracks = data.result.sequence.map((element) => element.track);
-        if (tracks.length === 0) break;
-
-        lastTrackID = tracks[tracks.length - 1].id;
-        if (i === 0) {
-          replaceTracks(tracks);
-          generation = playlistGeneration;
-        } else if (generation !== playlistGeneration) {
-          break;
-        } else {
-          sendToRenderer('appendTracks', tracks);
-        }
-
-        if (i === 0) {
-          sendToRenderer('hideLoader');
-        }
-      }
-    } finally {
-      sendToRenderer('hideLoader');
-    }
-  };
-
   handle('setRotor', async (event, data) => {
-    playbackState.nowPlaylist = [];
-    await loadRadioTracks(data.id, 15);
+    await playSource({ type: 'wave', seeds: [data.id], title: data.title });
     return true;
   });
 
   handle('setMywave', async () => {
-    playbackState.nowPlaylist = [];
-    await loadRadioTracks('user:onyourwave', 25);
+    await playSource({ type: 'wave', seeds: ['user:onyourwave'], title: 'Моя волна' });
     return true;
   });
 
   handle('setMyloved', async () => {
-    playbackState.nowPlaylist = [];
-    const likeTrackIDs = [];
-
-    await client.tracks.getLikedTracksIds(client, accountData.uid).then((data) => {
-      data.result.library.tracks.forEach((element) => {
-        likeTrackIDs.push(element.id);
-      });
-    });
-
-    await client.tracks.getTracks({ 'track-ids': likeTrackIDs }).then((data) => {
-      replaceTracks(data.result);
-    });
+    await playSource({ type: 'liked' });
+    return true;
   });
 
   handle('search', async (event, data) => {
@@ -390,29 +307,8 @@ function registerMusicHandlers(client) {
   });
 
   handle('setPlaylistRecomendation', async (event, data) => {
-    const REQUESTS = 25;
-    const CONCURRENCY = 5;
-    const tracks = [];
-
-    sendToRenderer('setLoader');
-
-    try {
-      for (let i = 0; i < REQUESTS; i += CONCURRENCY) {
-        const batch = Array.from({ length: Math.min(CONCURRENCY, REQUESTS - i) }, () =>
-          client.playlists.getRecommendations(data.uid, data.kind)
-        );
-        for (const recData of await Promise.all(batch)) {
-          recData.result.tracks.forEach((element) => {
-            tracks.push(element.id);
-          });
-        }
-      }
-
-      const tracksData = await client.tracks.getTracks({ 'track-ids': [...new Set(tracks)] });
-      replaceTracks(tracksData.result);
-    } finally {
-      sendToRenderer('hideLoader');
-    }
+    await playSource({ type: 'recommendations', uid: data.uid, kind: data.kind, title: data.title && `Рекомендации: ${data.title}` });
+    return true;
   });
 }
 

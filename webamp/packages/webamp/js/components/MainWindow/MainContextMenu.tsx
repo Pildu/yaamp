@@ -109,7 +109,7 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
             ipcRenderer.invoke("openLink", { link: "https://yaamp.ru/" }).then(() => { });
           } } label={data.title} />
           <Node onClick={async () => {
-            ipcRenderer.invoke("setPlaylistRecomendation", { uid: data.uid, kind: data.kind }).then(() => { });
+            ipcRenderer.invoke("setPlaylistRecomendation", { uid: data.uid, kind: data.kind, title: data.title }).then(() => { });
           } } label="Рекомендации по плейлисту" />
         </>
         ) : (
@@ -130,7 +130,7 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
         {lendings.map((result: any) => {
           return (
             <Node onClick={async () => {
-              ipcRenderer.invoke("setPlaylist", {uid: result.data.data.uid, kind: result.data.data.kind }).then(() => {})
+              ipcRenderer.invoke("setPlaylist", {uid: result.data.data.uid, kind: result.data.data.kind, title: result.data.data.title }).then(() => {})
             }} label={result.data.data.title} />
           );
         })}
@@ -181,7 +181,7 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
         {artists.map((artist: any) => {
           return (
             <Node onClick={async () => {
-              ipcRenderer.invoke("setArtist", {id: artist.id }).then(() => {})
+              ipcRenderer.invoke("setArtist", {id: artist.id, title: artist.title }).then(() => {})
             }} label={artist.title} />
           );
         })}
@@ -199,7 +199,7 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
         {rotors.map((rotor: any) => {
           return (
             <Node onClick={async () => {
-              ipcRenderer.invoke("setRotor", {id: rotor.id }).then(() => {})
+              ipcRenderer.invoke("setRotor", {id: rotor.id, title: rotor.title }).then(() => {})
             }} label={rotor.title} />
           );
         })}

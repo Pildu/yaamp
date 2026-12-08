@@ -29966,7 +29966,7 @@ exports.parseAni = parseAni;
 
 /***/ }),
 
-/***/ 8578:
+/***/ 5906:
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -31187,6 +31187,7 @@ const SET_AVAILABLE_SKINS = "SET_AVAILABLE_SKINS";
 const REVERSE_LIST = "REVERSE_LIST";
 const RANDOMIZE_LIST = "RANDOMIZE_LIST";
 const SET_TRACK_ORDER = "SET_TRACK_ORDER";
+const SET_PLAYLIST_SOURCE = "SET_PLAYLIST_SOURCE";
 const PLAY_TRACK = "PLAY_TRACK";
 const BUFFER_TRACK = "BUFFER_TRACK";
 const DRAG_SELECTED = "DRAG_SELECTED";
@@ -31576,7 +31577,8 @@ const defaultPlaylistState = {
   trackOrder: [],
   currentTrack: null,
   lastSelectedIndex: null,
-  selectedTracks: new Set()
+  selectedTracks: new Set(),
+  source: null
 };
 function toggleSetMembership(set, value) {
   if (set.has(value)) {
@@ -31658,6 +31660,10 @@ const playlist = (state = defaultPlaylistState, action) => {
     case RANDOMIZE_LIST:
       return _objectSpread(_objectSpread({}, state), {}, {
         trackOrder: shuffle(state.trackOrder)
+      });
+    case SET_PLAYLIST_SOURCE:
+      return _objectSpread(_objectSpread({}, state), {}, {
+        source: action.source
       });
     case SET_TRACK_ORDER:
       const {
@@ -33273,9 +33279,12 @@ const selectors_getWindowSize = (0,lib/* createSelector */.P1)(getGenWindows, ge
 });
 const getWindowPositions = (0,lib/* createSelector */.P1)(getGenWindows, windows => objectMap(windows, w => w.position));
 const BASE_WINDOW_HEIGHT = 58;
-const getNumberOfVisibleTracks = (0,lib/* createSelector */.P1)(selectors_getWindowSize, getWindowSize_ => {
+const getPlaylistSource = state => state.playlist.source;
+const getNumberOfVisibleTracks = (0,lib/* createSelector */.P1)(selectors_getWindowSize, getPlaylistSource, (getWindowSize_, source) => {
   const playlistSize = getWindowSize_("playlist");
-  return Math.floor((BASE_WINDOW_HEIGHT + WINDOW_RESIZE_SEGMENT_HEIGHT * playlistSize[1]) / TRACK_HEIGHT);
+  // Строка с названием источника занимает место одного трека.
+  const headerRows = source ? 1 : 0;
+  return Math.floor((BASE_WINDOW_HEIGHT + WINDOW_RESIZE_SEGMENT_HEIGHT * playlistSize[1]) / TRACK_HEIGHT) - headerRows;
 });
 const getOverflowTrackCount = (0,lib/* createSelector */.P1)(getTrackCount, getNumberOfVisibleTracks, (trackCount, numberOfVisibleTracks) => Math.max(0, trackCount - numberOfVisibleTracks));
 const _getPlaylistScrollPosition = state => state.display.playlistScrollPosition;
@@ -39189,7 +39198,8 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
         onClick: async () => {
           MainContextMenu_ipcRenderer.invoke("setPlaylistRecomendation", {
             uid: data.uid,
-            kind: data.kind
+            kind: data.kind,
+            title: data.title
           }).then(() => {});
         },
         label: "\u0420\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0438 \u043F\u043E \u043F\u043B\u0435\u0439\u043B\u0438\u0441\u0442\u0443"
@@ -39218,7 +39228,8 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
           onClick: async () => {
             MainContextMenu_ipcRenderer.invoke("setPlaylist", {
               uid: result.data.data.uid,
-              kind: result.data.data.kind
+              kind: result.data.data.kind,
+              title: result.data.data.title
             }).then(() => {});
           },
           label: result.data.data.title
@@ -39289,7 +39300,8 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
         return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
           onClick: async () => {
             MainContextMenu_ipcRenderer.invoke("setArtist", {
-              id: artist.id
+              id: artist.id,
+              title: artist.title
             }).then(() => {});
           },
           label: artist.title
@@ -39313,7 +39325,8 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
         return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
           onClick: async () => {
             MainContextMenu_ipcRenderer.invoke("setRotor", {
-              id: rotor.id
+              id: rotor.id,
+              title: rotor.title
             }).then(() => {});
           },
           label: rotor.title
@@ -41508,6 +41521,28 @@ function TrackList() {
   });
 }
 /* harmony default export */ const PlaylistWindow_TrackList = (TrackList);
+;// CONCATENATED MODULE: ./js/components/PlaylistWindow/PlaylistSourceHeader.tsx
+
+
+
+// Yaamp: строка над треками с названием источника плейлиста
+// («Моя волна», «Мне нравится», имя плейлиста или альбома).
+
+function PlaylistSourceHeader() {
+  const source = useTypedSelector(getPlaylistSource);
+  const style = useTypedSelector(getSkinPlaylistStyle);
+  if (!source) {
+    return null;
+  }
+  return /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+    className: "playlist-source",
+    title: source,
+    style: {
+      color: style.current
+    },
+    children: source
+  });
+}
 ;// CONCATENATED MODULE: ./js/components/VerticalSlider.tsx
 
 
@@ -41657,6 +41692,7 @@ var playlist_window = __webpack_require__(5568);
 
 
 
+
 function _maxTrackIndex(state) {
   return state.playlist.trackOrder.length - 1;
 }
@@ -41671,6 +41707,7 @@ function PlaylistWindow_PlaylistWindow({
   const maxTrackIndex = useTypedSelector(_maxTrackIndex);
   const skinPlaylistStyle = useTypedSelector(getSkinPlaylistStyle);
   const getWindowPixelSize = useTypedSelector(selectors_getWindowPixelSize);
+  const hasSource = Boolean(useTypedSelector(getPlaylistSource));
   const selected = selectedWindow === WINDOWS.PLAYLIST;
   const playlistShade = Boolean(getWindowShade(WINDOWS.PLAYLIST));
   const playlistSize = getWindowSize(WINDOWS.PLAYLIST);
@@ -41686,9 +41723,9 @@ function PlaylistWindow_PlaylistWindow({
   const activateVisualizer = !getWindowOpen(WINDOWS.MAIN);
   const handleDrop = (0,react.useCallback)((e, targetCoords) => {
     const top = e.clientY - targetCoords.y;
-    const atIndex = clamp(offset + Math.round((top - 23) / TRACK_HEIGHT), 0, maxTrackIndex + 1);
+    const atIndex = clamp(offset + Math.round((top - 23 - (hasSource ? TRACK_HEIGHT : 0)) / TRACK_HEIGHT), 0, maxTrackIndex + 1);
     loadMedia(e, LOAD_STYLE.NONE, atIndex);
-  }, [loadMedia, maxTrackIndex, offset]);
+  }, [loadMedia, maxTrackIndex, offset, hasSource]);
   if (playlistShade) {
     return /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistWindow_PlaylistShade, {});
   }
@@ -41741,9 +41778,11 @@ function PlaylistWindow_PlaylistWindow({
         className: "playlist-middle draggable",
         children: [/*#__PURE__*/(0,jsx_runtime.jsx)("div", {
           className: "playlist-middle-left draggable"
-        }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-          className: "playlist-middle-center",
-          children: /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistWindow_TrackList, {})
+        }), /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+          className: classnames_default()("playlist-middle-center", {
+            "with-source": hasSource
+          }),
+          children: [/*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistSourceHeader, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistWindow_TrackList, {})]
         }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
           className: "playlist-middle-right draggable",
           children: /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistScrollBar, {})
@@ -44417,7 +44456,7 @@ exports = module.exports = __webpack_require__(9252)(false);
 
 
 // module
-exports.push([module.id, "#webamp #playlist-window{display:flex;flex-direction:column}#webamp .playlist-top{width:100%;min-height:20px;max-height:20px;position:relative;display:flex}#webamp .playlist-top-left{width:25px}#webamp .playlist-top-left-spacer{width:12px}#webamp .playlist-top-left-fill{flex-grow:1;background-position:100%}#webamp .playlist-top-right-spacer{width:13px}#webamp .playlist-top-right-fill{flex-grow:1;background-position:100%}#webamp .playlist-top-title{width:100px}#webamp .playlist-top-right{width:25px}#webamp .playlist-middle{flex-grow:1;display:flex;flex-direction:row;overflow:hidden}#webamp .playlist-middle-left{background-repeat:repeat-y;width:12px;min-width:12px}#webamp .playlist-middle-center{flex-grow:1;padding:3px 0;min-width:0}#webamp .playlist-tracks{display:flex;flex:1 0 auto}#webamp .playlist-tracks .track-cell{height:13px;line-height:13px;font-size:9px;letter-spacing:.5px;-webkit-user-select:none;-moz-user-select:none;user-select:none}#webamp .playlist-track-durations>div{padding-right:3px;text-align:right}#webamp .playlist-track-titles{flex:1 1 auto;overflow:hidden}#webamp .playlist-track-titles>div{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}#webamp .playlist-middle-right{background-repeat:repeat-y;background-position:100% 0;width:20px;min-width:20px;position:relative;padding-bottom:18px}#webamp .playlist-bottom{width:100%;height:38px;min-height:38px;max-height:38px;position:relative}#webamp .playlist-bottom-left{width:125px;height:100%;position:absolute}#webamp .playlist-menu li{list-style:none;display:none;width:22px;height:18px;padding:0;margin:0}#webamp .playlist-menu li>div{height:100%}#webamp .playlist-menu ul{padding:0;margin:0;position:absolute;bottom:0}#webamp .playlist-menu.selected li{display:block}#webamp .playlist-menu .bar{position:absolute;bottom:0;left:-3px;width:3px;height:54px}#webamp #playlist-add-menu{position:absolute;bottom:12px;left:14px;width:22px;height:18px}#webamp #playlist-remove-menu.playlist-menu .bar{height:72px}#webamp #playlist-remove-menu{position:absolute;bottom:12px;left:43px;width:22px;height:18px}#webamp #playlist-selection-menu{position:absolute;bottom:12px;left:72px;width:22px;height:18px}#webamp #playlist-misc-menu{position:absolute;bottom:12px;left:101px;width:22px;height:18px}#webamp #playlist-list-menu{position:absolute;bottom:12px;right:22px;width:22px;height:18px}#webamp .playlist-bottom-right{width:150px;height:100%;position:absolute;right:0}#webamp .playlist-running-time-display{position:absolute;top:10px;left:7px;height:10px}#webamp .playlist-action-buttons{position:absolute;top:22px;left:3px;display:flex}#webamp .playlist-action-buttons>div{height:10px;width:10px}#webamp #playlist-window .playlist-visualizer{width:75px;height:100%;position:absolute;right:150px}#webamp #playlist-window .mini-time{position:absolute;top:23px;left:66px}#webamp #playlist-window #playlist-resize-target{position:absolute;right:0;bottom:0;height:20px;width:20px}#webamp #playlist-close-button{position:absolute;right:2px;height:9px;width:9px;top:3px}#webamp #playlist-shade-button{position:absolute;right:12px;height:9px;width:9px;top:3px}#webamp #playlist-window-shade{height:14px}#webamp #playlist-window-shade .left,#webamp #playlist-window-shade .right{height:14px;background-repeat:no-repeat}#webamp #playlist-window-shade .right{background-position-x:right}#webamp #playlist-window #playlist-scroll-down-button,#webamp #playlist-window #playlist-scroll-up-button{position:absolute;width:8px;height:5px;right:7px}#webamp #playlist-window #playlist-scroll-up-button{top:2px}#webamp #playlist-window #playlist-scroll-down-button{top:8px}#webamp #playlist-window-shade #playlist-resize-target{position:absolute;right:20px;top:3px;height:9px;width:9px}#webamp #playlist-shade-track-title{position:absolute;top:4px;left:5px}#webamp #playlist-shade-time{position:absolute;top:4px;right:30px}#webamp #playlist-window .visualizer-wrapper{position:absolute;top:12px;left:2px;width:72px;overflow:hidden}", ""]);
+exports.push([module.id, "#webamp #playlist-window{display:flex;flex-direction:column}#webamp .playlist-top{width:100%;min-height:20px;max-height:20px;position:relative;display:flex}#webamp .playlist-top-left{width:25px}#webamp .playlist-top-left-spacer{width:12px}#webamp .playlist-top-left-fill{flex-grow:1;background-position:100%}#webamp .playlist-top-right-spacer{width:13px}#webamp .playlist-top-right-fill{flex-grow:1;background-position:100%}#webamp .playlist-top-title{width:100px}#webamp .playlist-top-right{width:25px}#webamp .playlist-middle{flex-grow:1;display:flex;flex-direction:row;overflow:hidden}#webamp .playlist-middle-left{background-repeat:repeat-y;width:12px;min-width:12px}#webamp .playlist-middle-center{flex-grow:1;padding:3px 0;min-width:0}#webamp .playlist-tracks{display:flex;flex:1 0 auto}#webamp .playlist-tracks .track-cell{height:13px;line-height:13px;font-size:9px;letter-spacing:.5px;-webkit-user-select:none;-moz-user-select:none;user-select:none}#webamp .playlist-track-durations>div{padding-right:3px;text-align:right}#webamp .playlist-track-titles{flex:1 1 auto;overflow:hidden}#webamp .playlist-track-titles>div{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}#webamp .playlist-middle-right{background-repeat:repeat-y;background-position:100% 0;width:20px;min-width:20px;position:relative;padding-bottom:18px}#webamp .playlist-bottom{width:100%;height:38px;min-height:38px;max-height:38px;position:relative}#webamp .playlist-bottom-left{width:125px;height:100%;position:absolute}#webamp .playlist-menu li{list-style:none;display:none;width:22px;height:18px;padding:0;margin:0}#webamp .playlist-menu li>div{height:100%}#webamp .playlist-menu ul{padding:0;margin:0;position:absolute;bottom:0}#webamp .playlist-menu.selected li{display:block}#webamp .playlist-menu .bar{position:absolute;bottom:0;left:-3px;width:3px;height:54px}#webamp #playlist-add-menu{position:absolute;bottom:12px;left:14px;width:22px;height:18px}#webamp #playlist-remove-menu.playlist-menu .bar{height:72px}#webamp #playlist-remove-menu{position:absolute;bottom:12px;left:43px;width:22px;height:18px}#webamp #playlist-selection-menu{position:absolute;bottom:12px;left:72px;width:22px;height:18px}#webamp #playlist-misc-menu{position:absolute;bottom:12px;left:101px;width:22px;height:18px}#webamp #playlist-list-menu{position:absolute;bottom:12px;right:22px;width:22px;height:18px}#webamp .playlist-bottom-right{width:150px;height:100%;position:absolute;right:0}#webamp .playlist-running-time-display{position:absolute;top:10px;left:7px;height:10px}#webamp .playlist-action-buttons{position:absolute;top:22px;left:3px;display:flex}#webamp .playlist-action-buttons>div{height:10px;width:10px}#webamp #playlist-window .playlist-visualizer{width:75px;height:100%;position:absolute;right:150px}#webamp #playlist-window .mini-time{position:absolute;top:23px;left:66px}#webamp #playlist-window #playlist-resize-target{position:absolute;right:0;bottom:0;height:20px;width:20px}#webamp #playlist-close-button{position:absolute;right:2px;height:9px;width:9px;top:3px}#webamp #playlist-shade-button{position:absolute;right:12px;height:9px;width:9px;top:3px}#webamp #playlist-window-shade{height:14px}#webamp #playlist-window-shade .left,#webamp #playlist-window-shade .right{height:14px;background-repeat:no-repeat}#webamp #playlist-window-shade .right{background-position-x:right}#webamp #playlist-window #playlist-scroll-down-button,#webamp #playlist-window #playlist-scroll-up-button{position:absolute;width:8px;height:5px;right:7px}#webamp #playlist-window #playlist-scroll-up-button{top:2px}#webamp #playlist-window #playlist-scroll-down-button{top:8px}#webamp #playlist-window-shade #playlist-resize-target{position:absolute;right:20px;top:3px;height:9px;width:9px}#webamp #playlist-shade-track-title{position:absolute;top:4px;left:5px}#webamp #playlist-shade-time{position:absolute;top:4px;right:30px}#webamp #playlist-window .visualizer-wrapper{position:absolute;top:12px;left:2px;width:72px;overflow:hidden}#webamp .playlist-source{height:13px;line-height:13px;font-size:9px;letter-spacing:.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;opacity:.85;-webkit-user-select:none;user-select:none}#webamp .playlist-middle-center.with-source .playlist-tracks{height:calc(100% - 13px)!important}", ""]);
 
 // exports
 
@@ -51752,8 +51791,8 @@ async function parseFile(filePath, options = {}) {
     throw new Error('To load Web API File objects use parseBlob instead. For loading files, you need to import with the "node" condition is set.');
 }
 //# sourceMappingURL=core.js.map
-// EXTERNAL MODULE: ./js/webampLazy.tsx + 153 modules
-var webampLazy = __webpack_require__(8578);
+// EXTERNAL MODULE: ./js/webampLazy.tsx + 154 modules
+var webampLazy = __webpack_require__(5906);
 ;// CONCATENATED MODULE: ./js/webamp.js
 
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }

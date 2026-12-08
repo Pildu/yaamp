@@ -453,6 +453,11 @@ export type Action =
       trackOrder: number[];
     }
   | {
+      // Yaamp: название источника плейлиста («Моя волна», имя плейлиста...).
+      type: "SET_PLAYLIST_SOURCE";
+      source: string | null;
+    }
+  | {
       type: "SET_MEDIA_TAGS";
       id: number;
       title: string;

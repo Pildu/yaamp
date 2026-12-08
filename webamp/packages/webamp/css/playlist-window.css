@@ -312,3 +312,23 @@
   width: 72px;
   overflow: hidden;
 }
+
+/* Yaamp: название источника плейлиста над треками. */
+#webamp .playlist-source {
+  height: 13px;
+  line-height: 13px;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 4px;
+  opacity: 0.85;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#webamp .playlist-middle-center.with-source .playlist-tracks {
+  height: calc(100% - 13px) !important;
+}

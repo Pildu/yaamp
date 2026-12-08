@@ -232,13 +232,20 @@ export const getWindowPositions = createSelector(
 );
 
 const BASE_WINDOW_HEIGHT = 58;
+export const getPlaylistSource = (state: AppState) => state.playlist.source;
+
 export const getNumberOfVisibleTracks = createSelector(
   getWindowSize,
-  (getWindowSize_) => {
+  getPlaylistSource,
+  (getWindowSize_, source) => {
     const playlistSize = getWindowSize_("playlist");
-    return Math.floor(
-      (BASE_WINDOW_HEIGHT + WINDOW_RESIZE_SEGMENT_HEIGHT * playlistSize[1]) /
-        TRACK_HEIGHT
+    // Строка с названием источника занимает место одного трека.
+    const headerRows = source ? 1 : 0;
+    return (
+      Math.floor(
+        (BASE_WINDOW_HEIGHT + WINDOW_RESIZE_SEGMENT_HEIGHT * playlistSize[1]) /
+          TRACK_HEIGHT
+      ) - headerRows
     );
   }
 );

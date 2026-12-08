@@ -12,6 +12,7 @@ import {
   REVERSE_LIST,
   RANDOMIZE_LIST,
   SET_TRACK_ORDER,
+  SET_PLAYLIST_SOURCE,
   PLAY_TRACK,
   BUFFER_TRACK,
   DRAG_SELECTED,
@@ -23,6 +24,8 @@ export interface PlaylistState {
   lastSelectedIndex: number | null;
   currentTrack: number | null;
   selectedTracks: Set<number>;
+  // Yaamp: название источника плейлиста; показывается над треками.
+  source: string | null;
 }
 
 const defaultPlaylistState: PlaylistState = {
@@ -30,6 +33,7 @@ const defaultPlaylistState: PlaylistState = {
   currentTrack: null,
   lastSelectedIndex: null,
   selectedTracks: new Set(),
+  source: null,
 };
 
 function toggleSetMembership<T>(set: Set<T>, value: T): void {
@@ -130,6 +134,8 @@ const playlist = (
         ...state,
         trackOrder: shuffle(state.trackOrder),
       };
+    case SET_PLAYLIST_SOURCE:
+      return { ...state, source: action.source };
     case SET_TRACK_ORDER:
       const { trackOrder } = action;
       return { ...state, trackOrder };
