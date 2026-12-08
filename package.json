@@ -1,6 +1,6 @@
 {
   "name": "yaamp",
-  "version": "0.0.8",
+  "version": "0.1.0",
   "description": "Winamp + Yandex Music",
   "main": "main.js",
   "targets": {
