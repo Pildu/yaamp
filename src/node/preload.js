@@ -160,6 +160,7 @@ function updateElectronWindowBounds() {
   addWindowData('milkdrop', 'gen-window');
   addWindowData('nowplaying', 'now-playing-window');
   addWindowData('history', 'history-window');
+  addWindowData('lyrics', 'lyrics-window');
 
   if (windows.length === 0) return;
 

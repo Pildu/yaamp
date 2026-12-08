@@ -112,6 +112,17 @@ const defaultWindowsState: WindowsState = {
       hotkey: "Alt+H",
       position: { x: 0, y: 0 },
     },
+    [WINDOWS.LYRICS]: {
+      title: "Lyrics",
+      size: [4, 9],
+      open: false,
+      shade: false,
+      canResize: true,
+      canShade: false,
+      canDouble: false,
+      hotkey: "Alt+L",
+      position: { x: 0, y: 0 },
+    },
   },
   browserWindowSize: { width: 0, height: 0 },
   windowOrder: [
@@ -120,6 +131,7 @@ const defaultWindowsState: WindowsState = {
     WINDOWS.MILKDROP,
     WINDOWS.NOW_PLAYING,
     WINDOWS.HISTORY,
+    WINDOWS.LYRICS,
     WINDOWS.MAIN,
   ],
 };

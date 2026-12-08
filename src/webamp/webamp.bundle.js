@@ -28888,6 +28888,32 @@ if(false) {}
 
 /***/ }),
 
+/***/ 8059:
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+
+var content = __webpack_require__(5630);
+
+if(typeof content === 'string') content = [[module.id, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(2379)(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
 /***/ 9346:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
@@ -29966,7 +29992,7 @@ exports.parseAni = parseAni;
 
 /***/ }),
 
-/***/ 899:
+/***/ 2238:
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -31238,7 +31264,8 @@ const WINDOWS = {
   EQUALIZER: "equalizer",
   MILKDROP: "milkdrop",
   NOW_PLAYING: "nowplaying",
-  HISTORY: "history"
+  HISTORY: "history",
+  LYRICS: "lyrics"
 };
 const LOAD_STYLE = {
   BUFFER: "BUFFER",
@@ -31823,13 +31850,27 @@ const defaultWindowsState = {
         x: 0,
         y: 0
       }
+    },
+    [WINDOWS.LYRICS]: {
+      title: "Lyrics",
+      size: [4, 9],
+      open: false,
+      shade: false,
+      canResize: true,
+      canShade: false,
+      canDouble: false,
+      hotkey: "Alt+L",
+      position: {
+        x: 0,
+        y: 0
+      }
     }
   },
   browserWindowSize: {
     width: 0,
     height: 0
   },
-  windowOrder: [WINDOWS.PLAYLIST, WINDOWS.EQUALIZER, WINDOWS.MILKDROP, WINDOWS.NOW_PLAYING, WINDOWS.HISTORY, WINDOWS.MAIN]
+  windowOrder: [WINDOWS.PLAYLIST, WINDOWS.EQUALIZER, WINDOWS.MILKDROP, WINDOWS.NOW_PLAYING, WINDOWS.HISTORY, WINDOWS.LYRICS, WINDOWS.MAIN]
 };
 const windows = (state = defaultWindowsState, action) => {
   switch (action.type) {
@@ -34204,7 +34245,7 @@ function media_next() {
 function media_previous() {
   return media_nextN(-1);
 }
-function seekToTime(seconds) {
+function media_seekToTime(seconds) {
   return function (dispatch, getState) {
     const state = getState();
     const duration = getDuration(state);
@@ -34220,7 +34261,7 @@ function seekToTime(seconds) {
 function media_seekForward(seconds) {
   return function (dispatch, getState) {
     const timeElapsed = getTimeElapsed(getState());
-    dispatch(seekToTime(timeElapsed + seconds));
+    dispatch(media_seekToTime(timeElapsed + seconds));
   };
 }
 function media_seekBackward(seconds) {
@@ -42949,6 +42990,154 @@ function HistoryWindow() {
     })
   });
 }
+// EXTERNAL MODULE: ./css/lyrics-window.css
+var lyrics_window = __webpack_require__(8059);
+;// CONCATENATED MODULE: ./js/components/LyricsWindow/index.tsx
+
+
+
+
+
+
+
+
+
+
+const {
+  ipcRenderer: LyricsWindow_ipcRenderer
+} = window.require("electron");
+
+// Yaamp: окно с текстом играющей песни. Синхронизированный текст
+// подсвечивает текущую строку и прокручивается сам; клик по строке
+// перематывает трек на неё.
+function LyricsWindow_isYandexTrackId(url) {
+  return /^\d+(:\d+)?$/.test(url) || /^[0-9a-f-]{36}$/i.test(url);
+}
+
+// Индекс последней строки, время которой уже наступило.
+function activeLineIndex(lines, elapsed) {
+  let active = -1;
+  for (let i = 0; i < lines.length; i++) {
+    const {
+      time
+    } = lines[i];
+    if (time == null || time > elapsed) break;
+    active = i;
+  }
+  return active;
+}
+function LyricsContent() {
+  var _tracks$currentTrackI, _tracks$currentTrackI2;
+  const currentTrackId = useTypedSelector(getCurrentTrackId);
+  const tracks = useTypedSelector(getTracks);
+  const elapsed = useTypedSelector(getTimeElapsed);
+  const style = useTypedSelector(getSkinPlaylistStyle);
+  const seekToTime = useActionCreator(media_seekToTime);
+  const url = currentTrackId == null ? "" : String((_tracks$currentTrackI = (_tracks$currentTrackI2 = tracks[currentTrackId]) === null || _tracks$currentTrackI2 === void 0 ? void 0 : _tracks$currentTrackI2.url) !== null && _tracks$currentTrackI !== void 0 ? _tracks$currentTrackI : "");
+  const [state, setState] = (0,react.useState)({
+    status: "idle"
+  });
+  (0,react.useEffect)(() => {
+    if (!url || !LyricsWindow_isYandexTrackId(url)) {
+      setState({
+        status: "idle"
+      });
+      return;
+    }
+    let cancelled = false;
+    setState({
+      status: "loading"
+    });
+    LyricsWindow_ipcRenderer.invoke("getLyrics", url).then(lyrics => {
+      if (!cancelled) setState({
+        status: "ready",
+        lyrics
+      });
+    }).catch(() => {
+      if (!cancelled) setState({
+        status: "error"
+      });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [url]);
+
+  // Текст предыдущего трека, пока загружается новый, не показываем.
+  const lyrics = state.status === "ready" && state.lyrics.trackId === url.split(":")[0] ? state.lyrics : null;
+  const active = (0,react.useMemo)(() => lyrics !== null && lyrics !== void 0 && lyrics.synced ? activeLineIndex(lyrics.lines, elapsed) : -1, [lyrics, elapsed]);
+
+  // Держим текущую строку в центре окна.
+  const listRef = (0,react.useRef)(null);
+  (0,react.useEffect)(() => {
+    const list = listRef.current;
+    if (!list || active < 0) return;
+    const line = list.querySelector(`[data-line="${active}"]`);
+    if (!line) return;
+    const top = line.offsetTop - list.clientHeight / 2 + line.clientHeight / 2;
+    list.scrollTo({
+      top,
+      behavior: "smooth"
+    });
+  }, [active]);
+  (0,react.useEffect)(() => {
+    var _listRef$current;
+    (_listRef$current = listRef.current) === null || _listRef$current === void 0 ? void 0 : _listRef$current.scrollTo({
+      top: 0
+    });
+  }, [url]);
+  const colors = {
+    color: style.normal,
+    backgroundColor: style.normalbg,
+    fontFamily: `${style.font}, Arial, sans-serif`
+  };
+  let message = null;
+  if (!url) message = "Ничего не играет";else if (!LyricsWindow_isYandexTrackId(url)) message = "Для локальных файлов текста нет";else if (state.status === "error") message = "Не удалось загрузить текст";else if (!lyrics) message = "Загрузка текста…";else if (lyrics.lines.length === 0) message = "Текста для этого трека нет";
+  return /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+    className: "lyrics-content",
+    style: colors,
+    children: message || !lyrics ? /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+      className: "lyrics-message",
+      children: message
+    }) : /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+      className: "lyrics-lines",
+      ref: listRef,
+      children: [lyrics.lines.map((line, i) => /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+        "data-line": i,
+        className: classnames_default()("lyrics-line", {
+          active: i === active,
+          past: lyrics.synced && i < active,
+          seekable: line.time != null,
+          empty: !line.text
+        }),
+        style: i === active ? {
+          color: style.current
+        } : undefined,
+        title: line.time != null ? "Перемотать сюда" : undefined,
+        onClick: () => {
+          if (line.time != null) seekToTime(line.time);
+        },
+        children: line.text || " "
+      }, i)), (lyrics.writers.length > 0 || lyrics.provider) && /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+        className: "lyrics-credits",
+        children: [lyrics.writers.length > 0 && /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+          children: ["\u0410\u0432\u0442\u043E\u0440\u044B: ", lyrics.writers.join(", ")]
+        }), lyrics.provider && /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+          children: ["\u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A: ", lyrics.provider]
+        })]
+      })]
+    })
+  });
+}
+function LyricsWindow() {
+  return /*#__PURE__*/(0,jsx_runtime.jsx)(components_GenWindow, {
+    title: "Lyrics",
+    windowId: WINDOWS.LYRICS,
+    domId: "lyrics-window",
+    resizeId: "lyrics-resize-target",
+    children: () => /*#__PURE__*/(0,jsx_runtime.jsx)(LyricsContent, {})
+  });
+}
 ;// CONCATENATED MODULE: ./js/skinSelectors.ts
 
 
@@ -43404,6 +43593,7 @@ var webamp = __webpack_require__(7490);
 
 
 
+
 /**
  * Constructs the windows to render
  */
@@ -43484,6 +43674,8 @@ function App({
           return /*#__PURE__*/(0,jsx_runtime.jsx)(NowPlayingWindow, {});
         case WINDOWS.HISTORY:
           return /*#__PURE__*/(0,jsx_runtime.jsx)(HistoryWindow, {});
+        case WINDOWS.LYRICS:
+          return /*#__PURE__*/(0,jsx_runtime.jsx)(LyricsWindow, {});
         default:
           throw new Error(`Tried to render an unknown window: ${id}`);
       }
@@ -43580,6 +43772,10 @@ function bindHotkeys(dispatch) {
         case 72:
           // ALT+H
           dispatch(toggleWindowAndSave("history"));
+          break;
+        case 76:
+          // ALT+L
+          dispatch(toggleWindowAndSave("lyrics"));
           break;
       }
     } else {
@@ -44403,7 +44599,7 @@ class Winamp {
     this.store.dispatch(media_seekForward(seconds));
   }
   seekToTime(seconds) {
-    this.store.dispatch(seekToTime(seconds));
+    this.store.dispatch(media_seekToTime(seconds));
   }
   nextTrack() {
     this.store.dispatch(media_next());
@@ -44597,6 +44793,21 @@ exports = module.exports = __webpack_require__(9252)(false);
 
 // module
 exports.push([module.id, "#webamp #history-window .gen-middle-center{background-color:#000}#webamp .history-content{display:flex;flex-direction:column;height:100%;background-color:#000;color:#0f0;font-family:Arial,sans-serif;font-size:11px;line-height:1.3}#webamp .history-empty{display:flex;flex:1;align-items:center;justify-content:center;font-size:12px;color:#0a0}#webamp .history-list{flex:1;min-height:0;margin:0;padding:0;list-style:none;overflow-y:auto;overflow-x:hidden}#webamp .history-item{display:flex;align-items:center;gap:4px;padding:2px 4px;cursor:default;user-select:none}#webamp .history-item:hover{background:rgba(0,255,0,.08)}#webamp .history-item.selected{background:#00f;color:#fff}#webamp .history-cover{flex-shrink:0;width:24px;height:24px;object-fit:cover;background:#030}#webamp .history-text{flex:1;min-width:0}#webamp .history-artist,#webamp .history-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#webamp .history-title{font-weight:700}#webamp .history-artist,#webamp .history-meta{color:#0a0}#webamp .history-item.selected .history-artist,#webamp .history-item.selected .history-meta{color:#ccc}#webamp .history-meta{flex-shrink:0;font-size:10px;text-align:right}#webamp .history-footer{display:flex;align-items:center;justify-content:space-between;padding:2px 4px;border-top:1px solid #030;color:#0a0}#webamp .history-clear-btn{padding:1px 6px;border:1px solid #0a0;border-radius:2px;background:transparent;color:#0f0;font:inherit;cursor:pointer}#webamp .history-clear-btn:hover:not(:disabled){background:rgba(0,255,0,.12)}#webamp .history-clear-btn:disabled{opacity:.35;cursor:default}#webamp .history-list::-webkit-scrollbar,#webamp .now-playing-content::-webkit-scrollbar{width:5px}#webamp .history-list::-webkit-scrollbar-track,#webamp .now-playing-content::-webkit-scrollbar-track{background:transparent}#webamp .history-list::-webkit-scrollbar-thumb,#webamp .now-playing-content::-webkit-scrollbar-thumb{background:rgba(0,255,0,.35);border-radius:2px}#webamp .history-list::-webkit-scrollbar-thumb:hover,#webamp .now-playing-content::-webkit-scrollbar-thumb:hover{background:rgba(0,255,0,.6)}", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ 5630:
+/***/ ((module, exports, __webpack_require__) => {
+
+exports = module.exports = __webpack_require__(9252)(false);
+// imports
+
+
+// module
+exports.push([module.id, "#webamp #lyrics-window .gen-middle-center{background-color:#000}#webamp .lyrics-content{display:flex;flex-direction:column;height:100%;font-size:11px;line-height:1.35}#webamp .lyrics-message{display:flex;flex:1;align-items:center;justify-content:center;padding:8px;text-align:center;opacity:.7}#webamp .lyrics-lines{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:6px 6px 40%;text-align:center}#webamp .lyrics-line{padding:1px 0;opacity:.55;transition:opacity .2s;-webkit-user-select:none;user-select:none}#webamp .lyrics-line.past{opacity:.35}#webamp .lyrics-line.active{opacity:1;font-weight:700}#webamp .lyrics-line.seekable{cursor:pointer}#webamp .lyrics-line.seekable:hover,#webamp .lyrics-lines .lyrics-line:not(.seekable){opacity:.9}#webamp .lyrics-credits{margin-top:12px;font-size:9px;opacity:.45}", ""]);
 
 // exports
 
@@ -51991,8 +52202,8 @@ async function parseFile(filePath, options = {}) {
     throw new Error('To load Web API File objects use parseBlob instead. For loading files, you need to import with the "node" condition is set.');
 }
 //# sourceMappingURL=core.js.map
-// EXTERNAL MODULE: ./js/webampLazy.tsx + 155 modules
-var webampLazy = __webpack_require__(899);
+// EXTERNAL MODULE: ./js/webampLazy.tsx + 156 modules
+var webampLazy = __webpack_require__(2238);
 ;// CONCATENATED MODULE: ./js/webamp.js
 
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }

@@ -7,6 +7,7 @@ const history = require('../history');
 const { rpc, sessionId } = require('../discord');
 const { createPlaySources } = require('../play-sources');
 const { registerTrackHandlers } = require('./track-handlers');
+const { registerLyricsHandlers } = require('./lyrics-handlers');
 const { normalizeRotorSeeds } = require('yandex-music-client/rotorSession');
 
 const DEFAULT_WHEEL_SEEDS = ['user:onyourwave'];
@@ -26,8 +27,11 @@ function handle(channel, fn, errorMessage = API_ERROR_MESSAGE) {
       return await fn(...args);
     } catch (error) {
       console.error(`[${channel}]`, error);
-      sendToRenderer('hideLoader');
-      sendToRenderer('showMessage', errorMessage);
+      // errorMessage === null: вызывающий код сам показывает ошибку.
+      if (errorMessage !== null) {
+        sendToRenderer('hideLoader');
+        sendToRenderer('showMessage', errorMessage);
+      }
       throw error;
     }
   });
@@ -53,6 +57,7 @@ function registerMusicHandlers(client) {
   };
 
   registerTrackHandlers({ client, handle, sendToRenderer, sources, playSource });
+  registerLyricsHandlers({ client, handle, getToken: () => userData.yaAuthToken });
 
   handle('restoreSource', async () => sources.restore());
   handle('waveMore', async () => sources.loadMore());

@@ -26,6 +26,7 @@ export const WINDOWS = {
   MILKDROP: "milkdrop",
   NOW_PLAYING: "nowplaying",
   HISTORY: "history",
+  LYRICS: "lyrics",
 };
 
 export const LOAD_STYLE: Record<LoadStyle, LoadStyle> = {

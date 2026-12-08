@@ -32,5 +32,13 @@
     "size": [4, 6],
     "visible": false,
     "resizeId": "history-resize-target"
+  },
+  "lyrics": {
+    "settingsKey": "lyricsWindow",
+    "x": 275,
+    "y": 244,
+    "size": [4, 9],
+    "visible": false,
+    "resizeId": "lyrics-resize-target"
   }
 }

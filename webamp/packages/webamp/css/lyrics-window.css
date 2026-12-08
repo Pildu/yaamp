@@ -1,0 +1,67 @@
+/* Yaamp: окно текстов песен. Цвета берутся из стиля плейлиста скина. */
+#webamp #lyrics-window .gen-middle-center {
+  background-color: #000;
+}
+
+#webamp .lyrics-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+#webamp .lyrics-message {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  text-align: center;
+  opacity: 0.7;
+}
+
+#webamp .lyrics-lines {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 6px 6px 40%;
+  text-align: center;
+}
+
+#webamp .lyrics-line {
+  padding: 1px 0;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#webamp .lyrics-line.past {
+  opacity: 0.35;
+}
+
+#webamp .lyrics-line.active {
+  opacity: 1;
+  font-weight: bold;
+}
+
+#webamp .lyrics-line.seekable {
+  cursor: pointer;
+}
+
+#webamp .lyrics-line.seekable:hover {
+  opacity: 0.9;
+}
+
+/* У обычного (не синхронизированного) текста все строки одинаково видны. */
+#webamp .lyrics-lines .lyrics-line:not(.seekable) {
+  opacity: 0.9;
+}
+
+#webamp .lyrics-credits {
+  margin-top: 12px;
+  font-size: 9px;
+  opacity: 0.45;
+}

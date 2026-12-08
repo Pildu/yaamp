@@ -20,6 +20,7 @@ import PlaylistWindow from "./PlaylistWindow";
 import EqualizerWindow from "./EqualizerWindow";
 import NowPlayingWindow from "./NowPlayingWindow";
 import HistoryWindow from "./HistoryWindow";
+import LyricsWindow from "./LyricsWindow";
 import Skin from "./Skin";
 
 import "../../css/webamp.css";
@@ -117,6 +118,8 @@ export default function App({ media, filePickers }: Props) {
           return <NowPlayingWindow />;
         case WINDOWS.HISTORY:
           return <HistoryWindow />;
+        case WINDOWS.LYRICS:
+          return <LyricsWindow />;
         default:
           throw new Error(`Tried to render an unknown window: ${id}`);
       }
