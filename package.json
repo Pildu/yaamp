@@ -21,7 +21,7 @@
     "prepack:win": "yarn run clean:build && yarn run build",
     "pack:win": "electron-builder build -w --x64 --config.win.signAndEditExecutable=false --config.npmRebuild=false",
     "pack:linux": "node scripts/pack-linux.js",
-    "pack:mac": "electron-builder build -m --x64 --arm64",
+    "pack:mac": "node scripts/pack-mac.js",
     "pack": "yarn run pack:win && yarn run pack:linux && yarn run pack:mac",
     "dist": "yarn run build && build --x64",
     "deploy-webamp": "yarn run build:webamp"
