@@ -42,9 +42,7 @@ window.closeElectronWindow = function () {
 window.webampRendered = function () {
     // handleTransparency()
     handleThumbnail()
-    var ms = navigator.mediaSession;
-    ms.setActionHandler('nexttrack', window.webampNext);
-    ms.setActionHandler('previoustrack', window.webampPrevious);
+    // Медиа-клавиши настраивает src/media-session.ts.
     handleThumbar(
         'stopped',
         window.webampPlay,
@@ -63,10 +61,6 @@ window.webampOnTrackDidChange = function(track) {
     } else if (track) {
         state = 'playing'
     }
-
-    var ms = navigator.mediaSession;
-    ms.setActionHandler('nexttrack', window.webampNext);
-    ms.setActionHandler('previoustrack', window.webampPrevious);
 
     handleThumbar(
         state,

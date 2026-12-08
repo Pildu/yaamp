@@ -6,6 +6,7 @@ import {
   applySavedWindows,
   normalizeWindowPositions,
 } from './yaamp-layout';
+import { setupMediaSession } from './media-session';
 
 const { ipcRenderer } = window.require('electron');
 
@@ -241,11 +242,11 @@ ipcRenderer.on("showMessage", (event:any, data: any) => {
   setTimeout(() => document.querySelector(".message")?.remove(), 1000);
 });
 
-ipcRenderer.on("playPause", (event:any) => {
+// Запускает воспроизведение: продолжает с паузы, а у остановленного плеера
+// без текущего трека начинает с первого трека плейлиста.
+function resumePlayback() {
   const status = webamp.getMediaStatus();
-  if (status === "PLAYING") {
-    webamp.pause();
-  } else if (status === "PAUSED") {
+  if (status === "PAUSED") {
     webamp.play();
   } else if (status === "STOPPED") {
     const state = webamp.store.getState();
@@ -259,7 +260,17 @@ ipcRenderer.on("playPause", (event:any) => {
       webamp.store.dispatch({ type: 'PLAY_TRACK', id: firstTrackId });
     }
   }
+}
+
+ipcRenderer.on("playPause", (event:any) => {
+  if (webamp.getMediaStatus() === "PLAYING") {
+    webamp.pause();
+  } else {
+    resumePlayback();
+  }
 });
+
+setupMediaSession({ webamp, resume: resumePlayback });
 
 // Обновляет кнопку воспроизведения на Touch Bar только при смене статуса.
 let lastMediaStatus: string | null = null;
