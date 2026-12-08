@@ -16,17 +16,17 @@ import {
 
 import { MEDIA_STATUS } from "../constants";
 import { openMediaFileDialog } from "./";
-import { GetState, Dispatch, Thunk, Action } from "../types";
+import { GetState, Dispatch, Thunk, Action, AppState } from "../types";
 import * as Selectors from "../selectors";
 
-export function playTrack(id: number): Thunk {
+export function playTrack(id: number, historyIndex?: number): Thunk {
   return (dispatch, getState) => {
     const state = getState();
     const isStopped = Selectors.getMediaStatus(state) === MEDIA_STATUS.STOPPED;
     if (isStopped) {
-      dispatch({ type: BUFFER_TRACK, id });
+      dispatch({ type: BUFFER_TRACK, id, historyIndex });
     } else {
-      dispatch({ type: PLAY_TRACK, id });
+      dispatch({ type: PLAY_TRACK, id, historyIndex });
     }
   };
 }
@@ -65,9 +65,37 @@ export function stop(): Action {
   return { type: STOP };
 }
 
+// Yaamp: при shuffle «назад» и «вперёд» сначала ходят по истории
+// сыгранных треков; новый случайный трек выбирается, только когда
+// история впереди закончилась.
+function shuffleHistoryStep(state: AppState, n: number) {
+  const { playHistory, playHistoryIndex, trackOrder } = state.playlist;
+  const inPlaylist = new Set(trackOrder);
+  const step = n < 0 ? -1 : 1;
+  for (let i = playHistoryIndex + step; i >= 0 && i < playHistory.length; i += step) {
+    if (inPlaylist.has(playHistory[i])) {
+      return { id: playHistory[i], historyIndex: i };
+    }
+  }
+  return null;
+}
+
 export function nextN(n: number): Thunk {
   return (dispatch, getState) => {
-    const nextTrackId = Selectors.getNextTrackId(getState(), n);
+    const state = getState();
+    if (state.media.shuffle) {
+      const fromHistory = shuffleHistoryStep(state, n);
+      if (fromHistory) {
+        dispatch(playTrack(fromHistory.id, fromHistory.historyIndex));
+        return;
+      }
+      if (n < 0) {
+        // Раньше в истории ничего нет: начинаем текущий трек сначала.
+        dispatch({ type: SEEK_TO_PERCENT_COMPLETE, percent: 0 });
+        return;
+      }
+    }
+    const nextTrackId = Selectors.getNextTrackId(state, n);
     if (nextTrackId == null) {
       dispatch({ type: IS_STOPPED });
       return;

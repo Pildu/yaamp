@@ -28,6 +28,46 @@ export interface PlaylistState {
   source: string | null;
   // Yaamp: играет ли сейчас «Моя волна» (подсвечивает её кнопку).
   myWave: boolean;
+  // Yaamp: история сыгранных треков. При shuffle «назад» идёт по ней,
+  // а не выбирает новый случайный трек.
+  playHistory: number[];
+  playHistoryIndex: number;
+}
+
+const PLAY_HISTORY_LIMIT = 200;
+
+// Убирает удалённые из плейлиста треки из истории, сохраняя позицию.
+function withoutRemovedFromHistory(
+  state: PlaylistState,
+  removed: Set<number>
+): Pick<PlaylistState, "playHistory" | "playHistoryIndex"> {
+  let playHistoryIndex = state.playHistoryIndex;
+  const playHistory = state.playHistory.filter((id, i) => {
+    if (!removed.has(id)) return true;
+    if (i <= state.playHistoryIndex) playHistoryIndex--;
+    return false;
+  });
+  return { playHistory, playHistoryIndex: Math.max(-1, playHistoryIndex) };
+}
+
+// Запоминает трек в истории. Переход по самой истории только сдвигает
+// указатель; новый трек отбрасывает «будущее» после указателя, как в браузере.
+function recordPlay(
+  state: PlaylistState,
+  id: number,
+  historyIndex?: number
+): Pick<PlaylistState, "playHistory" | "playHistoryIndex"> {
+  if (historyIndex != null) {
+    return { playHistory: state.playHistory, playHistoryIndex: historyIndex };
+  }
+  if (state.playHistory[state.playHistoryIndex] === id) {
+    return { playHistory: state.playHistory, playHistoryIndex: state.playHistoryIndex };
+  }
+  const playHistory = [
+    ...state.playHistory.slice(0, state.playHistoryIndex + 1),
+    id,
+  ].slice(-PLAY_HISTORY_LIMIT);
+  return { playHistory, playHistoryIndex: playHistory.length - 1 };
 }
 
 const defaultPlaylistState: PlaylistState = {
@@ -37,6 +77,8 @@ const defaultPlaylistState: PlaylistState = {
   selectedTracks: new Set(),
   source: null,
   myWave: false,
+  playHistory: [],
+  playHistoryIndex: -1,
 };
 
 function toggleSetMembership<T>(set: Set<T>, value: T): void {
@@ -108,6 +150,8 @@ const playlist = (
         currentTrack: null,
         selectedTracks: new Set(),
         lastSelectedIndex: null,
+        playHistory: [],
+        playHistoryIndex: -1,
       };
     case REMOVE_TRACKS:
       // TODO: Consider disposing of ObjectUrls
@@ -124,6 +168,7 @@ const playlist = (
         ),
         // TODO: This could probably be made to work, but we clear it just to be safe.
         lastSelectedIndex: null,
+        ...withoutRemovedFromHistory(state, actionIds),
       };
     case REVERSE_LIST:
       return {
@@ -160,6 +205,7 @@ const playlist = (
       return {
         ...state,
         currentTrack: action.id,
+        ...recordPlay(state, action.id, action.historyIndex),
       };
     case DRAG_SELECTED:
       return {

@@ -31600,13 +31600,52 @@ function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbol
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { (0,defineProperty/* default */.Z)(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 
 
+const PLAY_HISTORY_LIMIT = 200;
+
+// Убирает удалённые из плейлиста треки из истории, сохраняя позицию.
+function withoutRemovedFromHistory(state, removed) {
+  let playHistoryIndex = state.playHistoryIndex;
+  const playHistory = state.playHistory.filter((id, i) => {
+    if (!removed.has(id)) return true;
+    if (i <= state.playHistoryIndex) playHistoryIndex--;
+    return false;
+  });
+  return {
+    playHistory,
+    playHistoryIndex: Math.max(-1, playHistoryIndex)
+  };
+}
+
+// Запоминает трек в истории. Переход по самой истории только сдвигает
+// указатель; новый трек отбрасывает «будущее» после указателя, как в браузере.
+function recordPlay(state, id, historyIndex) {
+  if (historyIndex != null) {
+    return {
+      playHistory: state.playHistory,
+      playHistoryIndex: historyIndex
+    };
+  }
+  if (state.playHistory[state.playHistoryIndex] === id) {
+    return {
+      playHistory: state.playHistory,
+      playHistoryIndex: state.playHistoryIndex
+    };
+  }
+  const playHistory = [...state.playHistory.slice(0, state.playHistoryIndex + 1), id].slice(-PLAY_HISTORY_LIMIT);
+  return {
+    playHistory,
+    playHistoryIndex: playHistory.length - 1
+  };
+}
 const defaultPlaylistState = {
   trackOrder: [],
   currentTrack: null,
   lastSelectedIndex: null,
   selectedTracks: new Set(),
   source: null,
-  myWave: false
+  myWave: false,
+  playHistory: [],
+  playHistoryIndex: -1
 };
 function toggleSetMembership(set, value) {
   if (set.has(value)) {
@@ -31664,7 +31703,9 @@ const playlist = (state = defaultPlaylistState, action) => {
         trackOrder: [],
         currentTrack: null,
         selectedTracks: new Set(),
-        lastSelectedIndex: null
+        lastSelectedIndex: null,
+        playHistory: [],
+        playHistoryIndex: -1
       });
     case REMOVE_TRACKS:
       // TODO: Consider disposing of ObjectUrls
@@ -31678,7 +31719,7 @@ const playlist = (state = defaultPlaylistState, action) => {
         selectedTracks: new Set(Array.from(state.selectedTracks).filter(id => actionIds.has(id))),
         // TODO: This could probably be made to work, but we clear it just to be safe.
         lastSelectedIndex: null
-      });
+      }, withoutRemovedFromHistory(state, actionIds));
     case REVERSE_LIST:
       return _objectSpread(_objectSpread({}, state), {}, {
         trackOrder: [...state.trackOrder].reverse(),
@@ -31712,7 +31753,7 @@ const playlist = (state = defaultPlaylistState, action) => {
     case BUFFER_TRACK:
       return _objectSpread(_objectSpread({}, state), {}, {
         currentTrack: action.id
-      });
+      }, recordPlay(state, action.id, action.historyIndex));
     case DRAG_SELECTED:
       return _objectSpread(_objectSpread({}, state), {}, {
         trackOrder: moveSelected(state.trackOrder, i => state.selectedTracks.has(state.trackOrder[i]), action.offset),
@@ -34171,19 +34212,21 @@ function closeWindowAndSave(windowId) {
 
 
 
-function playTrack(id) {
+function playTrack(id, historyIndex) {
   return (dispatch, getState) => {
     const state = getState();
     const isStopped = getMediaStatus(state) === MEDIA_STATUS.STOPPED;
     if (isStopped) {
       dispatch({
         type: BUFFER_TRACK,
-        id
+        id,
+        historyIndex
       });
     } else {
       dispatch({
         type: PLAY_TRACK,
-        id
+        id,
+        historyIndex
       });
     }
   };
@@ -34227,9 +34270,47 @@ function media_stop() {
     type: STOP
   };
 }
+
+// Yaamp: при shuffle «назад» и «вперёд» сначала ходят по истории
+// сыгранных треков; новый случайный трек выбирается, только когда
+// история впереди закончилась.
+function shuffleHistoryStep(state, n) {
+  const {
+    playHistory,
+    playHistoryIndex,
+    trackOrder
+  } = state.playlist;
+  const inPlaylist = new Set(trackOrder);
+  const step = n < 0 ? -1 : 1;
+  for (let i = playHistoryIndex + step; i >= 0 && i < playHistory.length; i += step) {
+    if (inPlaylist.has(playHistory[i])) {
+      return {
+        id: playHistory[i],
+        historyIndex: i
+      };
+    }
+  }
+  return null;
+}
 function media_nextN(n) {
   return (dispatch, getState) => {
-    const nextTrackId = getNextTrackId(getState(), n);
+    const state = getState();
+    if (state.media.shuffle) {
+      const fromHistory = shuffleHistoryStep(state, n);
+      if (fromHistory) {
+        dispatch(playTrack(fromHistory.id, fromHistory.historyIndex));
+        return;
+      }
+      if (n < 0) {
+        // Раньше в истории ничего нет: начинаем текущий трек сначала.
+        dispatch({
+          type: SEEK_TO_PERCENT_COMPLETE,
+          percent: 0
+        });
+        return;
+      }
+    }
+    const nextTrackId = getNextTrackId(state, n);
     if (nextTrackId == null) {
       dispatch({
         type: IS_STOPPED
