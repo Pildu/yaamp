@@ -39319,7 +39319,7 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
       children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
         onClick: async () => {
           MainContextMenu_ipcRenderer.invoke("openLink", {
-            link: "https://yaamp.ru/"
+            link: `https://music.yandex.ru/users/${data.uid}/playlists/${data.kind}`
           }).then(() => {});
         },
         label: data.title
@@ -39336,7 +39336,7 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
     }) : /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: async () => {
         MainContextMenu_ipcRenderer.invoke("openLink", {
-          link: "https://yaamp.ru/"
+          link: "https://github.com/Pildu/yaamp"
         }).then(() => {});
       },
       label: "Yaamp"
@@ -39560,7 +39560,7 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
           link: "https://yaamp.ru/donate.php"
         }).then(() => {});
       },
-      label: "\u041F\u043E\u0434\u0434\u0435\u0440\u0436\u0430\u0442\u044C \u043F\u0440\u043E\u0435\u043A\u0442"
+      label: "\u041F\u043E\u0434\u0434\u0435\u0440\u0436\u0430\u0442\u044C \u0430\u0432\u0442\u043E\u0440\u0430 Yaamp"
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: async () => {
         MainContextMenu_ipcRenderer.invoke("logout").then(() => {});
@@ -41085,7 +41085,7 @@ const MainWindow = /*#__PURE__*/react.memo(({
         title: "Yaamp",
         onClick: async () => {
           MainWindow_ipcRenderer.invoke("openLink", {
-            link: "https://yaamp.ru/"
+            link: "https://github.com/Pildu/yaamp"
           }).then(() => {});
         }
       })]

@@ -26,8 +26,8 @@
     "dist": "yarn run build && build --x64",
     "deploy-webamp": "yarn run build:webamp"
   },
-  "homepage": "https://yaamp.ru",
-  "repository": "https://github.com/umnik1/yaamp",
+  "homepage": "https://github.com/Pildu/yaamp",
+  "repository": "https://github.com/Pildu/yaamp",
   "author": "Maksim Chingin <colorless-unknown@yandex.ru>",
   "license": "MIT",
   "dependencies": {
@@ -86,7 +86,10 @@
     "afterPack": "./scripts/after-pack.js",
     "mac": {
       "category": "public.app-category.music",
-      "target": "pkg"
+      "target": [
+        "pkg",
+        "zip"
+      ]
     },
     "win": {
       "target": "nsis-web",
@@ -101,7 +104,7 @@
     },
     "publish": {
       "provider": "github",
-      "owner": "umnik1"
+      "owner": "Pildu"
     }
   },
   "jest": {

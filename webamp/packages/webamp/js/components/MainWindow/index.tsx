@@ -136,7 +136,7 @@ const MainWindow = React.memo(({ analyser, filePickers }: Props) => {
           href="#"
           title="Yaamp"
           onClick={async () => {
-            ipcRenderer.invoke("openLink", {link: "https://yaamp.ru/"}).then(() => {})
+            ipcRenderer.invoke("openLink", {link: "https://github.com/Pildu/yaamp"}).then(() => {})
           }}
         />
       </FocusTarget>

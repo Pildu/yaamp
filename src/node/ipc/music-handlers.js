@@ -95,8 +95,8 @@ function registerMusicHandlers(client) {
       state: `${artist.join(', ')}`,
       largeImageKey: 'https://' + element.coverUri.replace('%%', '200x200'),
       largeImageText: `${artist.join(', ')} - ${element.title}`,
-      smallImageKey: 'https://yaamp.ru/icon.png',
-      smallImageText: 'Yaamp.ru',
+      smallImageKey: 'https://raw.githubusercontent.com/Pildu/yaamp/main/res/icon.png',
+      smallImageText: 'Yaamp',
       buttons: [
         {
           label: 'Listen to this track',

@@ -4,6 +4,18 @@ const electron = require('electron')
 const isDev = require('electron-is-dev')
 const htmlToText = require('html-to-text')
 
+const RELEASES_URL = 'https://github.com/Pildu/yaamp/releases/latest'
+
+function formatReleaseNotes(notes) {
+  if (!notes) {
+    return ''
+  }
+  const html = Array.isArray(notes)
+    ? notes.reduce((acc, n) => acc + n.version + '<hr>' + (n.note || ''), '')
+    : String(notes)
+  return htmlToText.fromString(html, { singleNewLineParagraphs: true })
+}
+
 function checkForUpdatesAndNotify() {
   if (isDev) {
     console.warn('Updates are not checked in dev mode')
@@ -25,16 +37,13 @@ function checkForUpdatesAndNotify() {
         `Доступна новая версия: ${info.version}.`,
         ` Хотите её скачать?`,
       ].join(''),
-      detail: htmlToText.fromString(
-        info.releaseNotes.reduce((acc, n) => acc + n.version + '<hr>' + n.note, ''),
-        { singleNewLineParagraphs: true }
-      ),
+      detail: formatReleaseNotes(info.releaseNotes),
       noLink: true,
-    }, (choice) => {
-      if (choice === 0) {
-        electron.shell.openExternal('https://yaamp.ru')
+    }).then(({ response }) => {
+      if (response === 0) {
+        electron.shell.openExternal(RELEASES_URL)
       }
-    })
+    }).catch((err) => log.error('Update dialog failed', err))
   })
 
   autoUpdater.on('error', (err) => {

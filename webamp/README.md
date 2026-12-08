@@ -1,6 +1,6 @@
 ### Front Yammp
 
-Исходники фронта-плейра проекта [Yaamp.ru](http://yaamp.ru/ "Yaamp.ru").
+Исходники фронта-плейера проекта [Yaamp](https://github.com/Pildu/yaamp).
 
 Весь код, это модифицированный форк проекта - [Webamp](https://github.com/captbaritone/webamp "Webamp")
 
@@ -8,4 +8,4 @@
 
 `yarn install`
 
-**Основа на электроне доступна тут:** https://github.com/umnik1/yaamp
+**Основа на электроне доступна тут:** https://github.com/Pildu/yaamp

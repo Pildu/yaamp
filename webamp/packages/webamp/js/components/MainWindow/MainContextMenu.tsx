@@ -106,7 +106,7 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
         (data.uid) ? (
           <>
           <Node onClick={async () => {
-            ipcRenderer.invoke("openLink", { link: "https://yaamp.ru/" }).then(() => { });
+            ipcRenderer.invoke("openLink", { link: `https://music.yandex.ru/users/${data.uid}/playlists/${data.kind}` }).then(() => { });
           } } label={data.title} />
           <Node onClick={async () => {
             ipcRenderer.invoke("setPlaylistRecomendation", { uid: data.uid, kind: data.kind, title: data.title }).then(() => { });
@@ -114,7 +114,7 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
         </>
         ) : (
           <Node onClick={async () => {
-            ipcRenderer.invoke("openLink", {link: "https://yaamp.ru/"}).then(() => {})
+            ipcRenderer.invoke("openLink", {link: "https://github.com/Pildu/yaamp"}).then(() => {})
           }} label="Yaamp" />
         )
       }
@@ -295,7 +295,7 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
       <Hr />
       <Node onClick={async () => {
         ipcRenderer.invoke("openLink", {link: "https://yaamp.ru/donate.php"}).then(() => {})
-      }} label="Поддержать проект" />
+      }} label="Поддержать автора Yaamp" />
       <Hr />
       <Node onClick={async () => {
         ipcRenderer.invoke("logout").then(() => {})
