@@ -1,6 +1,6 @@
 {
   "name": "yaamp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Winamp + Yandex Music",
   "main": "main.js",
   "targets": {
@@ -84,6 +84,9 @@
       "output": "artifacts"
     },
     "afterPack": "./scripts/after-pack.js",
+    "pkg": {
+      "isRelocatable": false
+    },
     "mac": {
       "category": "public.app-category.music",
       "target": [
