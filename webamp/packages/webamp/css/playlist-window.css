@@ -332,3 +332,12 @@
 #webamp .playlist-middle-center.with-source .playlist-tracks-wrapper {
   height: calc(100% - 13px) !important;
 }
+
+/* Yaamp: иконки поверх кнопок скина. Нажатая кнопка чуть темнеет. */
+#webamp .yaamp-playlist-button {
+  cursor: pointer;
+}
+#webamp .yaamp-playlist-button:active .yaamp-skin-icon,
+#webamp #clutter-bar div:active > .yaamp-skin-icon {
+  filter: brightness(0.8);
+}

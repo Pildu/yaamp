@@ -6,6 +6,8 @@ import * as Actions from "../../actionCreators";
 import * as Selectors from "../../selectors";
 import { useTypedSelector, useActionCreator } from "../../hooks";
 
+const { ipcRenderer } = window.require("electron");
+
 const SEPARATOR = "  ***  ";
 
 const CHAR_WIDTH = 5;
@@ -131,7 +133,8 @@ const Marquee = React.memo(() => {
       id="marquee"
       className="text"
       onMouseDown={handleMouseDown}
-      title="Song Title"
+      onDoubleClick={() => ipcRenderer.invoke("openPlayNow")}
+      title="Двойной клик — открыть в Яндекс Музыке"
     >
       <div
         style={{

@@ -231,7 +231,7 @@ exports.parseAni = parseAni;
 
 /***/ }),
 
-/***/ 3110:
+/***/ 8148:
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -1441,9 +1441,9 @@ const SET_PLAYLIST_SCROLL_POSITION = "SET_PLAYLIST_SCROLL_POSITION";
 const CLICKED_TRACK = "CLICKED_TRACK";
 const CTRL_CLICKED_TRACK = "CTRL_CLICKED_TRACK";
 const SHIFT_CLICKED_TRACK = "SHIFT_CLICKED_TRACK";
-const SELECT_ALL = "SELECT_ALL";
+const actionTypes_SELECT_ALL = "SELECT_ALL";
 const SELECT_ZERO = "SELECT_ZERO";
-const INVERT_SELECTION = "INVERT_SELECTION";
+const actionTypes_INVERT_SELECTION = "INVERT_SELECTION";
 const REMOVE_ALL_TRACKS = "REMOVE_ALL_TRACKS";
 const CROP_TRACKS = "CROP_TRACKS";
 const FILE_INFO = "FILE_INFO";
@@ -1509,7 +1509,7 @@ const WINDOWS = {
   HISTORY: "history",
   LYRICS: "lyrics"
 };
-const LOAD_STYLE = {
+const constants_LOAD_STYLE = {
   BUFFER: "BUFFER",
   PLAY: "PLAY",
   NONE: "NONE"
@@ -1900,7 +1900,7 @@ const playlist = (state = defaultPlaylistState, action) => {
       return _objectSpread(_objectSpread({}, state), {}, {
         selectedTracks
       });
-    case SELECT_ALL:
+    case actionTypes_SELECT_ALL:
       return _objectSpread(_objectSpread({}, state), {}, {
         selectedTracks: new Set(state.trackOrder)
       });
@@ -1908,7 +1908,7 @@ const playlist = (state = defaultPlaylistState, action) => {
       return _objectSpread(_objectSpread({}, state), {}, {
         selectedTracks: new Set()
       });
-    case INVERT_SELECTION:
+    case actionTypes_INVERT_SELECTION:
       return _objectSpread(_objectSpread({}, state), {}, {
         selectedTracks: new Set(state.trackOrder.filter(id => !state.selectedTracks.has(id)))
       });
@@ -2810,7 +2810,7 @@ async function genStringFromFileReference(fileReference) {
     reader.readAsText(fileReference);
   });
 }
-async function promptForFileReferences({
+async function fileUtils_promptForFileReferences({
   accept,
   directory = false
 } = {
@@ -3498,7 +3498,7 @@ const getTrackUrl = state => {
 const getTrackOrder = state => state.playlist.trackOrder;
 const getTrackCount = (0,lib/* createSelector */.P1)(getTrackOrder, trackOrder => trackOrder.length);
 const getOrderedTracks = (0,lib/* createSelector */.P1)(getTracks, getTrackOrder, (tracks, trackOrder) => trackOrder.filter(id => tracks[id]));
-const getUserTracks = (0,lib/* createSelector */.P1)(getTracks, getTrackOrder, (tracks, trackOrder) => trackOrder.map(id => {
+const selectors_getUserTracks = (0,lib/* createSelector */.P1)(getTracks, getTrackOrder, (tracks, trackOrder) => trackOrder.map(id => {
   const track = tracks[id];
   return {
     url: track.url,
@@ -3666,7 +3666,7 @@ const getMinimalMediaText = (0,lib/* createSelector */.P1)(getCurrentTrackNumber
 const getMediaText = (0,lib/* createSelector */.P1)(getMinimalMediaText, getDuration, (minimalMediaText, duration) => minimalMediaText == null ? null : `${minimalMediaText} (${getTimeStr(duration)})`);
 const getNumberOfTracks = state => getTrackOrder(state).length;
 const getPlaylistDuration = (0,lib/* createSelector */.P1)(getTracks, tracks => Object.values(tracks).reduce((total, track) => total + (track.duration || 0), 0));
-const getPlaylistURL = (0,lib/* createSelector */.P1)(getNumberOfTracks, getPlaylistDuration, getTrackOrder, getTracks, selectors_getTrackDisplayName, (numberOfTracks, playlistDuration, trackOrder, tracks, getDisplayName) => createPlaylistURL({
+const selectors_getPlaylistURL = (0,lib/* createSelector */.P1)(getNumberOfTracks, getPlaylistDuration, getTrackOrder, getTracks, selectors_getTrackDisplayName, (numberOfTracks, playlistDuration, trackOrder, tracks, getDisplayName) => createPlaylistURL({
   numberOfTracks,
   averageTrackLength: getTimeStr(playlistDuration / numberOfTracks),
   // TODO: Handle hours
@@ -6899,7 +6899,7 @@ function addTracksFromReferences(fileReferences, loadStyle, atIndex) {
 }
 const SKIN_FILENAME_MATCHER = new RegExp("(wsz|zip)$", "i");
 const EQF_FILENAME_MATCHER = new RegExp("eqf$", "i");
-function loadFilesFromReferences(fileReferences, loadStyle = LOAD_STYLE.PLAY, atIndex = undefined) {
+function loadFilesFromReferences(fileReferences, loadStyle = constants_LOAD_STYLE.PLAY, atIndex = undefined) {
   return dispatch => {
     if (fileReferences.length < 1) {
       return;
@@ -7039,7 +7039,7 @@ function setSkinFromUrl(url) {
 function _openFileDialog(accept, expectedType) {
   return async dispatch => {
     var _fileReferences$;
-    const fileReferences = await promptForFileReferences({
+    const fileReferences = await fileUtils_promptForFileReferences({
       accept
     });
     dispatch({
@@ -7079,7 +7079,7 @@ function fetchMediaDuration(url, id) {
     });
   };
 }
-function files_loadMedia(e, loadStyle = LOAD_STYLE.NONE, atIndex = 0) {
+function files_loadMedia(e, loadStyle = constants_LOAD_STYLE.NONE, atIndex = 0) {
   const {
     files
   } = e.dataTransfer;
@@ -7096,20 +7096,20 @@ function files_loadMedia(e, loadStyle = LOAD_STYLE.NONE, atIndex = 0) {
     dispatch(loadFilesFromReferences(files, loadStyle, atIndex));
   };
 }
-function files_loadMediaFiles(tracks, loadStyle = LOAD_STYLE.NONE, atIndex = 0) {
+function files_loadMediaFiles(tracks, loadStyle = constants_LOAD_STYLE.NONE, atIndex = 0) {
   return dispatch => {
-    if (loadStyle === LOAD_STYLE.PLAY) {
+    if (loadStyle === constants_LOAD_STYLE.PLAY) {
       // I'm the worst. It just so happens that in every case that we autoPlay,
       // we should also clear all tracks.
       dispatch(playlist_removeAllTracks());
     }
     tracks.forEach((track, i) => {
-      const priority = i === 0 ? loadStyle : LOAD_STYLE.NONE;
+      const priority = i === 0 ? loadStyle : constants_LOAD_STYLE.NONE;
       dispatch(files_loadMediaFile(track, priority, atIndex + i));
     });
   };
 }
-function files_loadMediaFile(track, priority = LOAD_STYLE.NONE, atIndex = 0) {
+function files_loadMediaFile(track, priority = constants_LOAD_STYLE.NONE, atIndex = 0) {
   return dispatch => {
     const id = uniqueId();
     const {
@@ -7134,19 +7134,19 @@ function files_loadMediaFile(track, priority = LOAD_STYLE.NONE, atIndex = 0) {
       atIndex
     });
     switch (priority) {
-      case LOAD_STYLE.BUFFER:
+      case constants_LOAD_STYLE.BUFFER:
         dispatch({
           type: BUFFER_TRACK,
           id
         });
         break;
-      case LOAD_STYLE.PLAY:
+      case constants_LOAD_STYLE.PLAY:
         dispatch({
           type: PLAY_TRACK,
           id
         });
         break;
-      case LOAD_STYLE.NONE:
+      case constants_LOAD_STYLE.NONE:
       default:
         // If we're not going to load this right away,
         // we should set duration on our own
@@ -7285,10 +7285,10 @@ function files_downloadPreset() {
   };
 }
 
-function files_downloadHtmlPlaylist() {
+function downloadHtmlPlaylist() {
   return (dispatch, getState) => {
     const uri = getPlaylistURL(getState());
-    downloadURI(uri, "Winamp Playlist.html");
+    Utils.downloadURI(uri, "Winamp Playlist.html");
   };
 }
 let el = document.createElement("input");
@@ -7303,13 +7303,13 @@ typeof el.mozdirectory !== "undefined" ||
 typeof el.directory !== "undefined";
 // Release our reference
 el = null;
-function files_addFilesAtIndex(nextIndex) {
+function addFilesAtIndex(nextIndex) {
   return async dispatch => {
     const fileReferences = await promptForFileReferences();
     dispatch(addTracksFromReferences(fileReferences, LOAD_STYLE.NONE, nextIndex));
   };
 }
-function files_addDirAtIndex(nextIndex) {
+function addDirAtIndex(nextIndex) {
   return async dispatch => {
     if (!DIR_SUPPORT) {
       alert("Not supported in your browser");
@@ -7321,7 +7321,7 @@ function files_addDirAtIndex(nextIndex) {
     dispatch(addTracksFromReferences(fileReferences, LOAD_STYLE.NONE, nextIndex));
   };
 }
-function files_addFilesFromUrl(atIndex = 0) {
+function addFilesFromUrl(atIndex = 0) {
   return async (dispatch, getState, {
     handleAddUrlEvent
   }) => {
@@ -7336,14 +7336,14 @@ function files_addFilesFromUrl(atIndex = 0) {
     }
   };
 }
-function files_addFilesFromList() {
+function addFilesFromList() {
   return async (dispatch, getState, {
     handleLoadListEvent
   }) => {
     if (handleLoadListEvent) {
       const tracks = await handleLoadListEvent();
       if (tracks != null) {
-        dispatch(playlist_removeAllTracks());
+        dispatch(removeAllTracks());
         dispatch(files_loadMediaFiles(tracks, LOAD_STYLE.NONE, 0));
         return;
       }
@@ -7352,7 +7352,7 @@ function files_addFilesFromList() {
     }
   };
 }
-function files_saveFilesToList() {
+function saveFilesToList() {
   return (dispatch, getState, {
     handleSaveListEvent
   }) => {
@@ -8064,9 +8064,9 @@ function useCursorPositionRef() {
 // https://stackoverflow.com/a/13259049/1263117
 function useIsHovered() {
   const cursorRef = useCursorPositionRef();
-  const [hover, setHover] = (0,react.useState)(false);
-  const [node, setNode] = (0,react.useState)(null);
-  (0,react.useLayoutEffect)(() => {
+  const [hover, setHover] = useState(false);
+  const [node, setNode] = useState(null);
+  useLayoutEffect(() => {
     if (node == null) {
       setHover(false);
       return;
@@ -8092,7 +8092,7 @@ function useIsHovered() {
   };
 }
 function useOnClickAway(ref, callback) {
-  (0,react.useEffect)(() => {
+  useEffect(() => {
     if (ref == null || callback == null) {
       return;
     }
@@ -8680,7 +8680,7 @@ function PresetOverlay({
     return presetElms;
   }, [currentPresetIndex, height, maxListIndex, presetKeys, selectedListIndex]);
   const loadLocalDir = (0,react.useCallback)(async () => {
-    const fileReferences = await promptForFileReferences({
+    const fileReferences = await fileUtils_promptForFileReferences({
       directory: true
     });
     if (unmountedRef.current) {
@@ -8918,7 +8918,7 @@ function ContextMenu({
 ;// CONCATENATED MODULE: ./js/components/ContextMenuWrapper.tsx
 
 
-const ContextMenuWrapper_excluded = ["children", "renderContents", "shouldOpen"];
+const ContextMenuWrapper_excluded = ["children", "renderContents", "shouldOpen", "openOnClick", "style"];
 function ContextMenuWrapper_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function ContextMenuWrapper_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ContextMenuWrapper_ownKeys(Object(t), !0).forEach(function (r) { (0,defineProperty/* default */.Z)(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ContextMenuWrapper_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 
@@ -8949,7 +8949,9 @@ function ContextMenuWraper(_ref) {
   let {
       children,
       renderContents,
-      shouldOpen
+      shouldOpen,
+      openOnClick,
+      style
     } = _ref,
     passThroughProps = _objectWithoutProperties(_ref, ContextMenuWrapper_excluded);
   const [openPosition, setOpenPosition] = (0,react.useState)(null);
@@ -8986,6 +8988,24 @@ function ContextMenuWraper(_ref) {
     e.preventDefault();
     e.stopPropagation();
   }, [shouldOpen]);
+  const handleClick = (0,react.useCallback)(e => {
+    if (openPosition != null) {
+      // Повторный клик закрывает меню (это сделает глобальный обработчик).
+      return;
+    }
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = rect.left + window.pageXOffset;
+    const y = rect.bottom + window.pageYOffset;
+    setOpenPosition({
+      x,
+      y,
+      aboveY: rect.top + window.pageYOffset
+    });
+    setMenuPosition({
+      x,
+      y
+    });
+  }, [openPosition]);
   (0,react.useLayoutEffect)(() => {
     if (openPosition == null) {
       return;
@@ -9020,7 +9040,10 @@ function ContextMenuWraper(_ref) {
         y: clickY
       } = openPosition;
       const nextX = placeMenu(clickX, menuRect.width, area.left, area.right);
-      const nextY = placeMenu(clickY, menuRect.height, area.top, area.bottom);
+      let nextY = placeMenu(clickY, menuRect.height, area.top, area.bottom);
+      if (nextY !== clickY && openPosition.aboveY != null) {
+        nextY = Math.max(area.top, openPosition.aboveY - menuRect.height);
+      }
       setMenuPosition(prev => {
         if ((prev === null || prev === void 0 ? void 0 : prev.x) === nextX && (prev === null || prev === void 0 ? void 0 : prev.y) === nextY) {
           return prev;
@@ -9063,7 +9086,8 @@ function ContextMenuWraper(_ref) {
   }, [openPosition, closeMenu, handleGlobalClick]);
   return /*#__PURE__*/(0,jsx_runtime.jsxs)("div", ContextMenuWrapper_objectSpread(ContextMenuWrapper_objectSpread({
     onContextMenu: handleRightClick,
-    style: {
+    onClick: openOnClick ? handleClick : undefined,
+    style: style !== null && style !== void 0 ? style : {
       width: "100%",
       height: "100%"
     }
@@ -9419,11 +9443,254 @@ const SkinContextMenu = () => {
   });
 };
 /* harmony default export */ const SkinsContextMenu = (SkinContextMenu);
+;// CONCATENATED MODULE: ./js/components/YandexMenus.tsx
+// Yaamp: пункты меню с музыкой Яндекса. Одни и те же пункты показываются
+// в главном меню, в кнопках внизу плейлиста и по клику на название плейлиста.
+
+
+
+
+
+
+
+const {
+  ipcRenderer: YandexMenus_ipcRenderer
+} = window.require("electron");
+
+// Загружает данные один раз за открытие меню.
+function useInvoke(channel, fallback) {
+  const [value, setValue] = (0,react.useState)(fallback);
+  (0,react.useEffect)(() => {
+    let alive = true;
+    YandexMenus_ipcRenderer.invoke(channel).then(result => alive && result != null && setValue(result)).catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [channel]);
+  return [value, setValue];
+}
+const play = (channel, data) => {
+  YandexMenus_ipcRenderer.invoke(channel, data).catch(() => {});
+};
+function PlaylistItems() {
+  const [playlists] = useInvoke("getUserPlaylists", []);
+  if (playlists.length === 0) {
+    return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430\u2026"
+    });
+  }
+  return /*#__PURE__*/(0,jsx_runtime.jsx)(jsx_runtime.Fragment, {
+    children: playlists.map(playlist => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: playlist.title,
+      onClick: () => play("setPlaylist", {
+        uid: playlist.uid,
+        kind: playlist.kind
+      })
+    }, `${playlist.uid}:${playlist.kind}`))
+  });
+}
+function ArtistItems() {
+  const [artists] = useInvoke("getUserArtists", []);
+  return /*#__PURE__*/(0,jsx_runtime.jsx)(jsx_runtime.Fragment, {
+    children: artists.map(artist => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: artist.title,
+      onClick: () => play("setArtist", {
+        id: artist.id,
+        title: artist.title
+      })
+    }, artist.id))
+  });
+}
+function AlbumItems() {
+  const [albums] = useInvoke("getUserAlbums", []);
+  return /*#__PURE__*/(0,jsx_runtime.jsx)(jsx_runtime.Fragment, {
+    children: albums.map(album => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: album.title,
+      onClick: () => play("setAlbum", {
+        id: album.id
+      })
+    }, album.id))
+  });
+}
+function StationItems() {
+  const [rotors] = useInvoke("getRotor", []);
+  return /*#__PURE__*/(0,jsx_runtime.jsx)(jsx_runtime.Fragment, {
+    children: rotors.map(rotor => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: rotor.title,
+      onClick: () => play("setRotor", {
+        id: rotor.id,
+        title: rotor.title
+      })
+    }, rotor.id))
+  });
+}
+function LandingItems() {
+  const [lendings] = useInvoke("lendings", []);
+  return /*#__PURE__*/(0,jsx_runtime.jsx)(jsx_runtime.Fragment, {
+    children: lendings.map(result => {
+      const playlist = result.data.data;
+      return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+        label: playlist.title,
+        onClick: () => play("setPlaylist", {
+          uid: playlist.uid,
+          kind: playlist.kind,
+          title: playlist.title
+        })
+      }, `${playlist.uid}:${playlist.kind}`);
+    })
+  });
+}
+
+// Выбор, что играть: кнопка ADD, клик по названию плейлиста, главное меню.
+function SourceMenuItems() {
+  return /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
+    children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: "\u041C\u043E\u044F \u0432\u043E\u043B\u043D\u0430",
+      onClick: () => play("setMywave")
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: "\u041C\u043D\u0435 \u043D\u0440\u0430\u0432\u0438\u0442\u0441\u044F",
+      onClick: () => play("setMyloved")
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
+      label: "\u041C\u043E\u0438 \u043F\u043B\u0435\u0439\u043B\u0438\u0441\u0442\u044B",
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistItems, {})
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
+      label: "\u0410\u043B\u044C\u0431\u043E\u043C\u044B",
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(AlbumItems, {})
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
+      label: "\u0418\u0441\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u0438",
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(ArtistItems, {})
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
+      label: "\u0421\u0442\u0430\u043D\u0446\u0438\u0438",
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(StationItems, {})
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
+      label: "\u041F\u043E\u0434\u0431\u043E\u0440\u043A\u0438",
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(LandingItems, {})
+    })]
+  });
+}
+
+// Поиск исполнителей и альбомов: поле ввода прямо в меню.
+function SearchItems() {
+  const [results, setResults] = (0,react.useState)([]);
+  const inputRef = (0,react.useRef)(null);
+  // Меню сначала появляется скрытым и только потом встаёт на место,
+  // поэтому autoFocus не срабатывает: ставим фокус чуть позже.
+  (0,react.useEffect)(() => {
+    const timer = setTimeout(() => {
+      const input = inputRef.current;
+      if (input && input.offsetParent !== null) input.focus();
+    }, 50);
+    return () => clearTimeout(timer);
+  }, []);
+  const handleChange = event => {
+    const searchText = event.target.value;
+    if (!searchText.trim()) {
+      setResults([]);
+      return;
+    }
+    YandexMenus_ipcRenderer.invoke("search", {
+      searchText
+    }).then(rs => setResults(rs || [])).catch(() => {});
+  };
+  return /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
+    children: [/*#__PURE__*/(0,jsx_runtime.jsx)("li", {
+      className: "input",
+      id: "notClose",
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)("input", {
+        className: "searchField",
+        type: "text",
+        id: "notClose",
+        placeholder: "\u0418\u0441\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C \u0438\u043B\u0438 \u0430\u043B\u044C\u0431\u043E\u043C",
+        ref: inputRef,
+        onChange: handleChange
+      })
+    }), results.length > 0 && /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), results.map(result => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: result.name,
+      onClick: () => {
+        if (result.type === "artist") play("setArtist", {
+          id: result.id
+        });
+        if (result.type === "album") play("setAlbum", {
+          id: result.id
+        });
+      }
+    }, `${result.type}:${result.id}`))]
+  });
+}
+
+// «Колесо» — настройки Моей волны: занятие, характер, настроение.
+function WheelItems() {
+  const [waves, setWaves] = useInvoke("getWheelWaves", []);
+  return /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
+    children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u043A\u043E\u043B\u0435\u0441\u043E",
+      onClick: () => {
+        YandexMenus_ipcRenderer.invoke("resetWheel").then(rs => setWaves(rs || []));
+      }
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), waves.map(wave => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: wave.name,
+      onClick: () => play("setWave", wave)
+    }, wave.name))]
+  });
+}
+
+// Кнопка MISC: настройки волны, рекомендации, порядок треков.
+function WaveMenuItems() {
+  const [current] = useInvoke("nowPlaylist", {});
+  const reverseList = useActionCreator(playlist_reverseList);
+  const randomizeList = useActionCreator(playlist_randomizeList);
+  const sortListByTitle = useActionCreator(playlist_sortListByTitle);
+  return /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
+    children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
+      label: "\u041A\u043E\u043B\u0435\u0441\u043E",
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(WheelItems, {})
+    }), current && current.uid && /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: "\u0420\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0438 \u043F\u043E \u043F\u043B\u0435\u0439\u043B\u0438\u0441\u0442\u0443",
+      onClick: () => play("setPlaylistRecomendation", {
+        uid: current.uid,
+        kind: current.kind,
+        title: current.title
+      })
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsxs)(Parent, {
+      label: "\u041F\u043E\u0440\u044F\u0434\u043E\u043A \u0442\u0440\u0435\u043A\u043E\u0432",
+      children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+        label: "\u041F\u043E \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044E",
+        onClick: sortListByTitle
+      }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+        label: "\u0412 \u043E\u0431\u0440\u0430\u0442\u043D\u043E\u043C \u043F\u043E\u0440\u044F\u0434\u043A\u0435",
+        onClick: reverseList
+      }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+        label: "\u041F\u0435\u0440\u0435\u043C\u0435\u0448\u0430\u0442\u044C",
+        onClick: randomizeList
+      })]
+    })]
+  });
+}
+
+// Кнопка REM.
+function RemoveMenuItems() {
+  const removeSelected = useActionCreator(removeSelectedTracks);
+  const crop = useActionCreator(cropPlaylist);
+  const removeAll = useActionCreator(playlist_removeAllTracks);
+  return /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
+    children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: "\u0423\u0431\u0440\u0430\u0442\u044C \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0435",
+      onClick: removeSelected
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: "\u041E\u0441\u0442\u0430\u0432\u0438\u0442\u044C \u0442\u043E\u043B\u044C\u043A\u043E \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0435",
+      onClick: crop
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C \u043F\u043B\u0435\u0439\u043B\u0438\u0441\u0442",
+      onClick: removeAll
+    })]
+  });
+}
 ;// CONCATENATED MODULE: ./js/components/MainWindow/MainContextMenu.tsx
 
 const {
   ipcRenderer: MainContextMenu_ipcRenderer
 } = window.require('electron');
+
 
 
 
@@ -9452,24 +9719,10 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
   const menuOpened = useActionCreator(() => ({
     type: "MAIN_CONTEXT_MENU_OPENED"
   }));
-  const [playlists, setPlaylists] = (0,react.useState)([]);
-  const [artists, setArtists] = (0,react.useState)([]);
-  const [albums, setAlbums] = (0,react.useState)([]);
-  const [rotors, setRotors] = (0,react.useState)([]);
   const [playlistgetted, setPlaylistgetted] = (0,react.useState)(false);
-  const [searchResult, setsearchResult] = (0,react.useState)([]);
-  const [lendings, setLendings] = (0,react.useState)([]);
-  const [waves, setWaves] = (0,react.useState)([]);
   const [data, setData] = (0,react.useState)([]);
   const [userSettings, setUserSettings] = (0,react.useState)([]);
   const [apiPort, setApiPort] = (0,react.useState)('8080');
-  const handleChange = event => {
-    MainContextMenu_ipcRenderer.invoke("search", {
-      searchText: event.target.value
-    }).then(rs => {
-      setsearchResult(rs);
-    });
-  };
   const handleApiPortChange = event => {
     const port = event.target.value.toString();
     setApiPort(port);
@@ -9498,24 +9751,6 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
       setPlaylistgetted(true);
       MainContextMenu_ipcRenderer.invoke("nowPlaylist").then(data => {
         setData(data);
-      });
-      MainContextMenu_ipcRenderer.invoke('getUserPlaylists').then(rs => {
-        setPlaylists(rs);
-      });
-      MainContextMenu_ipcRenderer.invoke('getUserArtists').then(rs => {
-        setArtists(rs);
-      });
-      MainContextMenu_ipcRenderer.invoke('getUserAlbums').then(rs => {
-        setAlbums(rs);
-      });
-      MainContextMenu_ipcRenderer.invoke('getRotor').then(rs => {
-        setRotors(rs);
-      });
-      MainContextMenu_ipcRenderer.invoke('lendings').then(rs => {
-        setLendings(rs);
-      });
-      MainContextMenu_ipcRenderer.invoke('getWheelWaves').then(rs => {
-        setWaves(rs);
       });
       MainContextMenu_ipcRenderer.invoke('getSettings').then(rs => {
         var _settings$api;
@@ -9554,127 +9789,12 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
         }).then(() => {});
       },
       label: "Yaamp"
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      onClick: async () => {
-        MainContextMenu_ipcRenderer.invoke("setMywave").then(() => {});
-      },
-      label: "\u041C\u043E\u044F \u0432\u043E\u043B\u043D\u0430"
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      onClick: async () => {
-        MainContextMenu_ipcRenderer.invoke("setMyloved").then(() => {});
-      },
-      label: "\u041B\u044E\u0431\u0438\u043C\u044B\u0435 \u0442\u0440\u0435\u043A\u0438"
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u041D\u0430\u0447\u0430\u043B\u044C\u043D\u044B\u0435 \u043F\u043B\u0435\u0439\u043B\u0438\u0441\u0442\u044B",
-      children: lendings.map(result => {
-        return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-          onClick: async () => {
-            MainContextMenu_ipcRenderer.invoke("setPlaylist", {
-              uid: result.data.data.uid,
-              kind: result.data.data.kind,
-              title: result.data.data.title
-            }).then(() => {});
-          },
-          label: result.data.data.title
-        });
-      })
-    }), /*#__PURE__*/(0,jsx_runtime.jsxs)(Parent, {
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(SourceMenuItems, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
       label: "\u041A\u043E\u043B\u0435\u0441\u043E",
-      children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-        onClick: async () => {
-          MainContextMenu_ipcRenderer.invoke("resetWheel").then(rs => {
-            setWaves(rs);
-          });
-        },
-        label: "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u043A\u043E\u043B\u0435\u0441\u043E"
-      }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), waves.map(wave => {
-        return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-          onClick: async () => {
-            MainContextMenu_ipcRenderer.invoke("setWave", wave).then(() => {});
-          },
-          label: wave.name
-        });
-      })]
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsxs)(Parent, {
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(WheelItems, {})
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
       label: "\u041F\u043E\u0438\u0441\u043A...",
-      children: [/*#__PURE__*/(0,jsx_runtime.jsx)("li", {
-        className: "input",
-        id: "notClose",
-        children: /*#__PURE__*/(0,jsx_runtime.jsx)("input", {
-          className: "searchField",
-          type: "text",
-          id: "notClose",
-          placeholder: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u0442\u0435\u043A\u0441\u0442...",
-          onChange: handleChange
-        })
-      }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), searchResult.map(result => {
-        return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-          onClick: async () => {
-            if (result.type == 'artist') {
-              MainContextMenu_ipcRenderer.invoke("setArtist", {
-                id: result.id
-              }).then(() => {});
-            }
-            if (result.type == 'album') {
-              MainContextMenu_ipcRenderer.invoke("setAlbum", {
-                id: result.id
-              }).then(() => {});
-            }
-          },
-          label: result.name
-        });
-      })]
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u041F\u043B\u0435\u0439\u043B\u0438\u0441\u0442\u044B",
-      children: playlists.map(playlist => {
-        return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-          onClick: async () => {
-            MainContextMenu_ipcRenderer.invoke("setPlaylist", {
-              uid: playlist.uid,
-              kind: playlist.kind
-            }).then(() => {});
-          },
-          label: playlist.title
-        });
-      })
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u0418\u0441\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u0438",
-      children: artists.map(artist => {
-        return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-          onClick: async () => {
-            MainContextMenu_ipcRenderer.invoke("setArtist", {
-              id: artist.id,
-              title: artist.title
-            }).then(() => {});
-          },
-          label: artist.title
-        });
-      })
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u0410\u043B\u044C\u0431\u043E\u043C\u044B",
-      children: albums.map(album => {
-        return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-          onClick: async () => {
-            MainContextMenu_ipcRenderer.invoke("setAlbum", {
-              id: album.id
-            }).then(() => {});
-          },
-          label: album.title
-        });
-      })
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u0421\u0442\u0430\u043D\u0446\u0438\u0438",
-      children: rotors.map(rotor => {
-        return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-          onClick: async () => {
-            MainContextMenu_ipcRenderer.invoke("setRotor", {
-              id: rotor.id,
-              title: rotor.title
-            }).then(() => {});
-          },
-          label: rotor.title
-        });
-      })
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(SearchItems, {})
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: async () => {
         MainContextMenu_ipcRenderer.invoke("openPlayNow").then(() => {});
@@ -10594,7 +10714,158 @@ const Close = /*#__PURE__*/(0,react.memo)(() => {
   });
 });
 /* harmony default export */ const MainWindow_Close = (Close);
+;// CONCATENATED MODULE: ./js/components/SkinIcon.tsx
+// Yaamp: понятные иконки поверх кнопок скина, у которых надписи нарисованы
+// в самой картинке (O A I D V, ADD, REM и т. п.). Иконка закрывает надпись
+// плашкой цвета самой кнопки: он берётся из картинки скина, поэтому иконки
+// подходят к любому скину.
+
+
+
+
+// Контуры иконок Tabler Icons (MIT), сетка 24×24.
+
+const ICONS = {
+  menu: ["M4 6h16", "M4 12h16", "M4 18h16"],
+  heart: ["M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572"],
+  lyrics: ["M9 5a3 3 0 0 1 6 0v5a3 3 0 0 1 -6 0z", "M5 10a7 7 0 0 0 14 0", "M8 21h8", "M12 17v4"],
+  thumbDown: ["M7 13v-8a1 1 0 0 0 -1 -1h-2a1 1 0 0 0 -1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2 -2l-1 -5a2 3 0 0 0 -2 -2h-7a3 3 0 0 0 -3 3"],
+  visualizer: ["M3 12h3l3 -8l6 16l3 -8h3"],
+  music: ["M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0", "M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0", "M9 17v-13h10v13", "M9 8h10"],
+  trash: ["M4 7h16", "M10 11v6", "M14 11v6", "M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12", "M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"],
+  search: ["M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0", "M21 21l-6 -6"],
+  sliders: ["M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0", "M4 6h8", "M16 6h4", "M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0", "M4 12h2", "M10 12h10", "M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0", "M4 18h11", "M19 18h1"],
+  playlist: ["M11 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0", "M17 17v-13h4", "M13 5h-10", "M3 9h10", "M9 13h-6"]
+};
+const LIKED_COLOR = "#ff5c8a";
+
+// Самый частый цвет в прямоугольнике картинки — это фон кнопки: надпись
+// занимает меньше пикселей.
+const plateColors = new Map();
+function getPlateColor(url, rect) {
+  const key = `${url}|${rect.x},${rect.y},${rect.width},${rect.height}`;
+  let color = plateColors.get(key);
+  if (color == null) {
+    color = new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+        const context = canvas.getContext("2d");
+        if (context == null) {
+          resolve(null);
+          return;
+        }
+        context.drawImage(img, -rect.x, -rect.y);
+        const data = context.getImageData(0, 0, rect.width, rect.height).data;
+        const counts = new Map();
+        let best = -1;
+        let bestCount = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i + 3] < 128) continue;
+          const rgb = data[i] << 16 | data[i + 1] << 8 | data[i + 2];
+          const count = (counts.get(rgb) || 0) + 1;
+          counts.set(rgb, count);
+          if (count > bestCount) {
+            best = rgb;
+            bestCount = count;
+          }
+        }
+        resolve(best < 0 ? null : `#${best.toString(16).padStart(6, "0")}`);
+      };
+      img.onerror = () => resolve(null);
+      img.src = url;
+    });
+    plateColors.set(key, color);
+  }
+  return color;
+}
+function usePlateColor(sprite, rect) {
+  const skinImages = useTypedSelector(getSkinImages);
+  const url = skinImages[sprite];
+  const [color, setColor] = (0,react.useState)(null);
+  const {
+    x,
+    y,
+    width,
+    height
+  } = rect;
+  (0,react.useEffect)(() => {
+    let alive = true;
+    if (!url) {
+      setColor(null);
+      return;
+    }
+    getPlateColor(url, {
+      x,
+      y,
+      width,
+      height
+    }).then(c => alive && setColor(c));
+    return () => {
+      alive = false;
+    };
+  }, [url, x, y, width, height]);
+  return color;
+}
+function isLight(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = n >> 16 & 255;
+  const g = n >> 8 & 255;
+  const b = n & 255;
+  return 0.299 * r + 0.587 * g + 0.114 * b > 150;
+}
+function SkinIcon({
+  icon,
+  sprite,
+  rect,
+  active,
+  liked,
+  inset = 0
+}) {
+  const plate = usePlateColor(sprite, rect);
+  if (plate == null) {
+    // Пока цвет не известен, кнопка остаётся как в скине.
+    return null;
+  }
+  const light = isLight(plate);
+  let color = light ? active ? "#000000" : "#3a3a48" : active ? "#ffffff" : "#c9c9d6";
+  if (liked) {
+    color = LIKED_COLOR;
+  }
+  return /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+    className: "yaamp-skin-icon",
+    style: {
+      position: "absolute",
+      top: inset,
+      left: inset,
+      // Явные размеры: стили скина задают размеры всем div внутри кнопок.
+      width: `calc(100% - ${2 * inset}px)`,
+      height: `calc(100% - ${2 * inset}px)`,
+      background: plate,
+      pointerEvents: "none"
+    },
+    children: /*#__PURE__*/(0,jsx_runtime.jsx)("svg", {
+      viewBox: "0 0 24 24",
+      width: "100%",
+      height: "100%",
+      fill: liked ? color : "none",
+      stroke: color,
+      strokeWidth: 2.2,
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      style: {
+        display: "block"
+      },
+      children: ICONS[icon].map(d => /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
+        d: d
+      }, d))
+    })
+  });
+}
 ;// CONCATENATED MODULE: ./js/components/MainWindow/ClutterBar.tsx
+
 
 
 
@@ -10606,50 +10877,155 @@ const Close = /*#__PURE__*/(0,react.memo)(() => {
 
 const {
   ipcRenderer: ClutterBar_ipcRenderer
-} = window.require('electron');
-function setFocusDouble() {
-  return actionCreators_setFocus("double");
+} = window.require("electron");
+
+// Yaamp: кнопки O A I D V слева от часов. Буквы скина закрыты иконками:
+// настройки, лайк, текст песни, дизлайк, визуализация.
+const SPRITE = "MAIN_CLUTTER_BAR_BACKGROUND";
+const SLOTS = {
+  o: {
+    x: 0,
+    y: 3,
+    width: 8,
+    height: 8
+  },
+  a: {
+    x: 0,
+    y: 11,
+    width: 8,
+    height: 7
+  },
+  i: {
+    x: 0,
+    y: 18,
+    width: 8,
+    height: 7
+  },
+  d: {
+    x: 0,
+    y: 25,
+    width: 8,
+    height: 8
+  },
+  v: {
+    x: 0,
+    y: 33,
+    width: 8,
+    height: 7
+  }
+};
+
+// ID играющего трека в Яндекс Музыке.
+function useCurrentTrackId() {
+  var _url;
+  const track = useTypedSelector(getCurrentTrack);
+  const url = track ? String((_url = track.url) !== null && _url !== void 0 ? _url : "") : "";
+  return url && !url.includes(":") ? url : null;
 }
-function mouseUp() {
-  return dispatch => {
-    dispatch(windows_toggleDoubleSizeMode());
-    dispatch(actionCreators_unsetFocus());
-  };
+
+// Лайкнут ли играющий трек. Обновляется и при лайках из других мест.
+function useLiked(trackId) {
+  const [liked, setLiked] = (0,react.useState)(false);
+  (0,react.useEffect)(() => {
+    setLiked(false);
+    if (trackId == null) {
+      return;
+    }
+    let alive = true;
+    ClutterBar_ipcRenderer.invoke("isTrackLiked", {
+      trackId
+    }).then(value => alive && setLiked(Boolean(value))).catch(() => {});
+    const onChange = (_event, data) => {
+      if (String(data.trackId) === trackId) {
+        setLiked(data.liked);
+      }
+    };
+    ClutterBar_ipcRenderer.on("likeChanged", onChange);
+    return () => {
+      alive = false;
+      ClutterBar_ipcRenderer.removeListener("likeChanged", onChange);
+    };
+  }, [trackId]);
+  return [liked, setLiked];
 }
 const ClutterBar = /*#__PURE__*/(0,react.memo)(() => {
-  const handleMouseDown = useActionCreator(setFocusDouble);
-  const handleMouseUp = useActionCreator(mouseUp);
-  const doubled = useTypedSelector(getDoubled);
+  var _genWindows$WINDOWS$L, _genWindows$WINDOWS$M;
+  const genWindows = useTypedSelector(getGenWindows);
+  const toggleWindow = useActionCreator(toggleWindowAndSave);
+  const next = useActionCreator(media_next);
+  const trackId = useCurrentTrackId();
+  const [liked, setLiked] = useLiked(trackId);
+  const lyricsOpen = Boolean((_genWindows$WINDOWS$L = genWindows[WINDOWS.LYRICS]) === null || _genWindows$WINDOWS$L === void 0 ? void 0 : _genWindows$WINDOWS$L.open);
+  const milkdropOpen = Boolean((_genWindows$WINDOWS$M = genWindows[WINDOWS.MILKDROP]) === null || _genWindows$WINDOWS$M === void 0 ? void 0 : _genWindows$WINDOWS$M.open);
+  const toggleLike = () => {
+    if (trackId == null) return;
+    const like = !liked;
+    setLiked(like);
+    ClutterBar_ipcRenderer.invoke("likeTrack", {
+      trackId,
+      like
+    }).catch(() => setLiked(!like));
+  };
+  const dislike = () => {
+    if (trackId == null) return;
+    ClutterBar_ipcRenderer.invoke("dislikeTrack", {
+      trackId
+    }).catch(() => {});
+    next();
+  };
   return /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
     id: "clutter-bar",
     children: [/*#__PURE__*/(0,jsx_runtime.jsx)(components_ContextMenuTarget, {
       bottom: true,
       renderMenu: () => /*#__PURE__*/(0,jsx_runtime.jsx)(components_OptionsContextMenu, {}),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-        id: "button-o"
+        id: "button-o",
+        title: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438",
+        children: /*#__PURE__*/(0,jsx_runtime.jsx)(SkinIcon, {
+          icon: "menu",
+          sprite: SPRITE,
+          rect: SLOTS.o
+        })
       })
     }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
       id: "button-a",
-      title: "Лайк",
-      onMouseUp: async () => {
-        ClutterBar_ipcRenderer.invoke("setLike").then(() => {});
-      }
+      title: liked ? "Убрать из «Мне нравится»" : "Мне нравится",
+      onClick: toggleLike,
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(SkinIcon, {
+        icon: "heart",
+        sprite: SPRITE,
+        rect: SLOTS.a,
+        liked: liked
+      })
     }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
       id: "button-i",
-      title: "Моя волна",
-      onMouseUp: async () => {
-        ClutterBar_ipcRenderer.invoke("setMywave").then(() => {});
-      }
+      title: "\u0422\u0435\u043A\u0441\u0442 \u043F\u0435\u0441\u043D\u0438",
+      onClick: () => toggleWindow(WINDOWS.LYRICS),
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(SkinIcon, {
+        icon: "lyrics",
+        sprite: SPRITE,
+        rect: SLOTS.i,
+        active: lyricsOpen
+      })
     }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      title: "Toggle Doublesize Mode",
       id: "button-d",
-      className: classnames_default()({
-        selected: doubled
-      }),
-      onMouseUp: handleMouseUp,
-      onMouseDown: handleMouseDown
+      title: "\u041D\u0435 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u043E\u0432\u0430\u0442\u044C \u0438 \u043F\u0440\u043E\u043F\u0443\u0441\u0442\u0438\u0442\u044C",
+      onClick: dislike,
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(SkinIcon, {
+        icon: "thumbDown",
+        sprite: SPRITE,
+        rect: SLOTS.d
+      })
     }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      id: "button-v"
+      id: "button-v",
+      title: "\u0412\u0438\u0437\u0443\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044F",
+      onClick: () => toggleWindow(WINDOWS.MILKDROP),
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(SkinIcon, {
+        icon: "visualizer",
+        sprite: SPRITE,
+        rect: SLOTS.v,
+        active: milkdropOpen
+      })
     })]
   });
 });
@@ -10792,6 +11168,9 @@ const Khz = /*#__PURE__*/(0,react.memo)(() => {
 
 
 
+const {
+  ipcRenderer: Marquee_ipcRenderer
+} = window.require("electron");
 const SEPARATOR = "  ***  ";
 const CHAR_WIDTH = 5;
 const MARQUEE_MAX_LENGTH = 31;
@@ -10901,7 +11280,8 @@ const Marquee = /*#__PURE__*/react.memo(() => {
     id: "marquee",
     className: "text",
     onMouseDown: handleMouseDown,
-    title: "Song Title",
+    onDoubleClick: () => Marquee_ipcRenderer.invoke("openPlayNow"),
+    title: "\u0414\u0432\u043E\u0439\u043D\u043E\u0439 \u043A\u043B\u0438\u043A \u2014 \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0432 \u042F\u043D\u0434\u0435\u043A\u0441 \u041C\u0443\u0437\u044B\u043A\u0435",
     children: /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
       style: {
         whiteSpace: "nowrap",
@@ -11229,7 +11609,7 @@ const {
   ipcRenderer: MainWindow_ipcRenderer
 } = window.require('electron');
 function loadMediaAndPlay(e) {
-  return files_loadMedia(e, LOAD_STYLE.PLAY);
+  return files_loadMedia(e, constants_LOAD_STYLE.PLAY);
 }
 const MainWindow = /*#__PURE__*/react.memo(({
   analyser,
@@ -11411,246 +11791,94 @@ function PlaylistShade() {
   });
 }
 /* harmony default export */ const PlaylistWindow_PlaylistShade = (PlaylistShade);
-;// CONCATENATED MODULE: ./js/components/PlaylistWindow/PlaylistMenuEntry.tsx
+;// CONCATENATED MODULE: ./js/components/PlaylistWindow/PlaylistButtons.tsx
+// Yaamp: кнопки внизу плейлиста. Вместо локальных файлов и выделения они
+// открывают музыку Яндекса: источники, поиск, настройки волны, свои плейлисты.
+// Надписи ADD, REM и т. п. закрыты иконками.
 
 
 
 
-// We implement hover ourselves, because we hate ourselves and https://stackoverflow.com/a/13259049/1263117
-function PlaylistMenuEntry({
-  children
+
+
+
+function PlaylistButton({
+  id,
+  title,
+  icon,
+  sprite,
+  rect,
+  renderMenu
 }) {
-  const {
-    ref,
-    hover
-  } = useIsHovered();
-  return /*#__PURE__*/(0,jsx_runtime.jsx)("li", {
-    ref: ref,
-    className: classnames_default()({
-      hover
-    }),
-    children: children
+  return /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+    id: id,
+    className: "playlist-menu yaamp-playlist-button",
+    title: title,
+    children: /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenuWraper, {
+      openOnClick: true,
+      renderContents: renderMenu,
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(SkinIcon, {
+        icon: icon,
+        sprite: sprite,
+        rect: rect,
+        inset: 2
+      })
+    })
   });
 }
-/* harmony default export */ const PlaylistWindow_PlaylistMenuEntry = (/*#__PURE__*/(0,react.memo)(PlaylistMenuEntry));
-;// CONCATENATED MODULE: ./js/components/PlaylistWindow/PlaylistMenu.tsx
 
-
-
-
-
-
-function PlaylistMenu(props) {
-  const [selected, setSelected] = (0,react.useState)(false);
-  const [ref, setRef] = (0,react.useState)(null);
-  const callback = (0,react.useCallback)(() => {
-    // If we've clicked on a Context Menu spawed inside this menu, it will
-    // register as an external click. However, hiding the menu will remove
-    // the Context Menu from the DOM. Therefore, we wait until the next
-    // event loop to actually hide ourselves.
-    setTimeout(() => {
-      // Close the menu
-      setSelected(false);
-    }, 0);
-  }, []);
-  useOnClickAway(ref, selected ? callback : null);
-  return /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
-    id: props.id,
-    className: classnames_default()("playlist-menu", {
-      selected
-    }),
-    ref: setRef,
-    onClick: () => setSelected(selected_ => !selected_),
-    children: [/*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      className: "bar"
-    }), selected && /*#__PURE__*/(0,jsx_runtime.jsx)("ul", {
-      children: react.Children.map(props.children, (child, i) => /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistWindow_PlaylistMenuEntry, {
-        children: child
-      }, i))
-    })]
-  });
-}
-/* harmony default export */ const PlaylistWindow_PlaylistMenu = (/*#__PURE__*/(0,react.memo)(PlaylistMenu));
-;// CONCATENATED MODULE: ./js/components/PlaylistWindow/AddMenu.tsx
-
-
-
-
-
-
-const AddMenu = () => {
-  const nextIndex = useTypedSelector(getTrackCount);
-  const addDirAtIndex = useActionCreator(files_addDirAtIndex);
-  const addFilesAtIndex = useActionCreator(files_addFilesAtIndex);
-  const addFilesFromUrl = useActionCreator(files_addFilesFromUrl);
-  return /*#__PURE__*/(0,jsx_runtime.jsxs)(PlaylistWindow_PlaylistMenu, {
-    id: "playlist-add-menu",
-    children: [/*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      className: "add-url",
-      onClick: () => addFilesFromUrl(nextIndex)
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      className: "add-dir",
-      onClick: () => addDirAtIndex(nextIndex)
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      className: "add-file",
-      onClick: () => addFilesAtIndex(nextIndex)
-    })]
-  });
-};
-/* harmony default export */ const PlaylistWindow_AddMenu = (AddMenu);
-;// CONCATENATED MODULE: ./js/components/PlaylistWindow/RemoveMenu.tsx
-
-
-
-
-/* eslint-disable no-alert */
-
-
-const RemoveMenu = () => {
-  const removeSelected = useActionCreator(removeSelectedTracks);
-  const removeAll = useActionCreator(playlist_removeAllTracks);
-  const crop = useActionCreator(cropPlaylist);
-  return /*#__PURE__*/(0,jsx_runtime.jsxs)(PlaylistWindow_PlaylistMenu, {
-    id: "playlist-remove-menu",
-    children: [/*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      className: "remove-misc",
-      onClick: () => alert("Not supported in Yaamp")
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      className: "remove-all",
-      onClick: removeAll
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      className: "crop",
-      onClick: crop
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      className: "remove-selected",
-      onClick: removeSelected
-    })]
-  });
-};
-/* harmony default export */ const PlaylistWindow_RemoveMenu = (RemoveMenu);
-;// CONCATENATED MODULE: ./js/components/PlaylistWindow/SelectionMenu.tsx
-
-
-
-
-
-function SelectionMenu() {
-  const invert = useActionCreator(invertSelection);
-  const zero = useActionCreator(playlist_selectZero);
-  const all = useActionCreator(selectAll);
-  return /*#__PURE__*/(0,jsx_runtime.jsxs)(PlaylistWindow_PlaylistMenu, {
-    id: "playlist-selection-menu",
-    children: [/*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      className: "invert-selection",
-      onClick: invert
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      className: "select-zero",
-      onClick: zero
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      className: "select-all",
-      onClick: all
-    })]
-  });
-}
-;// CONCATENATED MODULE: ./js/components/PlaylistWindow/SortContextMenu.tsx
-
-
-
-
-
-
-
-/* eslint-disable no-alert */
-/* TODO: This should really be kitty-corner to the upper right hand corner of the MiscMenu */
-function SortContextMenu() {
-  const reverseList = useActionCreator(playlist_reverseList);
-  const randomizeList = useActionCreator(playlist_randomizeList);
-  const sortListByTitle = useActionCreator(playlist_sortListByTitle);
-  return /*#__PURE__*/(0,jsx_runtime.jsx)(components_ContextMenuTarget, {
-    style: {
-      width: "100%",
-      height: "100%"
-    },
-    top: true,
-    renderMenu: () => /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
-      children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-        label: "Sort list by title",
-        onClick: sortListByTitle
-      }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-        label: "Reverse list",
-        onClick: reverseList
-      }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-        label: "Randomize list",
-        onClick: randomizeList
-      })]
-    }),
-    children: /*#__PURE__*/(0,jsx_runtime.jsx)("div", {})
-  });
-}
-;// CONCATENATED MODULE: ./js/components/PlaylistWindow/MiscOptionsContextMenu.tsx
-
-
-
-
-
-const MiscOptionsContextMenu = () => {
-  const downloadHtmlPlaylist = useActionCreator(files_downloadHtmlPlaylist);
-  return /*#__PURE__*/(0,jsx_runtime.jsx)(components_ContextMenuTarget, {
-    top: true,
-    renderMenu: () => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      onClick: downloadHtmlPlaylist,
-      label: "Generate HTML playlist"
-    }),
-    children: /*#__PURE__*/(0,jsx_runtime.jsx)("div", {})
-  });
-};
-/* harmony default export */ const PlaylistWindow_MiscOptionsContextMenu = (MiscOptionsContextMenu);
-;// CONCATENATED MODULE: ./js/components/PlaylistWindow/MiscMenu.tsx
-
-
-
-
-
-const MiscMenu = () => /*#__PURE__*/(0,jsx_runtime.jsxs)(PlaylistWindow_PlaylistMenu, {
-  id: "playlist-misc-menu",
-  children: [/*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-    className: "sort-list",
-    onClick: e => e.stopPropagation(),
-    children: /*#__PURE__*/(0,jsx_runtime.jsx)(SortContextMenu, {})
-  }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-    className: "file-info",
-    onClick: () => alert("Not supported in Yaamp")
-  }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-    className: "misc-options",
-    onClick: e => e.stopPropagation(),
-    children: /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistWindow_MiscOptionsContextMenu, {})
-  })]
+// Положение кнопок в картинках нижних углов плейлиста (по стилям webamp:
+// кнопка 22×18, 12 пикселей от низа угла высотой 38).
+const LEFT = "PLAYLIST_BOTTOM_LEFT_CORNER";
+const RIGHT = "PLAYLIST_BOTTOM_RIGHT_CORNER";
+const rectAt = x => ({
+  x,
+  y: 8,
+  width: 22,
+  height: 18
 });
-/* harmony default export */ const PlaylistWindow_MiscMenu = (MiscMenu);
-;// CONCATENATED MODULE: ./js/components/PlaylistWindow/ListMenu.tsx
-
-
-
-
-/* eslint-disable no-alert */
-
-
-function ListMenu() {
-  const removeAllTracks = useActionCreator(playlist_removeAllTracks);
-  const addFilesFromList = useActionCreator(files_addFilesFromList);
-  const saveFilesToList = useActionCreator(files_saveFilesToList);
-  return /*#__PURE__*/(0,jsx_runtime.jsxs)(PlaylistWindow_PlaylistMenu, {
-    id: "playlist-list-menu",
-    children: [/*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      className: "new-list",
-      onClick: removeAllTracks
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      className: "save-list",
-      onClick: saveFilesToList
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      className: "load-list",
-      onClick: addFilesFromList
+function PlaylistLeftButtons() {
+  return /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
+    children: [/*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistButton, {
+      id: "playlist-add-menu",
+      title: "\u0427\u0442\u043E \u0438\u0433\u0440\u0430\u0442\u044C",
+      icon: "music",
+      sprite: LEFT,
+      rect: rectAt(14),
+      renderMenu: () => /*#__PURE__*/(0,jsx_runtime.jsx)(SourceMenuItems, {})
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistButton, {
+      id: "playlist-remove-menu",
+      title: "\u0423\u0431\u0440\u0430\u0442\u044C \u0442\u0440\u0435\u043A\u0438",
+      icon: "trash",
+      sprite: LEFT,
+      rect: rectAt(43),
+      renderMenu: () => /*#__PURE__*/(0,jsx_runtime.jsx)(RemoveMenuItems, {})
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistButton, {
+      id: "playlist-selection-menu",
+      title: "\u041F\u043E\u0438\u0441\u043A",
+      icon: "search",
+      sprite: LEFT,
+      rect: rectAt(72),
+      renderMenu: () => /*#__PURE__*/(0,jsx_runtime.jsx)(SearchItems, {})
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistButton, {
+      id: "playlist-misc-menu",
+      title: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0432\u043E\u043B\u043D\u044B \u0438 \u043F\u043E\u0440\u044F\u0434\u043E\u043A \u0442\u0440\u0435\u043A\u043E\u0432",
+      icon: "sliders",
+      sprite: LEFT,
+      rect: rectAt(101),
+      renderMenu: () => /*#__PURE__*/(0,jsx_runtime.jsx)(WaveMenuItems, {})
     })]
+  });
+}
+function PlaylistListButton() {
+  // Кнопка LIST OPTS: правый угол шириной 150, кнопка в 22 пикселях от края.
+  return /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistButton, {
+    id: "playlist-list-menu",
+    title: "\u041C\u043E\u0438 \u043F\u043B\u0435\u0439\u043B\u0438\u0441\u0442\u044B",
+    icon: "playlist",
+    sprite: RIGHT,
+    rect: rectAt(150 - 22 - 22),
+    renderMenu: () => /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistItems, {})
   });
 }
 ;// CONCATENATED MODULE: ./js/components/PlaylistWindow/RunningTimeDisplay.tsx
@@ -12072,8 +12300,12 @@ function TrackList() {
 
 
 
+
+
 // Yaamp: строка над треками с названием источника плейлиста
 // («Моя волна», «Мне нравится», имя плейлиста или альбома).
+// Клик по ней открывает выбор, что играть.
+
 
 function PlaylistSourceHeader() {
   const source = useTypedSelector(getPlaylistSource);
@@ -12081,13 +12313,15 @@ function PlaylistSourceHeader() {
   if (!source) {
     return null;
   }
-  return /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+  return /*#__PURE__*/(0,jsx_runtime.jsxs)(ContextMenuWraper, {
+    openOnClick: true,
     className: "playlist-source",
-    title: source,
+    title: `${source} — нажмите, чтобы выбрать, что играть`,
     style: {
       color: style.current
     },
-    children: source
+    renderContents: () => /*#__PURE__*/(0,jsx_runtime.jsx)(SourceMenuItems, {}),
+    children: [source, " \u25BE"]
   });
 }
 ;// CONCATENATED MODULE: ./js/components/VerticalSlider.tsx
@@ -12236,10 +12470,6 @@ var playlist_window = __webpack_require__(383);
 
 
 
-
-
-
-
 function _maxTrackIndex(state) {
   return state.playlist.trackOrder.length - 1;
 }
@@ -12271,7 +12501,7 @@ function PlaylistWindow_PlaylistWindow({
   const handleDrop = (0,react.useCallback)((e, targetCoords) => {
     const top = e.clientY - targetCoords.y;
     const atIndex = clamp(offset + Math.round((top - 23 - (hasSource ? TRACK_HEIGHT : 0)) / TRACK_HEIGHT), 0, maxTrackIndex + 1);
-    loadMedia(e, LOAD_STYLE.NONE, atIndex);
+    loadMedia(e, constants_LOAD_STYLE.NONE, atIndex);
   }, [loadMedia, maxTrackIndex, offset, hasSource]);
   if (playlistShade) {
     return /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistWindow_PlaylistShade, {});
@@ -12336,9 +12566,9 @@ function PlaylistWindow_PlaylistWindow({
         })]
       }), /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
         className: "playlist-bottom draggable",
-        children: [/*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+        children: [/*#__PURE__*/(0,jsx_runtime.jsx)("div", {
           className: "playlist-bottom-left draggable",
-          children: [/*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistWindow_AddMenu, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistWindow_RemoveMenu, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(SelectionMenu, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistWindow_MiscMenu, {})]
+          children: /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistLeftButtons, {})
         }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
           className: "playlist-bottom-center draggable"
         }), /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
@@ -12353,7 +12583,7 @@ function PlaylistWindow_PlaylistWindow({
                 analyser: analyser
               })
             })
-          }), /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistActionArea, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(ListMenu, {}), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+          }), /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistActionArea, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistListButton, {}), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
             id: "playlist-scroll-up-button",
             onClick: scrollUpFourTracks
           }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
@@ -13232,7 +13462,7 @@ function HistoryWindow() {
         title: entry.title
       },
       duration: entry.durationMs ? Math.floor(entry.durationMs / 1000) : undefined
-    }, LOAD_STYLE.PLAY, trackCount);
+    }, constants_LOAD_STYLE.PLAY, trackCount);
   };
   return /*#__PURE__*/(0,jsx_runtime.jsx)(components_GenWindow, {
     title: "History",
@@ -15687,18 +15917,18 @@ class Winamp {
   }
   _bufferTracks(tracks) {
     const nextIndex = getTrackCount(this.store.getState());
-    this.store.dispatch(files_loadMediaFiles(tracks, LOAD_STYLE.BUFFER, nextIndex));
+    this.store.dispatch(files_loadMediaFiles(tracks, constants_LOAD_STYLE.BUFFER, nextIndex));
   }
 
   // Append this array of tracks to the end of the current playlist.
   appendTracks(tracks) {
     const nextIndex = getTrackCount(this.store.getState());
-    this.store.dispatch(files_loadMediaFiles(tracks, LOAD_STYLE.NONE, nextIndex));
+    this.store.dispatch(files_loadMediaFiles(tracks, constants_LOAD_STYLE.NONE, nextIndex));
   }
 
   // Replace any existing tracks with this array of tracks, and begin playing.
   setTracksToPlay(tracks) {
-    this.store.dispatch(files_loadMediaFiles(tracks, LOAD_STYLE.PLAY));
+    this.store.dispatch(files_loadMediaFiles(tracks, constants_LOAD_STYLE.PLAY));
   }
   getMediaStatus() {
     return getMediaStatus(this.store.getState());
@@ -24007,7 +24237,7 @@ exports = module.exports = __webpack_require__(3965)(false);
 
 
 // module
-exports.push([module.id, "#webamp #playlist-window{display:flex;flex-direction:column}#webamp .playlist-top{width:100%;min-height:20px;max-height:20px;position:relative;display:flex}#webamp .playlist-top-left{width:25px}#webamp .playlist-top-left-spacer{width:12px}#webamp .playlist-top-left-fill{flex-grow:1;background-position:100%}#webamp .playlist-top-right-spacer{width:13px}#webamp .playlist-top-right-fill{flex-grow:1;background-position:100%}#webamp .playlist-top-title{width:100px}#webamp .playlist-top-right{width:25px}#webamp .playlist-middle{flex-grow:1;display:flex;flex-direction:row;overflow:hidden}#webamp .playlist-middle-left{background-repeat:repeat-y;width:12px;min-width:12px}#webamp .playlist-middle-center{flex-grow:1;padding:3px 0;min-width:0}#webamp .playlist-tracks{display:flex;flex:1 0 auto}#webamp .playlist-tracks .track-cell{height:13px;line-height:13px;font-size:9px;letter-spacing:.5px;-webkit-user-select:none;-moz-user-select:none;user-select:none}#webamp .playlist-track-durations>div{padding-right:3px;text-align:right}#webamp .playlist-track-titles{flex:1 1 auto;overflow:hidden}#webamp .playlist-track-titles>div{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}#webamp .playlist-middle-right{background-repeat:repeat-y;background-position:100% 0;width:20px;min-width:20px;position:relative;padding-bottom:18px}#webamp .playlist-bottom{width:100%;height:38px;min-height:38px;max-height:38px;position:relative}#webamp .playlist-bottom-left{width:125px;height:100%;position:absolute}#webamp .playlist-menu li{list-style:none;display:none;width:22px;height:18px;padding:0;margin:0}#webamp .playlist-menu li>div{height:100%}#webamp .playlist-menu ul{padding:0;margin:0;position:absolute;bottom:0}#webamp .playlist-menu.selected li{display:block}#webamp .playlist-menu .bar{position:absolute;bottom:0;left:-3px;width:3px;height:54px}#webamp #playlist-add-menu{position:absolute;bottom:12px;left:14px;width:22px;height:18px}#webamp #playlist-remove-menu.playlist-menu .bar{height:72px}#webamp #playlist-remove-menu{position:absolute;bottom:12px;left:43px;width:22px;height:18px}#webamp #playlist-selection-menu{position:absolute;bottom:12px;left:72px;width:22px;height:18px}#webamp #playlist-misc-menu{position:absolute;bottom:12px;left:101px;width:22px;height:18px}#webamp #playlist-list-menu{position:absolute;bottom:12px;right:22px;width:22px;height:18px}#webamp .playlist-bottom-right{width:150px;height:100%;position:absolute;right:0}#webamp .playlist-running-time-display{position:absolute;top:10px;left:7px;height:10px}#webamp .playlist-action-buttons{position:absolute;top:22px;left:3px;display:flex}#webamp .playlist-action-buttons>div{height:10px;width:10px}#webamp #playlist-window .playlist-visualizer{width:75px;height:100%;position:absolute;right:150px}#webamp #playlist-window .mini-time{position:absolute;top:23px;left:66px}#webamp #playlist-window #playlist-resize-target{position:absolute;right:0;bottom:0;height:20px;width:20px}#webamp #playlist-close-button{position:absolute;right:2px;height:9px;width:9px;top:3px}#webamp #playlist-shade-button{position:absolute;right:12px;height:9px;width:9px;top:3px}#webamp #playlist-window-shade{height:14px}#webamp #playlist-window-shade .left,#webamp #playlist-window-shade .right{height:14px;background-repeat:no-repeat}#webamp #playlist-window-shade .right{background-position-x:right}#webamp #playlist-window #playlist-scroll-down-button,#webamp #playlist-window #playlist-scroll-up-button{position:absolute;width:8px;height:5px;right:7px}#webamp #playlist-window #playlist-scroll-up-button{top:2px}#webamp #playlist-window #playlist-scroll-down-button{top:8px}#webamp #playlist-window-shade #playlist-resize-target{position:absolute;right:20px;top:3px;height:9px;width:9px}#webamp #playlist-shade-track-title{position:absolute;top:4px;left:5px}#webamp #playlist-shade-time{position:absolute;top:4px;right:30px}#webamp #playlist-window .visualizer-wrapper{position:absolute;top:12px;left:2px;width:72px;overflow:hidden}#webamp .playlist-source{height:13px;line-height:13px;font-size:9px;letter-spacing:.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;opacity:.85;-webkit-user-select:none;user-select:none}#webamp .playlist-middle-center.with-source .playlist-tracks-wrapper{height:calc(100% - 13px)!important}", ""]);
+exports.push([module.id, "#webamp #playlist-window{display:flex;flex-direction:column}#webamp .playlist-top{width:100%;min-height:20px;max-height:20px;position:relative;display:flex}#webamp .playlist-top-left{width:25px}#webamp .playlist-top-left-spacer{width:12px}#webamp .playlist-top-left-fill{flex-grow:1;background-position:100%}#webamp .playlist-top-right-spacer{width:13px}#webamp .playlist-top-right-fill{flex-grow:1;background-position:100%}#webamp .playlist-top-title{width:100px}#webamp .playlist-top-right{width:25px}#webamp .playlist-middle{flex-grow:1;display:flex;flex-direction:row;overflow:hidden}#webamp .playlist-middle-left{background-repeat:repeat-y;width:12px;min-width:12px}#webamp .playlist-middle-center{flex-grow:1;padding:3px 0;min-width:0}#webamp .playlist-tracks{display:flex;flex:1 0 auto}#webamp .playlist-tracks .track-cell{height:13px;line-height:13px;font-size:9px;letter-spacing:.5px;-webkit-user-select:none;-moz-user-select:none;user-select:none}#webamp .playlist-track-durations>div{padding-right:3px;text-align:right}#webamp .playlist-track-titles{flex:1 1 auto;overflow:hidden}#webamp .playlist-track-titles>div{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}#webamp .playlist-middle-right{background-repeat:repeat-y;background-position:100% 0;width:20px;min-width:20px;position:relative;padding-bottom:18px}#webamp .playlist-bottom{width:100%;height:38px;min-height:38px;max-height:38px;position:relative}#webamp .playlist-bottom-left{width:125px;height:100%;position:absolute}#webamp .playlist-menu li{list-style:none;display:none;width:22px;height:18px;padding:0;margin:0}#webamp .playlist-menu li>div{height:100%}#webamp .playlist-menu ul{padding:0;margin:0;position:absolute;bottom:0}#webamp .playlist-menu.selected li{display:block}#webamp .playlist-menu .bar{position:absolute;bottom:0;left:-3px;width:3px;height:54px}#webamp #playlist-add-menu{position:absolute;bottom:12px;left:14px;width:22px;height:18px}#webamp #playlist-remove-menu.playlist-menu .bar{height:72px}#webamp #playlist-remove-menu{position:absolute;bottom:12px;left:43px;width:22px;height:18px}#webamp #playlist-selection-menu{position:absolute;bottom:12px;left:72px;width:22px;height:18px}#webamp #playlist-misc-menu{position:absolute;bottom:12px;left:101px;width:22px;height:18px}#webamp #playlist-list-menu{position:absolute;bottom:12px;right:22px;width:22px;height:18px}#webamp .playlist-bottom-right{width:150px;height:100%;position:absolute;right:0}#webamp .playlist-running-time-display{position:absolute;top:10px;left:7px;height:10px}#webamp .playlist-action-buttons{position:absolute;top:22px;left:3px;display:flex}#webamp .playlist-action-buttons>div{height:10px;width:10px}#webamp #playlist-window .playlist-visualizer{width:75px;height:100%;position:absolute;right:150px}#webamp #playlist-window .mini-time{position:absolute;top:23px;left:66px}#webamp #playlist-window #playlist-resize-target{position:absolute;right:0;bottom:0;height:20px;width:20px}#webamp #playlist-close-button{position:absolute;right:2px;height:9px;width:9px;top:3px}#webamp #playlist-shade-button{position:absolute;right:12px;height:9px;width:9px;top:3px}#webamp #playlist-window-shade{height:14px}#webamp #playlist-window-shade .left,#webamp #playlist-window-shade .right{height:14px;background-repeat:no-repeat}#webamp #playlist-window-shade .right{background-position-x:right}#webamp #playlist-window #playlist-scroll-down-button,#webamp #playlist-window #playlist-scroll-up-button{position:absolute;width:8px;height:5px;right:7px}#webamp #playlist-window #playlist-scroll-up-button{top:2px}#webamp #playlist-window #playlist-scroll-down-button{top:8px}#webamp #playlist-window-shade #playlist-resize-target{position:absolute;right:20px;top:3px;height:9px;width:9px}#webamp #playlist-shade-track-title{position:absolute;top:4px;left:5px}#webamp #playlist-shade-time{position:absolute;top:4px;right:30px}#webamp #playlist-window .visualizer-wrapper{position:absolute;top:12px;left:2px;width:72px;overflow:hidden}#webamp .playlist-source{height:13px;line-height:13px;font-size:9px;letter-spacing:.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;opacity:.85;-webkit-user-select:none;user-select:none}#webamp .playlist-middle-center.with-source .playlist-tracks-wrapper{height:calc(100% - 13px)!important}#webamp .yaamp-playlist-button{cursor:pointer}#webamp #clutter-bar div:active>.yaamp-skin-icon,#webamp .yaamp-playlist-button:active .yaamp-skin-icon{filter:brightness(.8)}", ""]);
 
 // exports
 
@@ -53038,8 +53268,8 @@ async function parseFile(filePath, options = {}) {
     throw new Error('To load Web API File objects use parseBlob instead. For loading files, you need to import with the "node" condition is set.');
 }
 //# sourceMappingURL=core.js.map
-// EXTERNAL MODULE: ./js/webampLazy.tsx + 158 modules
-var webampLazy = __webpack_require__(3110);
+// EXTERNAL MODULE: ./js/webampLazy.tsx + 152 modules
+var webampLazy = __webpack_require__(8148);
 ;// CONCATENATED MODULE: ./js/webamp.js
 
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }

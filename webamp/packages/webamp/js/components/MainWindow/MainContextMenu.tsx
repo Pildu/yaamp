@@ -2,11 +2,11 @@ import { memo, Fragment, useEffect, useState, SetStateAction } from "react";
 const { ipcRenderer } = window.require('electron');
 import * as Actions from "../../actionCreators";
 import * as Selectors from "../../selectors";
-import { LOAD_STYLE } from "../../constants";
-import { Hr, Node, Parent, LinkNode } from "../ContextMenu";
+import { Hr, Node, Parent } from "../ContextMenu";
 import PlaybackContextMenu from "../PlaybackContextMenu";
 import OptionsContextMenu from "../OptionsContextMenu";
 import SkinsContextMenu from "../SkinsContextMenu";
+import { SourceMenuItems, SearchItems, WheelItems } from "../YandexMenus";
 import { FilePicker } from "../../types";
 import { useTypedSelector, useActionCreator } from "../../hooks";
 
@@ -30,23 +30,10 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
   const menuOpened = useActionCreator(() => ({
     type: "MAIN_CONTEXT_MENU_OPENED",
   }));
-  const [playlists, setPlaylists] = useState([]);
-  const [artists, setArtists] = useState([]);
-  const [albums, setAlbums] = useState([]);
-  const [rotors, setRotors] = useState([]);
   const [playlistgetted, setPlaylistgetted] = useState(false);
-  const [searchResult, setsearchResult] = useState([]);
-  const [lendings, setLendings] = useState([]);
-  const [waves, setWaves] = useState([]);
   const [data, setData] = useState<any>([]);
   const [userSettings, setUserSettings] = useState<any>([]);
   const [apiPort, setApiPort] = useState<string>('8080');
-
-  const handleChange = (event: { target: { value: SetStateAction<string>; }; }) => {
-    ipcRenderer.invoke("search", {searchText: event.target.value}).then((rs: any) => {
-      setsearchResult(rs);
-    })
-  };
 
   const handleApiPortChange = (event: { target: { value: SetStateAction<string>; }; }) => {
     const port = event.target.value.toString();
@@ -74,24 +61,6 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
       setPlaylistgetted(true);
       ipcRenderer.invoke("nowPlaylist").then((data: any) => {
         setData(data);
-      })
-      ipcRenderer.invoke('getUserPlaylists').then((rs: any) => {
-        setPlaylists(rs);
-      })
-      ipcRenderer.invoke('getUserArtists').then((rs: any) => {
-        setArtists(rs);
-      })
-      ipcRenderer.invoke('getUserAlbums').then((rs: any) => {
-        setAlbums(rs);
-      })
-      ipcRenderer.invoke('getRotor').then((rs: any) => {
-        setRotors(rs);
-      })
-      ipcRenderer.invoke('lendings').then((rs: any) => {
-        setLendings(rs);
-      })
-      ipcRenderer.invoke('getWheelWaves').then((rs: any) => {
-        setWaves(rs);
       })
       ipcRenderer.invoke('getSettings').then((rs: any) => {
         const settings = JSON.parse(rs);
@@ -124,90 +93,12 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
         )
       }
       <Hr />
-      <Node onClick={async () => {
-        ipcRenderer.invoke("setMywave").then(() => {})
-      }} label="Моя волна" />
-      <Node onClick={async () => {
-        ipcRenderer.invoke("setMyloved").then(() => {})
-      }} label="Любимые треки" />
-      <Hr />
-      <Parent label="Начальные плейлисты">
-        {lendings.map((result: any) => {
-          return (
-            <Node onClick={async () => {
-              ipcRenderer.invoke("setPlaylist", {uid: result.data.data.uid, kind: result.data.data.kind, title: result.data.data.title }).then(() => {})
-            }} label={result.data.data.title} />
-          );
-        })}
-      </Parent>
+      <SourceMenuItems />
       <Parent label="Колесо">
-        <Node onClick={async () => {
-          ipcRenderer.invoke("resetWheel").then((rs: any) => {
-            setWaves(rs);
-          });
-        }} label="Сбросить колесо" />
-        <Hr />
-        {waves.map((wave: any) => {
-          return (
-            <Node onClick={async () => {
-              ipcRenderer.invoke("setWave", wave).then(() => {});
-            }} label={wave.name} />
-          );
-        })}
+        <WheelItems />
       </Parent>
-      <Hr />
       <Parent label="Поиск...">
-        <li className="input" id="notClose"><input className="searchField" type="text" id="notClose" placeholder="Введите текст..." onChange={handleChange} /></li>
-        <Hr />
-        {searchResult.map((result: any) => {
-          return (
-            <Node onClick={async () => {
-              if (result.type == 'artist') {
-                ipcRenderer.invoke("setArtist", {id: result.id }).then(() => {})
-              }
-              if (result.type == 'album') {
-                ipcRenderer.invoke("setAlbum", {id: result.id }).then(() => {})
-              }
-            }} label={result.name} />
-          );
-        })}
-      </Parent>
-      <Hr />
-      <Parent label="Плейлисты">
-        {playlists.map((playlist: any) => {
-          return (
-            <Node onClick={async () => {
-              ipcRenderer.invoke("setPlaylist", {uid: playlist.uid, kind: playlist.kind }).then(() => {})
-            }} label={playlist.title} />
-          );
-        })}
-      </Parent>
-      <Parent label="Исполнители">
-        {artists.map((artist: any) => {
-          return (
-            <Node onClick={async () => {
-              ipcRenderer.invoke("setArtist", {id: artist.id, title: artist.title }).then(() => {})
-            }} label={artist.title} />
-          );
-        })}
-      </Parent>
-      <Parent label="Альбомы">
-        {albums.map((album: any) => {
-          return (
-            <Node onClick={async () => {
-              ipcRenderer.invoke("setAlbum", {id: album.id }).then(() => {})
-            }} label={album.title} />
-          );
-        })}
-      </Parent>
-      <Parent label="Станции">
-        {rotors.map((rotor: any) => {
-          return (
-            <Node onClick={async () => {
-              ipcRenderer.invoke("setRotor", {id: rotor.id, title: rotor.title }).then(() => {})
-            }} label={rotor.title} />
-          );
-        })}
+        <SearchItems />
       </Parent>
       <Hr />
       <Node onClick={async () => {

@@ -38,6 +38,7 @@ function registerTrackHandlers({ client, handle, sendToRenderer, sources, playSo
     const ids = await getLikedIds();
     if (like) ids.add(id); else ids.delete(id);
     sources.sendFeedback(like ? 'like' : 'unlike', id);
+    sendToRenderer('likeChanged', { trackId: id, liked: like });
     sendToRenderer('showMessage', like ? 'Добавлено в «Мне нравится»' : 'Убрано из «Мне нравится»');
   };
 
@@ -46,6 +47,7 @@ function registerTrackHandlers({ client, handle, sendToRenderer, sources, playSo
     await client.tracks.dislikeTracks(uid(), { 'track-ids': id });
     (await getLikedIds()).delete(id);
     sources.sendFeedback('dislike', id);
+    sendToRenderer('likeChanged', { trackId: id, liked: false });
     sendToRenderer('showMessage', 'Больше не будем рекомендовать');
   };
 
@@ -83,6 +85,7 @@ function registerTrackHandlers({ client, handle, sendToRenderer, sources, playSo
     };
   });
 
+  handle('isTrackLiked', async (event, { trackId }) => (await getLikedIds()).has(String(trackId)), null);
   handle('likeTrack', async (event, { trackId, like }) => setLiked(trackId, like));
   handle('dislikeTrack', async (event, { trackId }) => dislike(trackId));
 

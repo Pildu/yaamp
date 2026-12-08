@@ -1,0 +1,247 @@
+// Yaamp: пункты меню с музыкой Яндекса. Одни и те же пункты показываются
+// в главном меню, в кнопках внизу плейлиста и по клику на название плейлиста.
+import { useEffect, useRef, useState } from "react";
+import { Hr, Node, Parent } from "./ContextMenu";
+import * as Actions from "../actionCreators";
+import { useActionCreator } from "../hooks";
+
+const { ipcRenderer } = window.require("electron");
+
+// Загружает данные один раз за открытие меню.
+function useInvoke<T>(channel: string, fallback: T): [T, (value: T) => void] {
+  const [value, setValue] = useState<T>(fallback);
+  useEffect(() => {
+    let alive = true;
+    ipcRenderer
+      .invoke(channel)
+      .then((result: T) => alive && result != null && setValue(result))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [channel]);
+  return [value, setValue];
+}
+
+const play = (channel: string, data?: unknown) => {
+  ipcRenderer.invoke(channel, data).catch(() => {});
+};
+
+export function PlaylistItems() {
+  const [playlists] = useInvoke<any[]>("getUserPlaylists", []);
+  if (playlists.length === 0) {
+    return <Node label="Загрузка…" />;
+  }
+  return (
+    <>
+      {playlists.map((playlist) => (
+        <Node
+          key={`${playlist.uid}:${playlist.kind}`}
+          label={playlist.title}
+          onClick={() => play("setPlaylist", { uid: playlist.uid, kind: playlist.kind })}
+        />
+      ))}
+    </>
+  );
+}
+
+function ArtistItems() {
+  const [artists] = useInvoke<any[]>("getUserArtists", []);
+  return (
+    <>
+      {artists.map((artist) => (
+        <Node
+          key={artist.id}
+          label={artist.title}
+          onClick={() => play("setArtist", { id: artist.id, title: artist.title })}
+        />
+      ))}
+    </>
+  );
+}
+
+function AlbumItems() {
+  const [albums] = useInvoke<any[]>("getUserAlbums", []);
+  return (
+    <>
+      {albums.map((album) => (
+        <Node key={album.id} label={album.title} onClick={() => play("setAlbum", { id: album.id })} />
+      ))}
+    </>
+  );
+}
+
+function StationItems() {
+  const [rotors] = useInvoke<any[]>("getRotor", []);
+  return (
+    <>
+      {rotors.map((rotor) => (
+        <Node
+          key={rotor.id}
+          label={rotor.title}
+          onClick={() => play("setRotor", { id: rotor.id, title: rotor.title })}
+        />
+      ))}
+    </>
+  );
+}
+
+function LandingItems() {
+  const [lendings] = useInvoke<any[]>("lendings", []);
+  return (
+    <>
+      {lendings.map((result) => {
+        const playlist = result.data.data;
+        return (
+          <Node
+            key={`${playlist.uid}:${playlist.kind}`}
+            label={playlist.title}
+            onClick={() =>
+              play("setPlaylist", { uid: playlist.uid, kind: playlist.kind, title: playlist.title })
+            }
+          />
+        );
+      })}
+    </>
+  );
+}
+
+// Выбор, что играть: кнопка ADD, клик по названию плейлиста, главное меню.
+export function SourceMenuItems() {
+  return (
+    <>
+      <Node label="Моя волна" onClick={() => play("setMywave")} />
+      <Node label="Мне нравится" onClick={() => play("setMyloved")} />
+      <Hr />
+      <Parent label="Мои плейлисты">
+        <PlaylistItems />
+      </Parent>
+      <Parent label="Альбомы">
+        <AlbumItems />
+      </Parent>
+      <Parent label="Исполнители">
+        <ArtistItems />
+      </Parent>
+      <Parent label="Станции">
+        <StationItems />
+      </Parent>
+      <Parent label="Подборки">
+        <LandingItems />
+      </Parent>
+    </>
+  );
+}
+
+// Поиск исполнителей и альбомов: поле ввода прямо в меню.
+export function SearchItems() {
+  const [results, setResults] = useState<any[]>([]);
+  const inputRef = useRef<HTMLInputElement>(null);
+  // Меню сначала появляется скрытым и только потом встаёт на место,
+  // поэтому autoFocus не срабатывает: ставим фокус чуть позже.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const input = inputRef.current;
+      if (input && input.offsetParent !== null) input.focus();
+    }, 50);
+    return () => clearTimeout(timer);
+  }, []);
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const searchText = event.target.value;
+    if (!searchText.trim()) {
+      setResults([]);
+      return;
+    }
+    ipcRenderer
+      .invoke("search", { searchText })
+      .then((rs: any[]) => setResults(rs || []))
+      .catch(() => {});
+  };
+  return (
+    <>
+      <li className="input" id="notClose">
+        <input
+          className="searchField"
+          type="text"
+          id="notClose"
+          placeholder="Исполнитель или альбом"
+          ref={inputRef}
+          onChange={handleChange}
+        />
+      </li>
+      {results.length > 0 && <Hr />}
+      {results.map((result) => (
+        <Node
+          key={`${result.type}:${result.id}`}
+          label={result.name}
+          onClick={() => {
+            if (result.type === "artist") play("setArtist", { id: result.id });
+            if (result.type === "album") play("setAlbum", { id: result.id });
+          }}
+        />
+      ))}
+    </>
+  );
+}
+
+// «Колесо» — настройки Моей волны: занятие, характер, настроение.
+export function WheelItems() {
+  const [waves, setWaves] = useInvoke<any[]>("getWheelWaves", []);
+  return (
+    <>
+      <Node
+        label="Сбросить колесо"
+        onClick={() => {
+          ipcRenderer.invoke("resetWheel").then((rs: any[]) => setWaves(rs || []));
+        }}
+      />
+      <Hr />
+      {waves.map((wave) => (
+        <Node key={wave.name} label={wave.name} onClick={() => play("setWave", wave)} />
+      ))}
+    </>
+  );
+}
+
+// Кнопка MISC: настройки волны, рекомендации, порядок треков.
+export function WaveMenuItems() {
+  const [current] = useInvoke<any>("nowPlaylist", {});
+  const reverseList = useActionCreator(Actions.reverseList);
+  const randomizeList = useActionCreator(Actions.randomizeList);
+  const sortListByTitle = useActionCreator(Actions.sortListByTitle);
+  return (
+    <>
+      <Parent label="Колесо">
+        <WheelItems />
+      </Parent>
+      {current && current.uid && (
+        <Node
+          label="Рекомендации по плейлисту"
+          onClick={() =>
+            play("setPlaylistRecomendation", { uid: current.uid, kind: current.kind, title: current.title })
+          }
+        />
+      )}
+      <Hr />
+      <Parent label="Порядок треков">
+        <Node label="По названию" onClick={sortListByTitle} />
+        <Node label="В обратном порядке" onClick={reverseList} />
+        <Node label="Перемешать" onClick={randomizeList} />
+      </Parent>
+    </>
+  );
+}
+
+// Кнопка REM.
+export function RemoveMenuItems() {
+  const removeSelected = useActionCreator(Actions.removeSelectedTracks);
+  const crop = useActionCreator(Actions.cropPlaylist);
+  const removeAll = useActionCreator(Actions.removeAllTracks);
+  return (
+    <>
+      <Node label="Убрать выбранные" onClick={removeSelected} />
+      <Node label="Оставить только выбранные" onClick={crop} />
+      <Hr />
+      <Node label="Очистить плейлист" onClick={removeAll} />
+    </>
+  );
+}

@@ -9,11 +9,7 @@ import { clamp } from "../../utils";
 import DropTarget from "../DropTarget";
 import Visualizer from "../Visualizer";
 import PlaylistShade from "./PlaylistShade";
-import AddMenu from "./AddMenu";
-import RemoveMenu from "./RemoveMenu";
-import SelectionMenu from "./SelectionMenu";
-import MiscMenu from "./MiscMenu";
-import ListMenu from "./ListMenu";
+import { PlaylistLeftButtons, PlaylistListButton } from "./PlaylistButtons";
 import PlaylistResizeTarget from "./PlaylistResizeTarget";
 import PlaylistActionArea from "./PlaylistActionArea";
 import TrackList from "./TrackList";
@@ -137,10 +133,7 @@ function PlaylistWindow({ analyser }: Props) {
         </div>
         <div className="playlist-bottom draggable">
           <div className="playlist-bottom-left draggable">
-            <AddMenu />
-            <RemoveMenu />
-            <SelectionMenu />
-            <MiscMenu />
+            <PlaylistLeftButtons />
           </div>
           <div className="playlist-bottom-center draggable" />
           <div className="playlist-bottom-right draggable">
@@ -157,7 +150,7 @@ function PlaylistWindow({ analyser }: Props) {
               </div>
             )}
             <PlaylistActionArea />
-            <ListMenu />
+            <PlaylistListButton />
             <div id="playlist-scroll-up-button" onClick={scrollUpFourTracks} />
             <div
               id="playlist-scroll-down-button"

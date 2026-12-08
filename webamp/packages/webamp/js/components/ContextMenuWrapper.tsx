@@ -28,6 +28,11 @@ interface Props {
   // Yaamp: если вернёт false, клик уходит выше (например, к главному меню).
   shouldOpen?: () => boolean;
   className?: string;
+  // Yaamp: открывать меню обычным кликом — под элементом, а если внизу
+  // не хватает места, над ним.
+  openOnClick?: boolean;
+  style?: React.CSSProperties;
+  title?: string;
 }
 
 // Trigger a context menu at the user's cursor position when the user right
@@ -41,11 +46,15 @@ export default function ContextMenuWraper({
   children,
   renderContents,
   shouldOpen,
+  openOnClick,
+  style,
   ...passThroughProps
 }: Props) {
   const [openPosition, setOpenPosition] = useState<{
     x: number;
     y: number;
+    // Верх элемента, над которым меню открывается, если не помещается ниже.
+    aboveY?: number;
   } | null>(null);
 
   const [menuPosition, setMenuPosition] = useState<{
@@ -82,6 +91,21 @@ export default function ContextMenuWraper({
       e.stopPropagation();
     },
     [shouldOpen]
+  );
+
+  const handleClick = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (openPosition != null) {
+        // Повторный клик закрывает меню (это сделает глобальный обработчик).
+        return;
+      }
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = rect.left + window.pageXOffset;
+      const y = rect.bottom + window.pageYOffset;
+      setOpenPosition({ x, y, aboveY: rect.top + window.pageYOffset });
+      setMenuPosition({ x, y });
+    },
+    [openPosition]
   );
 
   useLayoutEffect(() => {
@@ -122,7 +146,10 @@ export default function ContextMenuWraper({
       const menuRect = menuEl.getBoundingClientRect();
       const { x: clickX, y: clickY } = openPosition;
       const nextX = placeMenu(clickX, menuRect.width, area.left, area.right);
-      const nextY = placeMenu(clickY, menuRect.height, area.top, area.bottom);
+      let nextY = placeMenu(clickY, menuRect.height, area.top, area.bottom);
+      if (nextY !== clickY && openPosition.aboveY != null) {
+        nextY = Math.max(area.top, openPosition.aboveY - menuRect.height);
+      }
 
       setMenuPosition((prev) => {
         if (prev?.x === nextX && prev?.y === nextY) {
@@ -169,7 +196,8 @@ export default function ContextMenuWraper({
   return (
     <div
       onContextMenu={handleRightClick}
-      style={{ width: "100%", height: "100%" }}
+      onClick={openOnClick ? handleClick : undefined}
+      style={style ?? { width: "100%", height: "100%" }}
       {...passThroughProps}
     >
       <ContextMenu

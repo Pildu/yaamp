@@ -1,8 +1,11 @@
 import * as Selectors from "../../selectors";
 import { useTypedSelector } from "../../hooks";
+import ContextMenuWrapper from "../ContextMenuWrapper";
+import { SourceMenuItems } from "../YandexMenus";
 
 // Yaamp: строка над треками с названием источника плейлиста
 // («Моя волна», «Мне нравится», имя плейлиста или альбома).
+// Клик по ней открывает выбор, что играть.
 export default function PlaylistSourceHeader() {
   const source = useTypedSelector(Selectors.getPlaylistSource);
   const style = useTypedSelector(Selectors.getSkinPlaylistStyle);
@@ -10,8 +13,14 @@ export default function PlaylistSourceHeader() {
     return null;
   }
   return (
-    <div className="playlist-source" title={source} style={{ color: style.current }}>
-      {source}
-    </div>
+    <ContextMenuWrapper
+      openOnClick
+      className="playlist-source"
+      title={`${source} — нажмите, чтобы выбрать, что играть`}
+      style={{ color: style.current }}
+      renderContents={() => <SourceMenuItems />}
+    >
+      {source} ▾
+    </ContextMenuWrapper>
   );
 }
