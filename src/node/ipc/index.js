@@ -14,7 +14,8 @@ async function registerIpcHandlers() {
     },
   });
 
-  client.account.getAccountStatus().then(({ result }) => {
+  // Загрузчики ждут этот промис: uid нужен для запросов к библиотеке.
+  playbackState.accountReady = client.account.getAccountStatus().then(({ result }) => {
     playbackState.accountData.uid = result.account.uid;
     playbackState.accountData.login = result.account.login;
     playbackState.accountData.fullName = result.account.fullName;

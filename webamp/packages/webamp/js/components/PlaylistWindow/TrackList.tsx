@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 
 import { getTimeStr } from "../../utils";
 import * as Selectors from "../../selectors";
@@ -6,6 +6,8 @@ import { TRACK_HEIGHT } from "../../constants";
 import * as Actions from "../../actionCreators";
 import TrackCell from "./TrackCell";
 import TrackTitle from "./TrackTitle";
+import TrackContextMenu from "./TrackContextMenu";
+import ContextMenuWrapper from "../ContextMenuWrapper";
 import { useTypedSelector, useActionCreator } from "../../hooks";
 
 function getNumberLength(number: number): number {
@@ -25,6 +27,19 @@ function TrackList() {
   const [node, setNode] = useState<Element | null>(null);
   const [moving, setMoving] = useState(false);
   const [mouseStartY, setMouseStartY] = useState<number | null>(null);
+  // Трек под правым кликом: ref читается синхронно обёрткой меню, state
+  // нужен для отрисовки самого меню.
+  const contextTrackRef = useRef<number | null>(null);
+  const [contextTrack, setContextTrack] = useState<number | null>(null);
+  const onContextMenuTrack = useCallback((id: number) => {
+    contextTrackRef.current = id;
+    setContextTrack(id);
+  }, []);
+  const shouldOpenTrackMenu = useCallback(() => {
+    const open = contextTrackRef.current != null;
+    contextTrackRef.current = null;
+    return open;
+  }, []);
 
   const _handleMoveClick = (e: React.MouseEvent<HTMLDivElement>) => {
     setMoving(true);
@@ -72,6 +87,7 @@ function TrackList() {
         id={id}
         index={offset + i}
         handleMoveClick={_handleMoveClick}
+        onContextMenuTrack={onContextMenuTrack}
       >
         {format(id, i)}
       </TrackCell>
@@ -82,6 +98,13 @@ function TrackList() {
   const paddedTrackNumForIndex = (i: number) =>
     (i + 1 + offset).toString().padStart(maxTrackNumberLength, "\u00A0");
   return (
+    <ContextMenuWrapper
+      className="playlist-tracks-wrapper"
+      shouldOpen={shouldOpenTrackMenu}
+      renderContents={() =>
+        contextTrack != null ? <TrackContextMenu trackId={contextTrack} /> : null
+      }
+    >
     <div
       ref={setNode}
       className="playlist-tracks"
@@ -98,6 +121,7 @@ function TrackList() {
         {_renderTracks((id) => getTimeStr(tracks[id].duration))}
       </div>
     </div>
+    </ContextMenuWrapper>
   );
 }
 

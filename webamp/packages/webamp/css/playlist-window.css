@@ -329,6 +329,6 @@
   user-select: none;
 }
 
-#webamp .playlist-middle-center.with-source .playlist-tracks {
+#webamp .playlist-middle-center.with-source .playlist-tracks-wrapper {
   height: calc(100% - 13px) !important;
 }

@@ -17,10 +17,12 @@ interface Props {
   id: number;
   index: number;
   handleMoveClick: (e: React.MouseEvent<HTMLDivElement>) => void;
+  // Yaamp: правый клик по треку открывает меню трека.
+  onContextMenuTrack?: (id: number) => void;
   children: ReactNode;
 }
 
-function TrackCell({ children, handleMoveClick, index, id }: Props) {
+function TrackCell({ children, handleMoveClick, onContextMenuTrack, index, id }: Props) {
   const skinPlaylistStyle = useTypedSelector(Selectors.getSkinPlaylistStyle);
   const selectedTrackIds = useTypedSelector(Selectors.getSelectedTrackIds);
   const currentTrackId = useTypedSelector(Selectors.getCurrentTrackId);
@@ -32,6 +34,13 @@ function TrackCell({ children, handleMoveClick, index, id }: Props) {
 
   const onMouseDown = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
+      // Правая кнопка только выделяет трек, перетаскивание не начинаем.
+      if (e.button === 2) {
+        if (!selected) {
+          dispatch({ type: CLICKED_TRACK, index });
+        }
+        return;
+      }
       if (e.shiftKey) {
         e.preventDefault();
         dispatch({ type: SHIFT_CLICKED_TRACK, index });
@@ -61,7 +70,10 @@ function TrackCell({ children, handleMoveClick, index, id }: Props) {
       style={style}
       onClick={(e) => e.stopPropagation()}
       onMouseDown={onMouseDown}
-      onContextMenu={(e) => e.preventDefault()}
+      onContextMenu={(e) => {
+        e.preventDefault();
+        onContextMenuTrack?.(id);
+      }}
       onDoubleClick={() => playTrackNow(id)}
     >
       {children}

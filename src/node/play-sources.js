@@ -12,7 +12,12 @@ function trackIdsOf(items) {
   return items.map((item) => (item && item.id !== undefined ? item.id : item));
 }
 
-function createPlaySources({ client, accountData, userData, sendToRenderer }) {
+function createPlaySources({ client, accountData, userData, sendToRenderer, accountReady }) {
+  const getUid = async () => {
+    if (!accountData.uid && accountReady) await accountReady;
+    return accountData.uid;
+  };
+
   // Растёт при каждой смене источника: по нему устаревшие загрузки
   // понимают, что пользователь уже переключился.
   let generation = 0;
@@ -47,7 +52,7 @@ function createPlaySources({ client, accountData, userData, sendToRenderer }) {
 
   const loaders = {
     async liked() {
-      const { result } = await client.tracks.getLikedTracksIds(client, accountData.uid);
+      const { result } = await client.tracks.getLikedTracksIds(await getUid());
       return { tracks: await getTracks(trackIdsOf(result.library.tracks)), title: 'Мне нравится' };
     },
 
@@ -101,7 +106,8 @@ function createPlaySources({ client, accountData, userData, sendToRenderer }) {
 
   // Загружает источник и заменяет им плейлист. autoplay: сразу играть
   // первый трек (при восстановлении на старте не играем).
-  async function play(source, { autoplay = true } = {}) {
+  // persist: запомнить как источник для следующего запуска.
+  async function play(source, { autoplay = true, persist = true } = {}) {
     const loader = loaders[source && source.type];
     if (!loader) throw new Error(`Неизвестный источник: ${source && source.type}`);
 
@@ -113,10 +119,13 @@ function createPlaySources({ client, accountData, userData, sendToRenderer }) {
       if (myGeneration !== generation) return false;
 
       current = { ...source, title };
-      sendToRenderer('setTracks', tracks, { title, autoplay, endless: wave != null });
+      const myWave = source.type === 'wave' && (source.seeds || []).includes('user:onyourwave');
+      sendToRenderer('setTracks', tracks, { title, autoplay, endless: wave != null, myWave });
 
-      userData.settingsData.lastSource = current;
-      userData.saveSettings();
+      if (persist) {
+        userData.settingsData.lastSource = current;
+        userData.saveSettings();
+      }
       return true;
     } finally {
       if (myGeneration === generation) sendToRenderer('hideLoader');
@@ -168,8 +177,10 @@ function createPlaySources({ client, accountData, userData, sendToRenderer }) {
     const source = last && loaders[last.type] ? last : { type: 'liked' };
     return play(source, { autoplay: false }).catch((error) => {
       if (source.type === 'liked') throw error;
+      // Запасной вариант не перезаписывает сохранённый источник: при
+      // следующем запуске попробуем восстановить его снова.
       console.error('[restoreSource]', error);
-      return play({ type: 'liked' }, { autoplay: false });
+      return play({ type: 'liked' }, { autoplay: false, persist: false });
     });
   }
 

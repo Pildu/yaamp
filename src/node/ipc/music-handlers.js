@@ -6,6 +6,7 @@ const userData = require('../user-data');
 const history = require('../history');
 const { rpc, sessionId } = require('../discord');
 const { createPlaySources } = require('../play-sources');
+const { registerTrackHandlers } = require('./track-handlers');
 const { normalizeRotorSeeds } = require('yandex-music-client/rotorSession');
 
 const DEFAULT_WHEEL_SEEDS = ['user:onyourwave'];
@@ -38,7 +39,9 @@ function logError(context) {
 
 function registerMusicHandlers(client) {
   const { accountData } = playbackState;
-  const sources = createPlaySources({ client, accountData, userData, sendToRenderer });
+  const sources = createPlaySources({
+    client, accountData, userData, sendToRenderer, accountReady: playbackState.accountReady,
+  });
 
   // Сменить источник плейлиста; nowPlaylist нужен меню («Рекомендации по
   // плейлисту»), он заполнен только для плейлистов.
@@ -48,6 +51,8 @@ function registerMusicHandlers(client) {
       : [];
     return sources.play(source);
   };
+
+  registerTrackHandlers({ client, handle, sendToRenderer, sources, playSource });
 
   handle('restoreSource', async () => sources.restore());
   handle('waveMore', async () => sources.loadMore());
@@ -282,17 +287,7 @@ function registerMusicHandlers(client) {
     });
   });
 
-  handle('setLike', async () => {
-    await client.tracks.likeTracks(client, { 'track-ids': playbackState.nowPlaying }).then(() => {
-      sendToRenderer('showMessage', 'Трек добавлен в "Мне нравится"');
-    });
-  });
 
-  handle('setDislike', async () => {
-    await client.tracks.dislikeTracks(accountData.uid, { 'track-ids': playbackState.nowPlaying }).then(() => {
-      sendToRenderer('showMessage', 'Дизлайк поставлен');
-    });
-  });
 
   handle('nowPlaylist', async () => playbackState.nowPlaylist);
 

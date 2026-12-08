@@ -233,6 +233,7 @@ export const getWindowPositions = createSelector(
 
 const BASE_WINDOW_HEIGHT = 58;
 export const getPlaylistSource = (state: AppState) => state.playlist.source;
+export const getMyWaveActive = (state: AppState) => state.playlist.myWave;
 
 export const getNumberOfVisibleTracks = createSelector(
   getWindowSize,

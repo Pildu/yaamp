@@ -25,6 +25,9 @@ function placeMenu(click: number, size: number, min: number, max: number) {
 interface Props {
   renderContents(): ReactNode;
   children: ReactNode;
+  // Yaamp: если вернёт false, клик уходит выше (например, к главному меню).
+  shouldOpen?: () => boolean;
+  className?: string;
 }
 
 // Trigger a context menu at the user's cursor position when the user right
@@ -37,6 +40,7 @@ interface Props {
 export default function ContextMenuWraper({
   children,
   renderContents,
+  shouldOpen,
   ...passThroughProps
 }: Props) {
   const [openPosition, setOpenPosition] = useState<{
@@ -68,13 +72,16 @@ export default function ContextMenuWraper({
 
   const handleRightClick = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
+      if (shouldOpen && !shouldOpen()) {
+        return;
+      }
       const { pageX, pageY } = e;
       setOpenPosition({ x: pageX, y: pageY });
       setMenuPosition({ x: pageX, y: pageY });
       e.preventDefault();
       e.stopPropagation();
     },
-    []
+    [shouldOpen]
   );
 
   useLayoutEffect(() => {

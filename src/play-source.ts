@@ -14,6 +14,7 @@ type SourceInfo = {
   title?: string;
   autoplay?: boolean;
   endless?: boolean;
+  myWave?: boolean;
 };
 
 // Сколько треков должно оставаться впереди, прежде чем догружать волну.
@@ -56,7 +57,7 @@ export function setupPlaySource(webamp: any) {
     endless = false;
     lastMore = { length: -1, at: 0 };
     webamp.setTracksToPlay([]);
-    store.dispatch({ type: 'SET_PLAYLIST_SOURCE', source: info.title || null });
+    store.dispatch({ type: 'SET_PLAYLIST_SOURCE', source: info.title || null, myWave: !!info.myWave });
     endless = !!info.endless;
     appendTracks(data);
 

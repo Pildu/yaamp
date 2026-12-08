@@ -26,7 +26,7 @@ export const imageSelectors: Selectors = {
   MAIN_NEXT_BUTTON: [".actions #next"],
   MAIN_NEXT_BUTTON_ACTIVE: [".actions #next:active"],
   MAIN_EJECT_BUTTON: ["#eject"],
-  MAIN_EJECT_BUTTON_ACTIVE: ["#eject:active"],
+  MAIN_EJECT_BUTTON_ACTIVE: ["#eject:active", "#eject.wave-active"],
   MAIN_WINDOW_BACKGROUND: ["#main-window"],
   MAIN_STEREO: [".media-info #stereo", ".stop .media-info #stereo.selected"],
   MAIN_STEREO_SELECTED: [".media-info #stereo.selected"],

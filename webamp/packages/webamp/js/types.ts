@@ -456,6 +456,7 @@ export type Action =
       // Yaamp: название источника плейлиста («Моя волна», имя плейлиста...).
       type: "SET_PLAYLIST_SOURCE";
       source: string | null;
+      myWave?: boolean;
     }
   | {
       type: "SET_MEDIA_TAGS";

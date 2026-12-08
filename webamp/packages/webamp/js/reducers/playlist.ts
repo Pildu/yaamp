@@ -26,6 +26,8 @@ export interface PlaylistState {
   selectedTracks: Set<number>;
   // Yaamp: название источника плейлиста; показывается над треками.
   source: string | null;
+  // Yaamp: играет ли сейчас «Моя волна» (подсвечивает её кнопку).
+  myWave: boolean;
 }
 
 const defaultPlaylistState: PlaylistState = {
@@ -34,6 +36,7 @@ const defaultPlaylistState: PlaylistState = {
   lastSelectedIndex: null,
   selectedTracks: new Set(),
   source: null,
+  myWave: false,
 };
 
 function toggleSetMembership<T>(set: Set<T>, value: T): void {
@@ -135,7 +138,7 @@ const playlist = (
         trackOrder: shuffle(state.trackOrder),
       };
     case SET_PLAYLIST_SOURCE:
-      return { ...state, source: action.source };
+      return { ...state, source: action.source, myWave: !!action.myWave };
     case SET_TRACK_ORDER:
       const { trackOrder } = action;
       return { ...state, trackOrder };

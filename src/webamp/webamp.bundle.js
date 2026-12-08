@@ -29966,7 +29966,7 @@ exports.parseAni = parseAni;
 
 /***/ }),
 
-/***/ 5906:
+/***/ 899:
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -31578,7 +31578,8 @@ const defaultPlaylistState = {
   currentTrack: null,
   lastSelectedIndex: null,
   selectedTracks: new Set(),
-  source: null
+  source: null,
+  myWave: false
 };
 function toggleSetMembership(set, value) {
   if (set.has(value)) {
@@ -31663,7 +31664,8 @@ const playlist = (state = defaultPlaylistState, action) => {
       });
     case SET_PLAYLIST_SOURCE:
       return _objectSpread(_objectSpread({}, state), {}, {
-        source: action.source
+        source: action.source,
+        myWave: !!action.myWave
       });
     case SET_TRACK_ORDER:
       const {
@@ -33280,6 +33282,7 @@ const selectors_getWindowSize = (0,lib/* createSelector */.P1)(getGenWindows, ge
 const getWindowPositions = (0,lib/* createSelector */.P1)(getGenWindows, windows => objectMap(windows, w => w.position));
 const BASE_WINDOW_HEIGHT = 58;
 const getPlaylistSource = state => state.playlist.source;
+const getMyWaveActive = state => state.playlist.myWave;
 const getNumberOfVisibleTracks = (0,lib/* createSelector */.P1)(selectors_getWindowSize, getPlaylistSource, (getWindowSize_, source) => {
   const playlistSize = getWindowSize_("playlist");
   // Строка с названием источника занимает место одного трека.
@@ -38584,7 +38587,7 @@ function ContextMenu({
 ;// CONCATENATED MODULE: ./js/components/ContextMenuWrapper.tsx
 
 
-const ContextMenuWrapper_excluded = ["children", "renderContents"];
+const ContextMenuWrapper_excluded = ["children", "renderContents", "shouldOpen"];
 function ContextMenuWrapper_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function ContextMenuWrapper_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ContextMenuWrapper_ownKeys(Object(t), !0).forEach(function (r) { (0,defineProperty/* default */.Z)(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ContextMenuWrapper_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 
@@ -38614,7 +38617,8 @@ function ContextMenuWraper(_ref) {
   var _ref2, _menuPosition$y, _ref3, _menuPosition$x;
   let {
       children,
-      renderContents
+      renderContents,
+      shouldOpen
     } = _ref,
     passThroughProps = _objectWithoutProperties(_ref, ContextMenuWrapper_excluded);
   const [openPosition, setOpenPosition] = (0,react.useState)(null);
@@ -38633,6 +38637,9 @@ function ContextMenuWraper(_ref) {
     }
   }, [closeMenu]);
   const handleRightClick = (0,react.useCallback)(e => {
+    if (shouldOpen && !shouldOpen()) {
+      return;
+    }
     const {
       pageX,
       pageY
@@ -38647,7 +38654,7 @@ function ContextMenuWraper(_ref) {
     });
     e.preventDefault();
     e.stopPropagation();
-  }, []);
+  }, [shouldOpen]);
   (0,react.useLayoutEffect)(() => {
     if (openPosition == null) {
       return;
@@ -40307,12 +40314,35 @@ const ClutterBar = /*#__PURE__*/(0,react.memo)(() => {
 
 
 
+
+
+const {
+  ipcRenderer: Eject_ipcRenderer
+} = window.require("electron");
+
+// Yaamp: кнопка Eject запускает «Мою волну» и подсвечивается (спрайт
+// нажатой кнопки из скина), пока она играет. Если волна уже играет, клик
+// ставит её на паузу или продолжает. Shift+клик открывает файлы, как раньше.
 const Eject = /*#__PURE__*/(0,react.memo)(() => {
   const openMediaFileDialog = useActionCreator(files_openMediaFileDialog);
+  const pause = useActionCreator(media_pause);
+  const myWave = useTypedSelector(getMyWaveActive);
+  const handleClick = e => {
+    if (e.shiftKey) {
+      openMediaFileDialog();
+    } else if (myWave) {
+      pause();
+    } else {
+      Eject_ipcRenderer.invoke("setMywave").catch(() => {});
+    }
+  };
   return /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
     id: "eject",
-    onClick: openMediaFileDialog,
-    title: "Open File(s)"
+    className: classnames_default()({
+      "wave-active": myWave
+    }),
+    onClick: handleClick,
+    title: "\u041C\u043E\u044F \u0432\u043E\u043B\u043D\u0430 (Shift+\u043A\u043B\u0438\u043A \u2014 \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0444\u0430\u0439\u043B\u044B)"
   });
 });
 /* harmony default export */ const MainWindow_Eject = (Eject);
@@ -41357,6 +41387,7 @@ const PlaylistWindow = () => {
 function TrackCell({
   children,
   handleMoveClick,
+  onContextMenuTrack,
   index,
   id
 }) {
@@ -41368,6 +41399,16 @@ function TrackCell({
   const dispatch = useTypedDispatch();
   const playTrackNow = useActionCreator(media_playTrackNow);
   const onMouseDown = (0,react.useCallback)(e => {
+    // Правая кнопка только выделяет трек, перетаскивание не начинаем.
+    if (e.button === 2) {
+      if (!selected) {
+        dispatch({
+          type: CLICKED_TRACK,
+          index
+        });
+      }
+      return;
+    }
     if (e.shiftKey) {
       e.preventDefault();
       dispatch({
@@ -41403,7 +41444,10 @@ function TrackCell({
     style: style,
     onClick: e => e.stopPropagation(),
     onMouseDown: onMouseDown,
-    onContextMenu: e => e.preventDefault(),
+    onContextMenu: e => {
+      e.preventDefault();
+      onContextMenuTrack === null || onContextMenuTrack === void 0 ? void 0 : onContextMenuTrack(id);
+    },
     onDoubleClick: () => playTrackNow(id),
     children: children
   });
@@ -41423,7 +41467,142 @@ const TrackTitle = ({
   });
 };
 /* harmony default export */ const PlaylistWindow_TrackTitle = (TrackTitle);
+;// CONCATENATED MODULE: ./js/components/PlaylistWindow/TrackContextMenu.tsx
+
+
+
+
+
+
+
+
+const {
+  ipcRenderer: TrackContextMenu_ipcRenderer,
+  clipboard
+} = window.require("electron");
+
+// Yaamp: меню по правому клику на треке плейлиста.
+
+// Треки Яндекса хранятся в плейлисте по ID (число или UUID у загруженных
+// пользователем), локальные файлы — по blob-ссылке.
+function isYandexTrackId(url) {
+  return /^\d+(:\d+)?$/.test(url) || /^[0-9a-f-]{36}$/i.test(url);
+}
+const invoke = (channel, data) => TrackContextMenu_ipcRenderer.invoke(channel, data).catch(() => {});
+function TrackContextMenu({
+  trackId
+}) {
+  var _ref, _info$title, _info$playlists, _info$artists, _info$albums;
+  const track = useTypedSelector(getTracks)[trackId];
+  const currentTrackId = useTypedSelector(getCurrentTrackId);
+  const playTrackNow = useActionCreator(media_playTrackNow);
+  const next = useActionCreator(media_next);
+  const [info, setInfo] = (0,react.useState)(null);
+  const [newPlaylist, setNewPlaylist] = (0,react.useState)("");
+  const url = track ? String(track.url) : "";
+  const yandex = isYandexTrackId(url);
+  (0,react.useEffect)(() => {
+    if (!yandex) return;
+    let cancelled = false;
+    TrackContextMenu_ipcRenderer.invoke("getTrackMenuInfo", url).then(data => {
+      if (!cancelled) setInfo(data);
+    }).catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [url, yandex]);
+  if (!track) {
+    return null;
+  }
+  const play = /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+    onClick: () => playTrackNow(trackId),
+    label: "\u0418\u0433\u0440\u0430\u0442\u044C"
+  });
+  if (!yandex) {
+    return play;
+  }
+  const title = (_ref = (_info$title = info === null || info === void 0 ? void 0 : info.title) !== null && _info$title !== void 0 ? _info$title : track.title) !== null && _ref !== void 0 ? _ref : "";
+  const dislike = async () => {
+    await invoke("dislikeTrack", {
+      trackId: url
+    });
+    // Как в официальном приложении: дизлайк играющего трека пропускает его.
+    if (currentTrackId === trackId) next();
+  };
+  const createPlaylist = async () => {
+    if (newPlaylist.trim()) {
+      await invoke("createPlaylistWithTrack", {
+        trackId: url,
+        title: newPlaylist
+      });
+      setNewPlaylist("");
+    }
+  };
+  return /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
+    children: [play, /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      checked: info === null || info === void 0 ? void 0 : info.liked,
+      onClick: () => invoke("likeTrack", {
+        trackId: url,
+        like: !(info !== null && info !== void 0 && info.liked)
+      }),
+      label: info !== null && info !== void 0 && info.liked ? "Убрать из «Мне нравится»" : "Мне нравится"
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      onClick: dislike,
+      label: "\u041D\u0435 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u043E\u0432\u0430\u0442\u044C"
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      onClick: () => invoke("trackWave", {
+        trackId: url,
+        title
+      }),
+      label: "\u041C\u043E\u044F \u0432\u043E\u043B\u043D\u0430 \u043F\u043E \u0442\u0440\u0435\u043A\u0443"
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      onClick: () => invoke("similarTracks", {
+        trackId: url
+      }),
+      label: "\u041F\u043E\u0445\u043E\u0436\u0438\u0435 \u0442\u0440\u0435\u043A\u0438"
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsxs)(Parent, {
+      label: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0432 \u043F\u043B\u0435\u0439\u043B\u0438\u0441\u0442",
+      children: [((_info$playlists = info === null || info === void 0 ? void 0 : info.playlists) !== null && _info$playlists !== void 0 ? _info$playlists : []).map(playlist => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+        onClick: () => invoke("addToPlaylist", {
+          trackId: url,
+          kind: playlist.kind
+        }),
+        label: playlist.title
+      }, playlist.kind)), info && info.playlists.length > 0 && /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)("li", {
+        className: "input",
+        id: "notClose",
+        children: /*#__PURE__*/(0,jsx_runtime.jsx)("input", {
+          className: "searchField",
+          id: "notClose",
+          type: "text",
+          placeholder: "\u041D\u043E\u0432\u044B\u0439 \u043F\u043B\u0435\u0439\u043B\u0438\u0441\u0442\u2026 \u23CE",
+          value: newPlaylist,
+          onChange: e => setNewPlaylist(e.target.value),
+          onKeyDown: e => {
+            if (e.key === "Enter") createPlaylist();
+          }
+        })
+      })]
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), ((_info$artists = info === null || info === void 0 ? void 0 : info.artists) !== null && _info$artists !== void 0 ? _info$artists : []).map(artist => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      onClick: () => invoke("setArtist", {
+        id: artist.id,
+        title: artist.name
+      }),
+      label: `Исполнитель: ${artist.name}`
+    }, artist.id)), ((_info$albums = info === null || info === void 0 ? void 0 : info.albums) !== null && _info$albums !== void 0 ? _info$albums : []).map(album => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      onClick: () => invoke("setAlbum", {
+        id: album.id
+      }),
+      label: `Альбом: ${album.title}`
+    }, album.id)), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      onClick: () => clipboard.writeText(`https://music.yandex.ru/track/${url.split(":")[0]}`),
+      label: "\u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0441\u0441\u044B\u043B\u043A\u0443"
+    })]
+  });
+}
 ;// CONCATENATED MODULE: ./js/components/PlaylistWindow/TrackList.tsx
+
+
 
 
 
@@ -41448,6 +41627,19 @@ function TrackList() {
   const [node, setNode] = (0,react.useState)(null);
   const [moving, setMoving] = (0,react.useState)(false);
   const [mouseStartY, setMouseStartY] = (0,react.useState)(null);
+  // Трек под правым кликом: ref читается синхронно обёрткой меню, state
+  // нужен для отрисовки самого меню.
+  const contextTrackRef = (0,react.useRef)(null);
+  const [contextTrack, setContextTrack] = (0,react.useState)(null);
+  const onContextMenuTrack = (0,react.useCallback)(id => {
+    contextTrackRef.current = id;
+    setContextTrack(id);
+  }, []);
+  const shouldOpenTrackMenu = (0,react.useCallback)(() => {
+    const open = contextTrackRef.current != null;
+    contextTrackRef.current = null;
+    return open;
+  }, []);
   const _handleMoveClick = e => {
     setMoving(true);
     setMouseStartY(e.clientY);
@@ -41495,29 +41687,37 @@ function TrackList() {
       id: id,
       index: offset + i,
       handleMoveClick: _handleMoveClick,
+      onContextMenuTrack: onContextMenuTrack,
       children: format(id, i)
     }, id));
   }
   const maxTrackNumberLength = getNumberLength(numberOfTracks);
   const paddedTrackNumForIndex = i => (i + 1 + offset).toString().padStart(maxTrackNumberLength, "\u00A0");
-  return /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
-    ref: setNode,
-    className: "playlist-tracks",
-    style: {
-      height: "100%"
-    },
-    onClick: selectZero,
-    onWheel: scrollPlaylistByDelta,
-    children: [/*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      className: "playlist-track-titles",
-      children: _renderTracks((id, i) => /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistWindow_TrackTitle, {
-        id: id,
-        paddedTrackNumber: paddedTrackNumForIndex(i)
-      }))
-    }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      className: "playlist-track-durations",
-      children: _renderTracks(id => getTimeStr(tracks[id].duration))
-    })]
+  return /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenuWraper, {
+    className: "playlist-tracks-wrapper",
+    shouldOpen: shouldOpenTrackMenu,
+    renderContents: () => contextTrack != null ? /*#__PURE__*/(0,jsx_runtime.jsx)(TrackContextMenu, {
+      trackId: contextTrack
+    }) : null,
+    children: /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+      ref: setNode,
+      className: "playlist-tracks",
+      style: {
+        height: "100%"
+      },
+      onClick: selectZero,
+      onWheel: scrollPlaylistByDelta,
+      children: [/*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+        className: "playlist-track-titles",
+        children: _renderTracks((id, i) => /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistWindow_TrackTitle, {
+          id: id,
+          paddedTrackNumber: paddedTrackNumForIndex(i)
+        }))
+      }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+        className: "playlist-track-durations",
+        children: _renderTracks(id => getTimeStr(tracks[id].duration))
+      })]
+    })
   });
 }
 /* harmony default export */ const PlaylistWindow_TrackList = (TrackList);
@@ -42767,7 +42967,7 @@ const imageSelectors = {
   MAIN_NEXT_BUTTON: [".actions #next"],
   MAIN_NEXT_BUTTON_ACTIVE: [".actions #next:active"],
   MAIN_EJECT_BUTTON: ["#eject"],
-  MAIN_EJECT_BUTTON_ACTIVE: ["#eject:active"],
+  MAIN_EJECT_BUTTON_ACTIVE: ["#eject:active", "#eject.wave-active"],
   MAIN_WINDOW_BACKGROUND: ["#main-window"],
   MAIN_STEREO: [".media-info #stereo", ".stop .media-info #stereo.selected"],
   MAIN_STEREO_SELECTED: [".media-info #stereo.selected"],
@@ -44456,7 +44656,7 @@ exports = module.exports = __webpack_require__(9252)(false);
 
 
 // module
-exports.push([module.id, "#webamp #playlist-window{display:flex;flex-direction:column}#webamp .playlist-top{width:100%;min-height:20px;max-height:20px;position:relative;display:flex}#webamp .playlist-top-left{width:25px}#webamp .playlist-top-left-spacer{width:12px}#webamp .playlist-top-left-fill{flex-grow:1;background-position:100%}#webamp .playlist-top-right-spacer{width:13px}#webamp .playlist-top-right-fill{flex-grow:1;background-position:100%}#webamp .playlist-top-title{width:100px}#webamp .playlist-top-right{width:25px}#webamp .playlist-middle{flex-grow:1;display:flex;flex-direction:row;overflow:hidden}#webamp .playlist-middle-left{background-repeat:repeat-y;width:12px;min-width:12px}#webamp .playlist-middle-center{flex-grow:1;padding:3px 0;min-width:0}#webamp .playlist-tracks{display:flex;flex:1 0 auto}#webamp .playlist-tracks .track-cell{height:13px;line-height:13px;font-size:9px;letter-spacing:.5px;-webkit-user-select:none;-moz-user-select:none;user-select:none}#webamp .playlist-track-durations>div{padding-right:3px;text-align:right}#webamp .playlist-track-titles{flex:1 1 auto;overflow:hidden}#webamp .playlist-track-titles>div{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}#webamp .playlist-middle-right{background-repeat:repeat-y;background-position:100% 0;width:20px;min-width:20px;position:relative;padding-bottom:18px}#webamp .playlist-bottom{width:100%;height:38px;min-height:38px;max-height:38px;position:relative}#webamp .playlist-bottom-left{width:125px;height:100%;position:absolute}#webamp .playlist-menu li{list-style:none;display:none;width:22px;height:18px;padding:0;margin:0}#webamp .playlist-menu li>div{height:100%}#webamp .playlist-menu ul{padding:0;margin:0;position:absolute;bottom:0}#webamp .playlist-menu.selected li{display:block}#webamp .playlist-menu .bar{position:absolute;bottom:0;left:-3px;width:3px;height:54px}#webamp #playlist-add-menu{position:absolute;bottom:12px;left:14px;width:22px;height:18px}#webamp #playlist-remove-menu.playlist-menu .bar{height:72px}#webamp #playlist-remove-menu{position:absolute;bottom:12px;left:43px;width:22px;height:18px}#webamp #playlist-selection-menu{position:absolute;bottom:12px;left:72px;width:22px;height:18px}#webamp #playlist-misc-menu{position:absolute;bottom:12px;left:101px;width:22px;height:18px}#webamp #playlist-list-menu{position:absolute;bottom:12px;right:22px;width:22px;height:18px}#webamp .playlist-bottom-right{width:150px;height:100%;position:absolute;right:0}#webamp .playlist-running-time-display{position:absolute;top:10px;left:7px;height:10px}#webamp .playlist-action-buttons{position:absolute;top:22px;left:3px;display:flex}#webamp .playlist-action-buttons>div{height:10px;width:10px}#webamp #playlist-window .playlist-visualizer{width:75px;height:100%;position:absolute;right:150px}#webamp #playlist-window .mini-time{position:absolute;top:23px;left:66px}#webamp #playlist-window #playlist-resize-target{position:absolute;right:0;bottom:0;height:20px;width:20px}#webamp #playlist-close-button{position:absolute;right:2px;height:9px;width:9px;top:3px}#webamp #playlist-shade-button{position:absolute;right:12px;height:9px;width:9px;top:3px}#webamp #playlist-window-shade{height:14px}#webamp #playlist-window-shade .left,#webamp #playlist-window-shade .right{height:14px;background-repeat:no-repeat}#webamp #playlist-window-shade .right{background-position-x:right}#webamp #playlist-window #playlist-scroll-down-button,#webamp #playlist-window #playlist-scroll-up-button{position:absolute;width:8px;height:5px;right:7px}#webamp #playlist-window #playlist-scroll-up-button{top:2px}#webamp #playlist-window #playlist-scroll-down-button{top:8px}#webamp #playlist-window-shade #playlist-resize-target{position:absolute;right:20px;top:3px;height:9px;width:9px}#webamp #playlist-shade-track-title{position:absolute;top:4px;left:5px}#webamp #playlist-shade-time{position:absolute;top:4px;right:30px}#webamp #playlist-window .visualizer-wrapper{position:absolute;top:12px;left:2px;width:72px;overflow:hidden}#webamp .playlist-source{height:13px;line-height:13px;font-size:9px;letter-spacing:.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;opacity:.85;-webkit-user-select:none;user-select:none}#webamp .playlist-middle-center.with-source .playlist-tracks{height:calc(100% - 13px)!important}", ""]);
+exports.push([module.id, "#webamp #playlist-window{display:flex;flex-direction:column}#webamp .playlist-top{width:100%;min-height:20px;max-height:20px;position:relative;display:flex}#webamp .playlist-top-left{width:25px}#webamp .playlist-top-left-spacer{width:12px}#webamp .playlist-top-left-fill{flex-grow:1;background-position:100%}#webamp .playlist-top-right-spacer{width:13px}#webamp .playlist-top-right-fill{flex-grow:1;background-position:100%}#webamp .playlist-top-title{width:100px}#webamp .playlist-top-right{width:25px}#webamp .playlist-middle{flex-grow:1;display:flex;flex-direction:row;overflow:hidden}#webamp .playlist-middle-left{background-repeat:repeat-y;width:12px;min-width:12px}#webamp .playlist-middle-center{flex-grow:1;padding:3px 0;min-width:0}#webamp .playlist-tracks{display:flex;flex:1 0 auto}#webamp .playlist-tracks .track-cell{height:13px;line-height:13px;font-size:9px;letter-spacing:.5px;-webkit-user-select:none;-moz-user-select:none;user-select:none}#webamp .playlist-track-durations>div{padding-right:3px;text-align:right}#webamp .playlist-track-titles{flex:1 1 auto;overflow:hidden}#webamp .playlist-track-titles>div{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}#webamp .playlist-middle-right{background-repeat:repeat-y;background-position:100% 0;width:20px;min-width:20px;position:relative;padding-bottom:18px}#webamp .playlist-bottom{width:100%;height:38px;min-height:38px;max-height:38px;position:relative}#webamp .playlist-bottom-left{width:125px;height:100%;position:absolute}#webamp .playlist-menu li{list-style:none;display:none;width:22px;height:18px;padding:0;margin:0}#webamp .playlist-menu li>div{height:100%}#webamp .playlist-menu ul{padding:0;margin:0;position:absolute;bottom:0}#webamp .playlist-menu.selected li{display:block}#webamp .playlist-menu .bar{position:absolute;bottom:0;left:-3px;width:3px;height:54px}#webamp #playlist-add-menu{position:absolute;bottom:12px;left:14px;width:22px;height:18px}#webamp #playlist-remove-menu.playlist-menu .bar{height:72px}#webamp #playlist-remove-menu{position:absolute;bottom:12px;left:43px;width:22px;height:18px}#webamp #playlist-selection-menu{position:absolute;bottom:12px;left:72px;width:22px;height:18px}#webamp #playlist-misc-menu{position:absolute;bottom:12px;left:101px;width:22px;height:18px}#webamp #playlist-list-menu{position:absolute;bottom:12px;right:22px;width:22px;height:18px}#webamp .playlist-bottom-right{width:150px;height:100%;position:absolute;right:0}#webamp .playlist-running-time-display{position:absolute;top:10px;left:7px;height:10px}#webamp .playlist-action-buttons{position:absolute;top:22px;left:3px;display:flex}#webamp .playlist-action-buttons>div{height:10px;width:10px}#webamp #playlist-window .playlist-visualizer{width:75px;height:100%;position:absolute;right:150px}#webamp #playlist-window .mini-time{position:absolute;top:23px;left:66px}#webamp #playlist-window #playlist-resize-target{position:absolute;right:0;bottom:0;height:20px;width:20px}#webamp #playlist-close-button{position:absolute;right:2px;height:9px;width:9px;top:3px}#webamp #playlist-shade-button{position:absolute;right:12px;height:9px;width:9px;top:3px}#webamp #playlist-window-shade{height:14px}#webamp #playlist-window-shade .left,#webamp #playlist-window-shade .right{height:14px;background-repeat:no-repeat}#webamp #playlist-window-shade .right{background-position-x:right}#webamp #playlist-window #playlist-scroll-down-button,#webamp #playlist-window #playlist-scroll-up-button{position:absolute;width:8px;height:5px;right:7px}#webamp #playlist-window #playlist-scroll-up-button{top:2px}#webamp #playlist-window #playlist-scroll-down-button{top:8px}#webamp #playlist-window-shade #playlist-resize-target{position:absolute;right:20px;top:3px;height:9px;width:9px}#webamp #playlist-shade-track-title{position:absolute;top:4px;left:5px}#webamp #playlist-shade-time{position:absolute;top:4px;right:30px}#webamp #playlist-window .visualizer-wrapper{position:absolute;top:12px;left:2px;width:72px;overflow:hidden}#webamp .playlist-source{height:13px;line-height:13px;font-size:9px;letter-spacing:.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;opacity:.85;-webkit-user-select:none;user-select:none}#webamp .playlist-middle-center.with-source .playlist-tracks-wrapper{height:calc(100% - 13px)!important}", ""]);
 
 // exports
 
@@ -51791,8 +51991,8 @@ async function parseFile(filePath, options = {}) {
     throw new Error('To load Web API File objects use parseBlob instead. For loading files, you need to import with the "node" condition is set.');
 }
 //# sourceMappingURL=core.js.map
-// EXTERNAL MODULE: ./js/webampLazy.tsx + 154 modules
-var webampLazy = __webpack_require__(5906);
+// EXTERNAL MODULE: ./js/webampLazy.tsx + 155 modules
+var webampLazy = __webpack_require__(899);
 ;// CONCATENATED MODULE: ./js/webamp.js
 
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
