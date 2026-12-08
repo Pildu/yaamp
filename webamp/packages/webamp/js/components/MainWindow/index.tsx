@@ -135,7 +135,9 @@ const MainWindow = React.memo(({ analyser, filePickers }: Props) => {
           id="about"
           href="#"
           title="Yaamp"
-          onClick={async () => {
+          onClick={(e) => {
+            // Без preventDefault переход по "#" сбрасывал масштаб окна.
+            e.preventDefault();
             ipcRenderer.invoke("openLink", {link: "https://github.com/Pildu/yaamp"}).then(() => {})
           }}
         />

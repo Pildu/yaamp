@@ -485,13 +485,20 @@ export type Action =
   | {
       type: "PLAY_TRACK";
       id: number;
-      // Yaamp: переход по истории воспроизведения (назад/вперёд при shuffle).
-      historyIndex?: number;
     }
   | {
       type: "BUFFER_TRACK";
       id: number;
-      historyIndex?: number;
+    }
+  | {
+      type: "SHUFFLE_TRACK_ORDER";
+    }
+  | {
+      type: "SET_SKIN_SMOOTHING";
+      enabled: boolean;
+    }
+  | {
+      type: "UNSHUFFLE_TRACK_ORDER";
     }
   | {
       type: "DRAG_SELECTED";

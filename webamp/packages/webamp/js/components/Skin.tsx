@@ -6,6 +6,12 @@ import * as Selectors from "../selectors";
 import { SkinImages } from "../types";
 import { createSelector } from "reselect";
 import Css from "./Css";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  UpscaledSkin,
+  upscaleSkinImages,
+  releaseUpscaledSkin,
+} from "../skinUpscale";
 import ClipPaths from "./ClipPaths";
 import { convertAniBinaryToCSS } from "ani-cursor";
 
@@ -131,15 +137,95 @@ const getClipPaths = createSelector(Selectors.getSkinRegion, (skinRegion) => {
   return clipPaths;
 });
 
+// Yaamp: увеличенные (сглаженные) спрайты текущего скина. Пока они
+// готовятся, скин показывается как есть.
+function useUpscaledSkin(skinImages: SkinImages, enabled: boolean): UpscaledSkin | null {
+  const [ready, setReady] = useState<{ source: SkinImages; skin: UpscaledSkin } | null>(null);
+  const current = useRef<UpscaledSkin | null>(null);
+
+  useEffect(() => {
+    if (!enabled || !skinImages) {
+      return;
+    }
+    let cancelled = false;
+    upscaleSkinImages(skinImages, () => cancelled)
+      .then((skin) => {
+        if (skin == null) {
+          return;
+        }
+        if (cancelled) {
+          releaseUpscaledSkin(skin);
+          return;
+        }
+        const previous = current.current;
+        current.current = skin;
+        setReady({ source: skinImages, skin });
+        // Старые картинки освобождаем, когда стили уже переключились на новые.
+        if (previous) {
+          setTimeout(() => releaseUpscaledSkin(previous), 1000);
+        }
+      })
+      .catch((error) => console.error("Skin upscale failed", error));
+    return () => {
+      cancelled = true;
+    };
+  }, [skinImages, enabled]);
+
+  useEffect(
+    () => () => {
+      if (current.current) {
+        releaseUpscaledSkin(current.current);
+      }
+    },
+    []
+  );
+
+  if (!enabled || ready == null || ready.source !== skinImages) {
+    return null;
+  }
+  return ready.skin;
+}
+
+// Правила поверх обычных: увеличенная картинка, ужатая до исходного размера
+// спрайта. background-size в исходных пикселях, поэтому background-position
+// и повторение фона работают как раньше.
+function getSmoothCssRules(skinImages: SkinImages, upscaled: UpscaledSkin): string {
+  const cssRules = [
+    // Полоски визуализации и графика эквалайзера остаются чёткими.
+    `${CSS_PREFIX} canvas {image-rendering: pixelated}`,
+  ];
+  Object.keys(imageSelectors).forEach((imageName) => {
+    const imageUrl = skinImages[imageName] || skinImages[FALLBACKS[imageName]];
+    const sprite = imageUrl ? upscaled.get(imageUrl) : undefined;
+    if (sprite) {
+      imageSelectors[imageName].forEach((selector) => {
+        cssRules.push(
+          `${CSS_PREFIX} ${selector} {background-image: url(${sprite.url}); background-size: ${sprite.width}px ${sprite.height}px; image-rendering: auto}`
+        );
+      });
+    }
+  });
+  return cssRules.join("\n");
+}
+
 export default function Skin() {
   const cssRules = useTypedSelector(getCssRules);
   const clipPaths = useTypedSelector(getClipPaths);
+  const skinImages = useTypedSelector(Selectors.getSkinImages);
+  const smoothing = useTypedSelector(Selectors.getSkinSmoothing);
+  const upscaled = useUpscaledSkin(skinImages, smoothing);
+  const smoothRules = useMemo(
+    () => (upscaled ? getSmoothCssRules(skinImages, upscaled) : null),
+    [skinImages, upscaled]
+  );
   if (cssRules == null) {
     return null;
   }
   return (
     <>
-      <Css id="webamp-skin">{cssRules}</Css>
+      <Css id="webamp-skin">
+        {smoothRules ? `${cssRules}\n${smoothRules}` : cssRules}
+      </Css>
       <ClipPaths>{clipPaths}</ClipPaths>
     </>
   );

@@ -66,6 +66,12 @@ function createWindow() {
     }));
     win.setTouchBar(touchBar);
 
+    // Переход внутри страницы (например, по ссылке "#") сбрасывает масштаб
+    // у file://-страниц: возвращаем масштаб из настроек.
+    win.webContents.on('did-navigate-in-page', () => {
+      win.webContents.setZoomFactor(userData.settingsData.zoom || 1);
+    });
+
     win.once('ready-to-show', () => {
       win.webContents.setZoomFactor(userData.settingsData.zoom ? userData.settingsData.zoom : 1);
       win.show();

@@ -60,6 +60,7 @@ async function restoreSavedLayout() {
   try {
     const settingsRaw = await ipcRenderer.invoke('getSettings');
     const settings = JSON.parse(settingsRaw);
+    webamp.store.dispatch({ type: 'SET_SKIN_SMOOTHING', enabled: settings.skinSmoothing !== false });
     applySavedWindows(webamp.store, settings.windows);
 
     await ipcRenderer.invoke('movingWindowStarted');

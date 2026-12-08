@@ -29,6 +29,7 @@ import {
   LOADING,
   LOAD_SERIALIZED_STATE,
   LOAD_DEFAULT_SKIN,
+  SET_SKIN_SMOOTHING,
 } from "../actionTypes";
 import { DEFAULT_SKIN, VISUALIZER_ORDER } from "../constants";
 import { DisplaySerializedStateV1 } from "../serializedStates/v1Types";
@@ -52,6 +53,8 @@ export interface DisplayState {
   playlistScrollPosition: number;
   zIndex: number;
   dummyVizData: DummyVizData | null;
+  // Yaamp: сглаживать спрайты скина при увеличении (см. skinUpscale.ts).
+  skinSmoothing: boolean;
 }
 
 const defaultSkinGenExColors = {
@@ -94,6 +97,7 @@ const defaultDisplayState = {
   skinRegion: {},
   visualizerStyle: 0, // Index into VISUALIZER_ORDER
   dummyVizData: null,
+  skinSmoothing: true,
   playlistScrollPosition: 0,
   skinGenLetterWidths: null, // TODO: Get the default value for this?
   skinGenExColors: defaultSkinGenExColors,
@@ -106,6 +110,8 @@ const display = (
   action: Action
 ): DisplayState => {
   switch (action.type) {
+    case SET_SKIN_SMOOTHING:
+      return { ...state, skinSmoothing: action.enabled };
     case LOAD_DEFAULT_SKIN: {
       const {
         skinImages,

@@ -81,8 +81,11 @@ test("toggleRepeat", () => {
 });
 
 test("toggleShuffle", () => {
-  const expectedAction = { type: TOGGLE_SHUFFLE };
-  expect(toggleShuffle()).toEqual(expectedAction);
+  const dispatch = jest.fn();
+  const getState = () => ({ media: { shuffle: false } });
+  toggleShuffle()(dispatch, getState);
+  expect(dispatch.mock.calls[0][0]).toEqual({ type: TOGGLE_SHUFFLE });
+  expect(dispatch.mock.calls[1][0]).toEqual({ type: "UNSHUFFLE_TRACK_ORDER" });
 });
 
 test("setPreamp", () => {

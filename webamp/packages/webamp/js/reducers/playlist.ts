@@ -13,6 +13,8 @@ import {
   RANDOMIZE_LIST,
   SET_TRACK_ORDER,
   SET_PLAYLIST_SOURCE,
+  SHUFFLE_TRACK_ORDER,
+  UNSHUFFLE_TRACK_ORDER,
   PLAY_TRACK,
   BUFFER_TRACK,
   DRAG_SELECTED,
@@ -28,46 +30,24 @@ export interface PlaylistState {
   source: string | null;
   // Yaamp: играет ли сейчас «Моя волна» (подсвечивает её кнопку).
   myWave: boolean;
-  // Yaamp: история сыгранных треков. При shuffle «назад» идёт по ней,
-  // а не выбирает новый случайный трек.
-  playHistory: number[];
-  playHistoryIndex: number;
+  // Yaamp: при включённом shuffle плейлист показывается перемешанным,
+  // а здесь хранится исходный порядок, чтобы вернуть его при выключении.
+  // null — плейлист не перемешан.
+  unshuffledOrder: number[] | null;
 }
 
-const PLAY_HISTORY_LIMIT = 200;
-
-// Убирает удалённые из плейлиста треки из истории, сохраняя позицию.
-function withoutRemovedFromHistory(
-  state: PlaylistState,
-  removed: Set<number>
-): Pick<PlaylistState, "playHistory" | "playHistoryIndex"> {
-  let playHistoryIndex = state.playHistoryIndex;
-  const playHistory = state.playHistory.filter((id, i) => {
-    if (!removed.has(id)) return true;
-    if (i <= state.playHistoryIndex) playHistoryIndex--;
-    return false;
-  });
-  return { playHistory, playHistoryIndex: Math.max(-1, playHistoryIndex) };
-}
-
-// Запоминает трек в истории. Переход по самой истории только сдвигает
-// указатель; новый трек отбрасывает «будущее» после указателя, как в браузере.
-function recordPlay(
-  state: PlaylistState,
-  id: number,
-  historyIndex?: number
-): Pick<PlaylistState, "playHistory" | "playHistoryIndex"> {
-  if (historyIndex != null) {
-    return { playHistory: state.playHistory, playHistoryIndex: historyIndex };
+// Порядок треков до перемешивания (shuffle).
+function unshuffle(state: PlaylistState): number[] {
+  if (state.unshuffledOrder == null) {
+    return state.trackOrder;
   }
-  if (state.playHistory[state.playHistoryIndex] === id) {
-    return { playHistory: state.playHistory, playHistoryIndex: state.playHistoryIndex };
-  }
-  const playHistory = [
-    ...state.playHistory.slice(0, state.playHistoryIndex + 1),
-    id,
-  ].slice(-PLAY_HISTORY_LIMIT);
-  return { playHistory, playHistoryIndex: playHistory.length - 1 };
+  const present = new Set(state.trackOrder);
+  const known = new Set(state.unshuffledOrder);
+  return [
+    ...state.unshuffledOrder.filter((id) => present.has(id)),
+    // Треки, которые не попали в исходный порядок, остаются в конце.
+    ...state.trackOrder.filter((id) => !known.has(id)),
+  ];
 }
 
 const defaultPlaylistState: PlaylistState = {
@@ -77,8 +57,7 @@ const defaultPlaylistState: PlaylistState = {
   selectedTracks: new Set(),
   source: null,
   myWave: false,
-  playHistory: [],
-  playHistoryIndex: -1,
+  unshuffledOrder: null,
 };
 
 function toggleSetMembership<T>(set: Set<T>, value: T): void {
@@ -150,8 +129,7 @@ const playlist = (
         currentTrack: null,
         selectedTracks: new Set(),
         lastSelectedIndex: null,
-        playHistory: [],
-        playHistoryIndex: -1,
+        unshuffledOrder: null,
       };
     case REMOVE_TRACKS:
       // TODO: Consider disposing of ObjectUrls
@@ -168,7 +146,9 @@ const playlist = (
         ),
         // TODO: This could probably be made to work, but we clear it just to be safe.
         lastSelectedIndex: null,
-        ...withoutRemovedFromHistory(state, actionIds),
+        unshuffledOrder:
+          state.unshuffledOrder &&
+          state.unshuffledOrder.filter((trackId) => !actionIds.has(trackId)),
       };
     case REVERSE_LIST:
       return {
@@ -181,6 +161,28 @@ const playlist = (
       return {
         ...state,
         trackOrder: shuffle(state.trackOrder),
+      };
+    case SHUFFLE_TRACK_ORDER: {
+      // Играющий трек встаёт первым, остальные перемешиваются после него.
+      const { currentTrack } = state;
+      const hasCurrent = currentTrack != null && state.trackOrder.includes(currentTrack);
+      const rest = shuffle(state.trackOrder.filter((id) => id !== currentTrack));
+      return {
+        ...state,
+        trackOrder: hasCurrent ? [currentTrack as number, ...rest] : rest,
+        unshuffledOrder: unshuffle(state),
+        lastSelectedIndex: null,
+      };
+    }
+    case UNSHUFFLE_TRACK_ORDER:
+      if (state.unshuffledOrder == null) {
+        return state;
+      }
+      return {
+        ...state,
+        trackOrder: unshuffle(state),
+        unshuffledOrder: null,
+        lastSelectedIndex: null,
       };
     case SET_PLAYLIST_SOURCE:
       return { ...state, source: action.source, myWave: !!action.myWave };
@@ -197,6 +199,8 @@ const playlist = (
           Number(action.id),
           ...state.trackOrder.slice(atIndex),
         ],
+        unshuffledOrder:
+          state.unshuffledOrder && [...state.unshuffledOrder, Number(action.id)],
         // TODO: This could probably be made to work, but we clear it just to be safe.
         lastSelectedIndex: null,
       };
@@ -205,7 +209,6 @@ const playlist = (
       return {
         ...state,
         currentTrack: action.id,
-        ...recordPlay(state, action.id, action.historyIndex),
       };
     case DRAG_SELECTED:
       return {

@@ -60,6 +60,10 @@ export function setupPlaySource(webamp: any) {
     store.dispatch({ type: 'SET_PLAYLIST_SOURCE', source: info.title || null, myWave: !!info.myWave });
     endless = !!info.endless;
     appendTracks(data);
+    // Shuffle включён: новый источник тоже показываем перемешанным.
+    if (store.getState().media.shuffle) {
+      store.dispatch({ type: 'SHUFFLE_TRACK_ORDER' });
+    }
 
     const [first] = store.getState().playlist.trackOrder;
     if (info.autoplay && first != null) {

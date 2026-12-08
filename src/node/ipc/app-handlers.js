@@ -126,6 +126,12 @@ function registerAppHandlers() {
     }, 3000);
   });
 
+  ipcMain.handle('setSkinSmoothing', async (event, data) => {
+    userData.settingsData.skinSmoothing = !!data.enabled;
+    userData.saveSettings();
+    return true;
+  });
+
   ipcMain.handle('getSettings', async () => {
     const { settingsData } = userData;
 

@@ -12,6 +12,9 @@ import {
   TOGGLE_TIME_MODE,
   BUFFER_TRACK,
   IS_STOPPED,
+  SHUFFLE_TRACK_ORDER,
+  UNSHUFFLE_TRACK_ORDER,
+  SET_PLAYLIST_SCROLL_POSITION,
 } from "../actionTypes";
 
 import { MEDIA_STATUS } from "../constants";
@@ -19,14 +22,14 @@ import { openMediaFileDialog } from "./";
 import { GetState, Dispatch, Thunk, Action, AppState } from "../types";
 import * as Selectors from "../selectors";
 
-export function playTrack(id: number, historyIndex?: number): Thunk {
+export function playTrack(id: number): Thunk {
   return (dispatch, getState) => {
     const state = getState();
     const isStopped = Selectors.getMediaStatus(state) === MEDIA_STATUS.STOPPED;
     if (isStopped) {
-      dispatch({ type: BUFFER_TRACK, id, historyIndex });
+      dispatch({ type: BUFFER_TRACK, id });
     } else {
-      dispatch({ type: PLAY_TRACK, id, historyIndex });
+      dispatch({ type: PLAY_TRACK, id });
     }
   };
 }
@@ -65,36 +68,9 @@ export function stop(): Action {
   return { type: STOP };
 }
 
-// Yaamp: при shuffle «назад» и «вперёд» сначала ходят по истории
-// сыгранных треков; новый случайный трек выбирается, только когда
-// история впереди закончилась.
-function shuffleHistoryStep(state: AppState, n: number) {
-  const { playHistory, playHistoryIndex, trackOrder } = state.playlist;
-  const inPlaylist = new Set(trackOrder);
-  const step = n < 0 ? -1 : 1;
-  for (let i = playHistoryIndex + step; i >= 0 && i < playHistory.length; i += step) {
-    if (inPlaylist.has(playHistory[i])) {
-      return { id: playHistory[i], historyIndex: i };
-    }
-  }
-  return null;
-}
-
 export function nextN(n: number): Thunk {
   return (dispatch, getState) => {
     const state = getState();
-    if (state.media.shuffle) {
-      const fromHistory = shuffleHistoryStep(state, n);
-      if (fromHistory) {
-        dispatch(playTrack(fromHistory.id, fromHistory.historyIndex));
-        return;
-      }
-      if (n < 0) {
-        // Раньше в истории ничего нет: начинаем текущий трек сначала.
-        dispatch({ type: SEEK_TO_PERCENT_COMPLETE, percent: 0 });
-        return;
-      }
-    }
     const nextTrackId = Selectors.getNextTrackId(state, n);
     if (nextTrackId == null) {
       dispatch({ type: IS_STOPPED });
@@ -175,8 +151,19 @@ export function toggleRepeat(): Action {
   return { type: TOGGLE_REPEAT };
 }
 
-export function toggleShuffle(): Action {
-  return { type: TOGGLE_SHUFFLE };
+// Yaamp: при включении shuffle плейлист перемешивается на виду (играющий
+// трек встаёт первым), и дальше треки идут по этому порядку. При выключении
+// возвращается исходный порядок.
+export function toggleShuffle(): Thunk {
+  return (dispatch, getState) => {
+    dispatch({ type: TOGGLE_SHUFFLE });
+    if (getState().media.shuffle) {
+      dispatch({ type: SHUFFLE_TRACK_ORDER });
+      dispatch({ type: SET_PLAYLIST_SCROLL_POSITION, position: 0 });
+    } else {
+      dispatch({ type: UNSHUFFLE_TRACK_ORDER });
+    }
+  };
 }
 
 export function toggleTimeMode(): Action {

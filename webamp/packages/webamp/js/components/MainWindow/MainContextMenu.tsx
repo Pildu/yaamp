@@ -17,6 +17,11 @@ interface Props {
 const MainContextMenu = memo(({ filePickers }: Props) => {
   const networkConnected = useTypedSelector(Selectors.getNetworkConnected);
   const genWindows = useTypedSelector(Selectors.getGenWindows);
+  const skinSmoothing = useTypedSelector(Selectors.getSkinSmoothing);
+  const setSkinSmoothing = useActionCreator((enabled: boolean) => ({
+    type: "SET_SKIN_SMOOTHING" as const,
+    enabled,
+  }));
 
   const close = useActionCreator(Actions.close);
   const openMediaFileDialog = useActionCreator(Actions.openMediaFileDialog);
@@ -257,6 +262,14 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
         }}
           label="x1.8"
           checked={ userSettings.zoom === 1.8 }
+        />
+        <Hr />
+        <Node onClick={() => {
+          setSkinSmoothing(!skinSmoothing);
+          ipcRenderer.invoke("setSkinSmoothing", { enabled: !skinSmoothing }).then(() => {})
+        }}
+          label="Сглаживать скин"
+          checked={skinSmoothing}
         />
       </Parent>
       <Parent label="Options">

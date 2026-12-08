@@ -117,7 +117,7 @@ describe("can serialize", () => {
 
   testSerialization({
     name: "shuffle",
-    action: Actions.toggleShuffle(),
+    action: { type: "TOGGLE_SHUFFLE" },
     selector: Selectors.getShuffle,
     expected: true,
   });

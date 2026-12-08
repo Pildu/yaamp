@@ -6,6 +6,8 @@ const { defaultWindowsSettings } = require('./window-defaults');
 const DEFAULT_SETTINGS = {
   windows: defaultWindowsSettings(),
   zoom: 1,
+  // Сглаживание спрайтов скина при увеличении.
+  skinSmoothing: true,
   api: { enabled: false, port: 8080 },
   wheelSeeds: ['user:onyourwave'],
 };

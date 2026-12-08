@@ -157,28 +157,13 @@ export const getCurrentTrackId = (state: AppState) =>
 
 // TODO: Sigh... Technically, we should detect if we are looping only repeat if we are.
 // I think this would require pre-computing the "random" order of a playlist.
-export const getRandomTrackId = (state: AppState): number | null => {
-  const {
-    playlist: { trackOrder, currentTrack },
-  } = state;
-  if (trackOrder.length === 0) {
-    return null;
-  }
-  let nextId;
-  do {
-    nextId = trackOrder[Math.floor(trackOrder.length * Math.random())];
-  } while (nextId === currentTrack && trackOrder.length > 1);
-  return nextId;
-};
-
 export const getNextTrackId = (state: AppState, n = 1) => {
   const {
     playlist: { trackOrder },
-    media: { repeat, shuffle },
+    media: { repeat },
   } = state;
-  if (shuffle) {
-    return getRandomTrackId(state);
-  }
+  // Yaamp: при shuffle плейлист уже перемешан на виду (см. toggleShuffle),
+  // поэтому следующий трек — просто следующий по порядку.
   const trackCount = getTrackCount(state);
   if (trackCount === 0) {
     return null;
@@ -741,6 +726,10 @@ export function getRandomizePresets(state: AppState): boolean {
 
 export function getClosed(state: AppState): boolean {
   return state.display.closed;
+}
+
+export function getSkinSmoothing(state: AppState): boolean {
+  return state.display.skinSmoothing;
 }
 
 export function getSkinImages(state: AppState): SkinImages {

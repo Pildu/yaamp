@@ -13606,6 +13606,11 @@ ws@^8.18.1:
   resolved "https://registry.yarnpkg.com/ws/-/ws-8.18.1.tgz#ea131d3784e1dfdff91adb0a4a116b127515e3cb"
   integrity sha512-RKW2aJZMXeMxVpnZ6bck+RswznaxmzdULiBr6KY7XkTnW8uvt0iT9H5DkHUChXrc+uurzwa0rVI16n/Xzjdz1w==
 
+xbr-js@2.0.1:
+  version "2.0.1"
+  resolved "https://registry.yarnpkg.com/xbr-js/-/xbr-js-2.0.1.tgz#5fe25a38d5fab08d6bfa1da30be1ef23dfe0a5af"
+  integrity sha512-uKMrCZ4doruNbak2PzsMnZm20BvgHHnHpkzuCkQiHTotOysLNZA8TVDX7SYGTMNeTPYdTaco0lux2+zLTIm11w==
+
 xml-name-validator@^3.0.0:
   version "3.0.0"
   resolved "https://registry.npmjs.org/xml-name-validator/-/xml-name-validator-3.0.0.tgz"
