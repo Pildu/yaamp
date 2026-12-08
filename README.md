@@ -8,10 +8,10 @@
 
 ## Скачать
 
-**[Последний релиз](https://github.com/Pildu/yaamp/releases/latest)**. Сейчас это [0.1.1](https://github.com/Pildu/yaamp/releases/tag/v0.1.1), в нём только сборки для macOS:
+**[Последний релиз](https://github.com/Pildu/yaamp/releases/latest)**. Сейчас это [0.1.2](https://github.com/Pildu/yaamp/releases/tag/v0.1.2), в нём только сборки для macOS:
 
-- Apple Silicon (M1 и новее): `Yaamp-0.1.1-arm64.pkg`
-- Intel: `Yaamp-0.1.1.pkg`
+- Apple Silicon (M1 и новее): `Yaamp-0.1.2-arm64.pkg`
+- Intel: `Yaamp-0.1.2.pkg`
 
 Приложение не подписано сертификатом Apple, поэтому при первом запуске macOS его заблокирует. Откройте его правой кнопкой мыши → «Открыть». Если не помогает, выполните в Терминале:
 
