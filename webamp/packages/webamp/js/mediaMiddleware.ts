@@ -17,6 +17,7 @@ import {
   PLAY_TRACK,
   BUFFER_TRACK,
   LOAD_SERIALIZED_STATE,
+  SET_TRANSITION,
 } from "./actionTypes";
 import { next as nextTrack } from "./actionCreators";
 import * as Selectors from "./selectors";
@@ -44,6 +45,18 @@ export default (media: Media) => (store: MiddlewareStore) => {
 
   media.on("ended", () => {
     store.dispatch(nextTrack());
+  });
+
+  // Yaamp: какой трек заиграет после текущего, если не вмешиваться.
+  // Повтор единственного трека и конец плейлиста — без перехода.
+  media.setTransition(Selectors.getTransition(store.getState()));
+  media.setNextUrlProvider(() => {
+    const state = store.getState();
+    const currentId = Selectors.getCurrentTrackId(state);
+    const nextId = Selectors.getNextTrackId(state, 1);
+    if (nextId == null || nextId === currentId) return null;
+    const url = Selectors.getTrackUrl(state)(nextId);
+    return url == null ? null : String(url);
   });
 
   media.on("playing", () => {
@@ -93,6 +106,9 @@ export default (media: Media) => (store: MiddlewareStore) => {
         break;
       case SET_BALANCE:
         media.setBalance(Selectors.getBalance(state));
+        break;
+      case SET_TRANSITION:
+        media.setTransition(action.mode);
         break;
       case SEEK_TO_PERCENT_COMPLETE:
         media.seekToPercentComplete(action.percent);

@@ -161,6 +161,7 @@ function updateElectronWindowBounds() {
   addWindowData('nowplaying', 'now-playing-window');
   addWindowData('history', 'history-window');
   addWindowData('lyrics', 'lyrics-window');
+  addWindowData('skins', 'skin-catalog-window');
 
   if (windows.length === 0) return;
 

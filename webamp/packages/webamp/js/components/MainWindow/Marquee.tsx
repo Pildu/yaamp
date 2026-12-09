@@ -5,6 +5,8 @@ import CharacterString from "../CharacterString";
 import * as Actions from "../../actionCreators";
 import * as Selectors from "../../selectors";
 import { useTypedSelector, useActionCreator } from "../../hooks";
+import LyricsMarquee, { useSyncedLyrics } from "./LyricsMarquee";
+import { MEDIA_STATUS } from "../../constants";
 
 const { ipcRenderer } = window.require("electron");
 
@@ -117,7 +119,49 @@ function useDragX() {
   return { handleMouseDown, dragOffset, dragging: mouseDownX != null };
 }
 
+// Yaamp: вместо названия трека — текущая строка синхронизированного текста,
+// если это включено в меню. Сообщения о громкости, перемотке и т. п.
+// по-прежнему показываются поверх.
+function useLyricsForMarquee() {
+  const enabled = useTypedSelector(Selectors.getLyricsInMarquee);
+  const track = useTypedSelector(Selectors.getCurrentTrack);
+  const status = useTypedSelector(Selectors.getMediaStatus);
+  const overridden = useTypedSelector(
+    (state) => state.userInput.userMessage != null || state.userInput.focus != null
+  );
+  const active = enabled && track != null && status !== MEDIA_STATUS.STOPPED;
+  const lyrics = useSyncedLyrics(active && track ? String(track.url ?? "") : null, active);
+  return active && !overridden ? lyrics : null;
+}
+
+function LyricsMode({ lyrics }: { lyrics: NonNullable<ReturnType<typeof useLyricsForMarquee>> }) {
+  const elapsed = useTypedSelector(Selectors.getTimeElapsed);
+  const playing = useTypedSelector(Selectors.getMediaIsPlaying);
+  const track = useTypedSelector(Selectors.getCurrentTrack);
+  const name = track
+    ? [track.artist, track.title].filter(Boolean).join(" - ") || track.defaultName || ""
+    : "";
+  return (
+    <div
+      id="marquee"
+      className="text"
+      onDoubleClick={() => ipcRenderer.invoke("openPlayNow")}
+      title="Двойной клик — открыть в Яндекс Музыке"
+    >
+      <LyricsMarquee lyrics={lyrics} title={name} elapsed={elapsed} playing={playing} />
+    </div>
+  );
+}
+
 const Marquee = React.memo(() => {
+  const lyrics = useLyricsForMarquee();
+  if (lyrics) {
+    return <LyricsMode lyrics={lyrics} />;
+  }
+  return <TitleMarquee />;
+});
+
+const TitleMarquee = () => {
   const text = useTypedSelector(Selectors.getMarqueeText);
   const doubled = useTypedSelector(Selectors.getDoubled);
   const marqueeStep = useTypedSelector(Selectors.getMarqueeStep);
@@ -152,6 +196,6 @@ const Marquee = React.memo(() => {
       </div>
     </div>
   );
-});
+};
 
 export default Marquee;

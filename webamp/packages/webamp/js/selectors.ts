@@ -732,6 +732,14 @@ export function getSkinSmoothing(state: AppState): boolean {
   return state.display.skinSmoothing;
 }
 
+export function getLyricsInMarquee(state: AppState): boolean {
+  return state.display.lyricsInMarquee;
+}
+
+export function getTransition(state: AppState) {
+  return state.display.transition;
+}
+
 export function getSkinImages(state: AppState): SkinImages {
   return state.display.skinImages;
 }

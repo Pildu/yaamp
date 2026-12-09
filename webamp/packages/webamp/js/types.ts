@@ -498,6 +498,14 @@ export type Action =
       enabled: boolean;
     }
   | {
+      type: "SET_LYRICS_IN_MARQUEE";
+      enabled: boolean;
+    }
+  | {
+      type: "SET_TRANSITION";
+      mode: "gapless" | "fade3" | "fade6";
+    }
+  | {
       type: "UNSHUFFLE_TRACK_ORDER";
     }
   | {

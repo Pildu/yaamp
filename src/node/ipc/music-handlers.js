@@ -8,6 +8,8 @@ const { rpc, sessionId } = require('../discord');
 const { createPlaySources } = require('../play-sources');
 const { registerTrackHandlers } = require('./track-handlers');
 const { registerLyricsHandlers } = require('./lyrics-handlers');
+const { registerCatalogHandlers } = require('./catalog-handlers');
+const controls = require('../player-controls');
 const { normalizeRotorSeeds } = require('yandex-music-client/rotorSession');
 
 const DEFAULT_WHEEL_SEEDS = ['user:onyourwave'];
@@ -58,6 +60,7 @@ function registerMusicHandlers(client) {
 
   registerTrackHandlers({ client, handle, sendToRenderer, sources, playSource });
   registerLyricsHandlers({ client, handle, getToken: () => userData.yaAuthToken });
+  registerCatalogHandlers({ client, handle, playSource });
 
   handle('restoreSource', async () => sources.restore());
   handle('waveMore', async () => sources.loadMore());
@@ -106,14 +109,11 @@ function registerMusicHandlers(client) {
     }).catch(logError('discord'));
   };
 
-  handle('getTrackByID', async (event, trackid) => {
-    if (trackid.includes('blob')) {
-      return trackid;
-    }
-
+  // Трек начал играть: «сейчас играет», статистика прослушивания и
+  // метаданные (они же уходят в Discord и окно «Сейчас играет»).
+  const trackStarted = (trackid) => {
     playbackState.nowPlaying = trackid;
-
-    const data = await getTrackUrl(client, trackid);
+    controls.trackChanged(trackid);
 
     // Статистика прослушивания и метаданные не должны задерживать или
     // ломать воспроизведение, поэтому их ошибки только логируются.
@@ -128,9 +128,27 @@ function registerMusicHandlers(client) {
     if (!/^.*-.*-.*-.*-.*$/.test(trackid)) {
       updateTrackMetadata(trackid).catch(logError('trackMetadata'));
     }
+  };
 
+  handle('getTrackByID', async (event, trackid) => {
+    if (trackid.includes('blob')) {
+      return trackid;
+    }
+    playbackState.nowPlaying = trackid;
+    const data = await getTrackUrl(client, trackid);
+    trackStarted(trackid);
     return data;
   }, 'Не удалось загрузить трек');
+
+  // Ссылка на следующий трек заранее, для перехода без паузы: без
+  // побочных эффектов, трек ещё не играет. Ошибку покажет обычная загрузка.
+  handle('resolveTrackUrl', async (event, trackid) => getTrackUrl(client, trackid), null);
+
+  // Заранее загруженный трек начал играть.
+  handle('trackStarted', async (event, trackid) => {
+    trackStarted(trackid);
+    return true;
+  }, null);
 
   handle('getUserPlaylists', async () => {
     const userPlaylists = [];

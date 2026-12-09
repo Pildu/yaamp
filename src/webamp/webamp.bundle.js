@@ -231,7 +231,7 @@ exports.parseAni = parseAni;
 
 /***/ }),
 
-/***/ 8148:
+/***/ 4946:
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -245,6 +245,628 @@ __webpack_require__.d(__webpack_exports__, {
 var defineProperty = __webpack_require__(2601);
 // EXTERNAL MODULE: ../../node_modules/react/index.js
 var react = __webpack_require__(2784);
+;// CONCATENATED MODULE: ./presets/builtin.json
+const builtin_namespaceObject = JSON.parse('{"u":[{"name":"Classical","hz60":33,"hz170":33,"hz310":33,"hz600":33,"hz1000":33,"hz3000":33,"hz6000":20,"hz12000":20,"hz14000":20,"hz16000":16,"preamp":33},{"name":"Club","hz60":33,"hz170":33,"hz310":38,"hz600":42,"hz1000":42,"hz3000":42,"hz6000":38,"hz12000":33,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Dance","hz60":48,"hz170":44,"hz310":36,"hz600":32,"hz1000":32,"hz3000":22,"hz6000":20,"hz12000":20,"hz14000":32,"hz16000":32,"preamp":33},{"name":"Laptop speakers/headphones","hz60":40,"hz170":50,"hz310":41,"hz600":26,"hz1000":28,"hz3000":35,"hz6000":40,"hz12000":48,"hz14000":53,"hz16000":56,"preamp":33},{"name":"Large hall","hz60":49,"hz170":49,"hz310":42,"hz600":42,"hz1000":33,"hz3000":24,"hz6000":24,"hz12000":24,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Party","hz60":44,"hz170":44,"hz310":33,"hz600":33,"hz1000":33,"hz3000":33,"hz6000":33,"hz12000":33,"hz14000":44,"hz16000":44,"preamp":33},{"name":"Pop","hz60":29,"hz170":40,"hz310":44,"hz600":45,"hz1000":41,"hz3000":30,"hz6000":28,"hz12000":28,"hz14000":29,"hz16000":29,"preamp":33},{"name":"Reggae","hz60":33,"hz170":33,"hz310":31,"hz600":22,"hz1000":33,"hz3000":43,"hz6000":43,"hz12000":33,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Rock","hz60":45,"hz170":40,"hz310":23,"hz600":19,"hz1000":26,"hz3000":39,"hz6000":47,"hz12000":50,"hz14000":50,"hz16000":50,"preamp":33},{"name":"Soft","hz60":40,"hz170":35,"hz310":30,"hz600":28,"hz1000":30,"hz3000":39,"hz6000":46,"hz12000":48,"hz14000":50,"hz16000":52,"preamp":33},{"name":"Ska","hz60":28,"hz170":24,"hz310":25,"hz600":31,"hz1000":39,"hz3000":42,"hz6000":47,"hz12000":48,"hz14000":50,"hz16000":48,"preamp":33},{"name":"Full Bass","hz60":48,"hz170":48,"hz310":48,"hz600":42,"hz1000":35,"hz3000":25,"hz6000":18,"hz12000":15,"hz14000":14,"hz16000":14,"preamp":33},{"name":"Soft Rock","hz60":39,"hz170":39,"hz310":36,"hz600":31,"hz1000":25,"hz3000":23,"hz6000":26,"hz12000":31,"hz14000":37,"hz16000":47,"preamp":33},{"name":"Full Treble","hz60":16,"hz170":16,"hz310":16,"hz600":25,"hz1000":37,"hz3000":50,"hz6000":58,"hz12000":58,"hz14000":58,"hz16000":60,"preamp":33},{"name":"Full Bass & Treble","hz60":44,"hz170":42,"hz310":33,"hz600":20,"hz1000":24,"hz3000":35,"hz6000":46,"hz12000":50,"hz14000":52,"hz16000":52,"preamp":33},{"name":"Live","hz60":24,"hz170":33,"hz310":39,"hz600":41,"hz1000":42,"hz3000":42,"hz6000":39,"hz12000":37,"hz14000":37,"hz16000":36,"preamp":33},{"name":"Techno","hz60":45,"hz170":42,"hz310":33,"hz600":23,"hz1000":24,"hz3000":33,"hz6000":45,"hz12000":48,"hz14000":48,"hz16000":47,"preamp":33}]}');
+;// CONCATENATED MODULE: ./js/baseSkin.json
+const baseSkin_namespaceObject = JSON.parse('{"images":{"EQ_PREAMP_LINE":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAAABCAYAAADpXEERAAAAE0lEQVQoU2Pcdfruf4ZRMKRDAAD1lwNjTqcaUQAAAABJRU5ErkJggg==","EQ_GRAPH_LINE_COLORS":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAATCAYAAABRC2cZAAAAR0lEQVQYV2O4rCT9n+F9kOJ/hvfViv8ZHkzSQCE2afxneH/HEJm49Nr0PwOYWPLIAkp0PjL4z1B41uQ/Q9QGnf8MWrPEIAQANWYwvnlToNIAAAAASUVORK5CYII="},"colors":["rgb(0,0,0)","rgb(24,33,41)","rgb(239,49,16)","rgb(206,41,16)","rgb(214,90,0)","rgb(214,102,0)","rgb(214,115,0)","rgb(198,123,8)","rgb(222,165,24)","rgb(214,181,33)","rgb(189,222,41)","rgb(148,222,33)","rgb(41,206,16)","rgb(50,190,16)","rgb(57,181,16)","rgb(49,156,8)","rgb(41,148,0)","rgb(24,132,8)","rgb(255,255,255)","rgb(214,214,222)","rgb(181,189,189)","rgb(160,170,175)","rgb(148,156,165)","rgb(150,150,150)"],"playlistStyle":{"normal":"#00FF00","current":"#FFFFFF","normalbg":"#000000","selectedbg":"#0000FF","font":"Arial"}}');
+;// CONCATENATED MODULE: ./js/constants.ts
+
+const BANDS = [60, 170, 310, 600, 1000, 3000, 6000, 12000, 14000, 16000];
+const WINDOWS = {
+  MAIN: "main",
+  PLAYLIST: "playlist",
+  EQUALIZER: "equalizer",
+  MILKDROP: "milkdrop",
+  NOW_PLAYING: "nowplaying",
+  HISTORY: "history",
+  LYRICS: "lyrics",
+  SKINS: "skins"
+};
+const constants_LOAD_STYLE = {
+  BUFFER: "BUFFER",
+  PLAY: "PLAY",
+  NONE: "NONE"
+};
+
+// TODO: Make this an enum?
+const MEDIA_TAG_REQUEST_STATUS = {
+  INITIALIZED: "INITIALIZED",
+  FAILED: "FAILED",
+  COMPLETE: "COMPLETE",
+  NOT_REQUESTED: "NOT_REQUESTED"
+};
+const UTF8_ELLIPSIS = "\u2026";
+const CHARACTER_WIDTH = 5;
+const WINDOW_RESIZE_SEGMENT_WIDTH = 25;
+const WINDOW_RESIZE_SEGMENT_HEIGHT = 29;
+const WINDOW_HEIGHT = 116;
+const WINDOW_WIDTH = 275;
+const TRACK_HEIGHT = 13;
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const DEFAULT_SKIN = baseSkin_namespaceObject;
+const VISUALIZERS = {
+  OSCILLOSCOPE: "OSCILLOSCOPE",
+  BAR: "BAR",
+  NONE: "NONE",
+  MILKDROP: "MILKDROP"
+};
+const VISUALIZER_ORDER = [VISUALIZERS.BAR, VISUALIZERS.OSCILLOSCOPE,
+// TODO: Verify the order
+VISUALIZERS.NONE];
+const TIME_MODE = {
+  ELAPSED: "ELAPSED",
+  REMAINING: "REMAINING"
+};
+
+// TODO: Convert to enum once we are fully Typescript
+const MEDIA_STATUS = {
+  PLAYING: "PLAYING",
+  STOPPED: "STOPPED",
+  PAUSED: "PAUSED"
+};
+;// CONCATENATED MODULE: ./js/utils.ts
+
+function imgFromUrl(url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      resolve(img);
+    };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+const getTimeObj = time => {
+  if (time == null) {
+    // If we clean up `<MiniTime />` we don't need to do this any more.
+    return {
+      minutesFirstDigit: " ",
+      minutesSecondDigit: " ",
+      secondsFirstDigit: " ",
+      secondsSecondDigit: " "
+    };
+  }
+  const minutes = Math.floor(time / 60);
+  const seconds = time % 60;
+  const digits = time == null ? [" ", " ", " ", " "] : [String(Math.floor(minutes / 10)), String(Math.floor(minutes % 10)), String(Math.floor(seconds / 10)), String(Math.floor(seconds % 10))];
+  const [minutesFirstDigit, minutesSecondDigit, secondsFirstDigit, secondsSecondDigit] = digits;
+  return {
+    minutesFirstDigit,
+    minutesSecondDigit,
+    secondsFirstDigit,
+    secondsSecondDigit
+  };
+};
+const getTimeStr = (time, truncate = true) => {
+  if (time == null) {
+    return "";
+  }
+  const {
+    minutesFirstDigit,
+    minutesSecondDigit,
+    secondsFirstDigit,
+    secondsSecondDigit
+  } = getTimeObj(time);
+  return [truncate && minutesFirstDigit === "0" ? "" : minutesFirstDigit, minutesSecondDigit, ":", secondsFirstDigit, secondsSecondDigit].join("");
+};
+const parseViscolors = text => {
+  const entries = text.split("\n");
+  const regex = /^\s*(\d+)\s*,?\s*(\d+)\s*,?\s*(\d+)/;
+  const colors = [...DEFAULT_SKIN.colors];
+  entries.map(line => regex.exec(line)).filter(Boolean).map(matches => matches.slice(1, 4).join(",")).map((rgb, i) => {
+    colors[i] = `rgb(${rgb})`;
+  });
+  return colors;
+};
+const SECTION_REGEX = /^\s*\[(.+?)\]\s*$/;
+const PROPERTY_REGEX = /^\s*([^;][^=]*)\s*=\s*(.*)\s*$/;
+const parseIni = text => {
+  let section, match;
+  return text.split(/[\r\n]+/g).reduce((data, line) => {
+    if ((match = line.match(PROPERTY_REGEX)) && section != null) {
+      const key = match[1].trim().toLowerCase();
+      const value = match[2]
+      // Ignore anything after a second `=`
+      // TODO: What if this is inside quotes or escaped?
+      .replace(/\=.*$/g, "").trim()
+      // Strip quotes
+      // TODO: What about escaped quotes?
+      // TODO: What about unbalanced quotes?
+      .replace(/(^")|("$)|(^')|('$)/g, "");
+      data[section][key] = value;
+    } else if (match = line.match(SECTION_REGEX)) {
+      section = match[1].trim().toLowerCase();
+      data[section] = {};
+    }
+    return data;
+  }, {});
+};
+const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+const sum = values => values.reduce((total, value) => total + value, 0);
+const base64FromDataArray = dataArray => {
+  return window.btoa(String.fromCharCode(...dataArray));
+};
+const base64FromArrayBuffer = arrayBuffer => {
+  return base64FromDataArray(new Uint8Array(arrayBuffer));
+};
+
+// https://stackoverflow.com/a/15832662/1263117
+function downloadURI(uri, name) {
+  const link = document.createElement("a");
+  link.download = name;
+  link.href = uri;
+  window.document.body.appendChild(link);
+  link.click();
+  window.document.body.removeChild(link);
+}
+const toPercent = (min, max, value) => (value - min) / (max - min);
+const percentToRange = (percent, min, max) => min + Math.round(percent * (max - min));
+const percentToIndex = (percent, length) => percentToRange(percent, 0, length - 1);
+const rebound = (oldMin, oldMax, newMin, newMax) => oldValue => percentToRange(toPercent(oldMin, oldMax, oldValue), newMin, newMax);
+const normalizeEqBand = rebound(1, 64, 0, 2400);
+const denormalizeEqBand = rebound(0, 2400, 1, 64);
+const normalizedToDb = value => {
+  return value / 2400 * 24 - 12;
+};
+const dbToNormalized = db => {
+  return Math.round((db + 12) / 24 * 2400);
+};
+
+// Merge a `source` object to a `target` recursively
+// TODO: The typing here is a bit of a disaster.
+function merge(target, source) {
+  const s = source;
+  const t = target;
+  // Iterate through `source` properties and if an `Object` set property to merge of `target` and `source` properties
+  for (const key of Object.keys(s)) {
+    if (s[key] instanceof Object) Object.assign(s[key], merge(t[key], s[key]));
+  }
+
+  // Join `target` and modified `source`
+  Object.assign(target || {}, source);
+  return target;
+}
+
+// Maps a value in a range (defined my min/max) to a value in an array (options).
+function segment(min, max, value, newValues) {
+  const ratio = toPercent(min, max, value);
+  /*
+  | 0 | 1 | 2 |
+  0   1   2   3
+  */
+  return newValues[percentToIndex(ratio, newValues.length)];
+}
+
+// https://bost.ocks.org/mike/shuffle/
+// Shuffle an array in O(n)
+function shuffle(array) {
+  const sorted = [...array];
+  let m = sorted.length;
+
+  // While there remain elements to shuffle…
+  while (m) {
+    // Pick a remaining element…
+    const i = Math.floor(Math.random() * m--);
+
+    // And swap it with the current element.
+    const val = sorted[m];
+    sorted[m] = sorted[i];
+    sorted[i] = val;
+  }
+  return sorted;
+}
+function sort(array, iteratee) {
+  return [...array].sort((a, b) => {
+    const aKey = iteratee(a);
+    const bKey = iteratee(b);
+    if (aKey < bKey) {
+      return -1;
+    } else if (aKey > bKey) {
+      return 1;
+    }
+    return 0;
+  });
+}
+function moveSelected(arr, isSelected, offset) {
+  const newArr = new Array(arr.length);
+  let next = 0;
+  for (let i = 0; i < newArr.length; i++) {
+    const from = i - offset;
+    // Is a value supposed to move here?
+    if (from >= 0 && from < arr.length && isSelected(from)) {
+      newArr[i] = arr[from];
+    } else {
+      while (next < arr.length && isSelected(next)) {
+        next++;
+      }
+      newArr[i] = arr[next];
+      next++;
+    }
+  }
+  return newArr;
+}
+function spliceIn(original, start, newValues) {
+  const newArr = [...original];
+  newArr.splice(start, 0, ...newValues);
+  return newArr;
+}
+function replaceAtIndex(arr, index, newValue) {
+  return [...arr.slice(0, index), newValue, ...arr.slice(index + 1)];
+}
+function debounce(func, delay) {
+  let timeout;
+  let callbackArgs = [];
+  return function (context, ...args) {
+    callbackArgs = args;
+    if (timeout != null) {
+      clearTimeout(timeout);
+    }
+    timeout = window.setTimeout(() => {
+      func.apply(context, callbackArgs);
+    }, delay);
+  };
+}
+
+// Trailing edge only throttle
+function throttle(func, delay) {
+  let timeout = null;
+  let callbackArgs = [];
+  return function (context, ...args) {
+    callbackArgs = args;
+    if (!timeout) {
+      timeout = window.setTimeout(() => {
+        func.apply(context, callbackArgs);
+        timeout = null;
+      }, delay);
+    }
+  };
+}
+let counter = 0;
+function uniqueId() {
+  return counter++;
+}
+function objectForEach(obj, cb) {
+  Object.keys(obj).forEach(key => cb(obj[key], key));
+}
+function objectMap(obj, cb) {
+  const modified = {};
+  Object.keys(obj).forEach(key => modified[key] = cb(obj[key], key));
+  return modified;
+}
+function objectFilter(obj, predicate) {
+  // TODO: Could return the original reference if no values change
+  return Object.keys(obj).reduce((newObj, key) => {
+    if (predicate(obj[key], key)) {
+      newObj[key] = obj[key];
+    }
+    return newObj;
+  }, {});
+}
+const calculateBoundingBox = windows => {
+  if (windows.length === 0) {
+    return null;
+  }
+  const windowSizes = windows.map(w => ({
+    left: w.x,
+    top: w.y,
+    bottom: w.y + w.height,
+    right: w.x + w.width
+  }));
+  return windowSizes.reduce((b, w) => ({
+    left: Math.min(b.left, w.left),
+    top: Math.min(b.top, w.top),
+    bottom: Math.max(b.bottom, w.bottom),
+    right: Math.max(b.right, w.right)
+  }));
+};
+function findLastIndex(arr, cb) {
+  for (let i = arr.length - 1; i >= 0; i--) {
+    if (cb(arr[i])) {
+      return i;
+    }
+  }
+  return -1;
+}
+function getWindowSize() {
+  // Aparently this is crazy across browsers.
+  return {
+    width: Math.max(document.body.scrollWidth, document.documentElement.scrollWidth, document.body.offsetWidth, document.documentElement.offsetWidth, document.body.clientWidth, document.documentElement.clientWidth),
+    height: Math.max(document.body.scrollHeight, document.documentElement.scrollHeight, document.body.offsetHeight, document.documentElement.offsetHeight, document.body.clientHeight, document.documentElement.clientHeight)
+  };
+}
+function getScreenSize() {
+  return {
+    width: window.screen.width,
+    height: window.screen.height
+  };
+}
+function weakMapMemoize(func) {
+  const cache = new WeakMap();
+  return value => {
+    if (!cache.has(value)) {
+      cache.set(value, func(value));
+    }
+    return cache.get(value);
+  };
+}
+;// CONCATENATED MODULE: ./js/actionTypes.ts
+const ADD_TRACK_FROM_URL = "ADD_TRACK_FROM_URL";
+const CLOSE_WINAMP = "CLOSE_WINAMP";
+const OPEN_WINAMP = "OPEN_WINAMP";
+const MINIMIZE_WINAMP = "MINIMIZE_WINAMP";
+const IS_PLAYING = "IS_PLAYING";
+const IS_STOPPED = "IS_STOPPED";
+const PAUSE = "PAUSE";
+const PLAY = "PLAY";
+const SEEK_TO_PERCENT_COMPLETE = "SEEK_TO_PERCENT_COMPLETE";
+const SET_BALANCE = "SET_BALANCE";
+const SET_BAND_VALUE = "SET_BAND_VALUE";
+const SET_FOCUS = "SET_FOCUS";
+const SET_BAND_FOCUS = "SET_BAND_FOCUS";
+const SET_FOCUSED_WINDOW = "SET_FOCUSED_WINDOW";
+const SET_MEDIA = "SET_MEDIA";
+const SET_SCRUB_POSITION = "SET_SCRUB_POSITION";
+const SET_SKIN_DATA = "SET_SKIN_DATA";
+const SET_VOLUME = "SET_VOLUME";
+const START_WORKING = "START_WORKING";
+const STEP_MARQUEE = "STEP_MARQUEE";
+const STOP = "STOP";
+const STOP_WORKING = "STOP_WORKING";
+const TOGGLE_DOUBLESIZE_MODE = "TOGGLE_DOUBLESIZE_MODE";
+const SET_EQ_AUTO = "SET_EQ_AUTO";
+const SET_EQ_ON = "SET_EQ_ON";
+const SET_EQ_OFF = "SET_EQ_OFF";
+const actionTypes_TOGGLE_LLAMA_MODE = "TOGGLE_LLAMA_MODE";
+const TOGGLE_REPEAT = "TOGGLE_REPEAT";
+const TOGGLE_SHUFFLE = "TOGGLE_SHUFFLE";
+const TOGGLE_TIME_MODE = "TOGGLE_TIME_MODE";
+const TOGGLE_VISUALIZER_STYLE = "TOGGLE_VISUALIZER_STYLE";
+const UNSET_FOCUS = "UNSET_FOCUS";
+const UPDATE_TIME_ELAPSED = "UPDATE_TIME_ELAPSED";
+const SET_USER_MESSAGE = "SET_USER_MESSAGE";
+const UNSET_USER_MESSAGE = "UNSET_USER_MESSAGE";
+const SET_PLAYLIST_SCROLL_POSITION = "SET_PLAYLIST_SCROLL_POSITION";
+const CLICKED_TRACK = "CLICKED_TRACK";
+const CTRL_CLICKED_TRACK = "CTRL_CLICKED_TRACK";
+const SHIFT_CLICKED_TRACK = "SHIFT_CLICKED_TRACK";
+const actionTypes_SELECT_ALL = "SELECT_ALL";
+const SELECT_ZERO = "SELECT_ZERO";
+const actionTypes_INVERT_SELECTION = "INVERT_SELECTION";
+const REMOVE_ALL_TRACKS = "REMOVE_ALL_TRACKS";
+const CROP_TRACKS = "CROP_TRACKS";
+const FILE_INFO = "FILE_INFO";
+const REMOVE_TRACKS = "REMOVE_TRACKS";
+const SET_AVAILABLE_SKINS = "SET_AVAILABLE_SKINS";
+const REVERSE_LIST = "REVERSE_LIST";
+const RANDOMIZE_LIST = "RANDOMIZE_LIST";
+const SET_TRACK_ORDER = "SET_TRACK_ORDER";
+const SET_PLAYLIST_SOURCE = "SET_PLAYLIST_SOURCE";
+const SHUFFLE_TRACK_ORDER = "SHUFFLE_TRACK_ORDER";
+const SET_SKIN_SMOOTHING = "SET_SKIN_SMOOTHING";
+const SET_LYRICS_IN_MARQUEE = "SET_LYRICS_IN_MARQUEE";
+const SET_TRANSITION = "SET_TRANSITION";
+const UNSHUFFLE_TRACK_ORDER = "UNSHUFFLE_TRACK_ORDER";
+const PLAY_TRACK = "PLAY_TRACK";
+const BUFFER_TRACK = "BUFFER_TRACK";
+const DRAG_SELECTED = "DRAG_SELECTED";
+const SET_MEDIA_TAGS = "SET_MEDIA_TAGS";
+const SET_MEDIA_DURATION = "SET_MEDIA_DURATION";
+const TOGGLE_WINDOW = "TOGGLE_WINDOW";
+const CLOSE_WINDOW = "CLOSE_WINDOW";
+const MEDIA_TAG_REQUEST_INITIALIZED = "MEDIA_TAG_REQUEST_INITIALIZED";
+const MEDIA_TAG_REQUEST_FAILED = "MEDIA_TAG_REQUEST_FAILED";
+const NETWORK_CONNECTED = "NETWORK_CONNECTED";
+const NETWORK_DISCONNECTED = "NETWORK_DISCONNECTED";
+const UPDATE_WINDOW_POSITIONS = "UPDATE_WINDOW_POSITIONS";
+const WINDOW_SIZE_CHANGED = "WINDOW_SIZE_CHANGED";
+const TOGGLE_WINDOW_SHADE_MODE = "TOGGLE_WINDOW_SHADE_MODE";
+const LOADED = "LOADED";
+const SET_Z_INDEX = "SET_Z_INDEX";
+const DISABLE_MARQUEE = "DISABLE_MARQUEE";
+const SET_DUMMY_VIZ_DATA = "SET_DUMMY_VIZ_DATA";
+const SET_WINDOW_VISIBILITY = "SET_WINDOW_VISIBILITY";
+const LOADING = "LOADING";
+const CLOSE_REQUESTED = "CLOSE_REQUESTED";
+const LOAD_SERIALIZED_STATE = "LOAD_SERIALIZED_STATE";
+const RESET_WINDOW_SIZES = "RESET_WINDOW_SIZES";
+const BROWSER_WINDOW_SIZE_CHANGED = "BROWSER_WINDOW_SIZE_CHANGED";
+const LOAD_DEFAULT_SKIN = "LOAD_DEFAULT_SKIN";
+const ENABLE_MILKDROP = "ENABLE_MILKDROP";
+const SET_MILKDROP_DESKTOP = "SET_MILKDROP_DESKTOP";
+const SET_VISUALIZER_STYLE = "SET_VISUALIZER_STYLE";
+const GOT_BUTTERCHURN_PRESETS = "GOT_BUTTERCHURN_PRESETS";
+const GOT_BUTTERCHURN = "GOT_BUTTERCHURN";
+const RESOLVE_PRESET_AT_INDEX = "RESOLVE_PRESET_AT_INDEX";
+const SELECT_PRESET_AT_INDEX = "SELECT_PRESET_AT_INDEX";
+const TOGGLE_PRESET_OVERLAY = "TOGGLE_PRESET_OVERLAY";
+const PRESET_REQUESTED = "PRESET_REQUESTED";
+const TOGGLE_RANDOMIZE_PRESETS = "TOGGLE_RANDOMIZE_PRESETS";
+const TOGGLE_PRESET_CYCLING = "TOGGLE_PRESET_CYCLING";
+const SCHEDULE_MILKDROP_MESSAGE = "SCHEDULE_MILKDROP_MESSAGE";
+const SET_MILKDROP_FULLSCREEN = "SET_MILKDROP_FULLSCREEN";
+const SET_MILKDROP_LOCK = "SET_MILKDROP_LOCK";
+;// CONCATENATED MODULE: ./js/eqAuto.ts
+
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { (0,defineProperty/* default */.Z)(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+// Yaamp: кнопка AUTO в эквалайзере. Для каждого трека берётся жанр альбома
+// из Яндекс Музыки и подбирается один из встроенных пресетов Winamp.
+//
+// - При включении AUTO запоминаются собственные настройки пользователя;
+//   для жанров без пресета (и при выключении AUTO) они возвращаются.
+// - Ползунки доезжают до новых значений плавно.
+// - Если пользователь сам двигает ползунок или выбирает пресет, AUTO
+//   выключается, а его настройки остаются.
+
+
+
+
+const {
+  ipcRenderer
+} = window.require("electron");
+const ANIMATION_MS = 300;
+const MESSAGE_MS = 1500;
+
+// Порядок важен: dubstep должен попасть в Techno раньше, чем dub в Reggae.
+const GENRE_PRESETS = [[/techno|trance|industrial|dnb|drumandbass|dubstep|electronic|edm|breakbeat/, "Techno"], [/house|club/, "Club"], [/dance|disco|eurodance/, "Dance"], [/postrock|indie|shoegaze/, "Soft Rock"], [/metal|rock|punk|grunge|alternative|hardcore/, "Rock"], [/rap|hiphop|trap|phonk|grime/, "Full Bass"], [/rnb|soul|funk/, "Full Bass & Treble"], [/jazz|blues|swing/, "Live"], [/classical|opera|baroque|symphon/, "Classical"], [/reggae|dub/, "Reggae"], [/^ska$/, "Ska"], [/soundtrack|films|tvseries|videogame|musical|animated/, "Large hall"], [/lounge|relax|ambient|newage|chill|meditation|folk|country|bard|shanson|romance|acoustic/, "Soft"], [/pop|estrada|kpop|jpop/, "Pop"]];
+const SLIDERS = ["preamp", ...BANDS];
+function presetNameForGenre(genre) {
+  if (!genre) return null;
+  const normalized = genre.toLowerCase().replace(/[^a-z]/g, "");
+  const match = GENRE_PRESETS.find(([pattern]) => pattern.test(normalized));
+  return match ? match[1] : null;
+}
+function presetSliders(name) {
+  const preset = builtin_namespaceObject.u.find(p => p.name === name);
+  if (!preset) return null;
+  const sliders = {
+    preamp: normalizeEqBand(Number(preset.preamp))
+  };
+  for (const band of BANDS) {
+    sliders[band] = normalizeEqBand(Number(preset[`hz${band}`]));
+  }
+  return sliders;
+}
+function genreOfTrack(track) {
+  if (!track) return null;
+  const album = Array.isArray(track.albums) ? track.albums[0] : null;
+  return album && album.genre || track.genre || null;
+}
+function startEqAuto(store) {
+  let applying = false;
+  let offByUser = false;
+  let manual = null;
+  let animation = null;
+  let messageTimer = null;
+  let currentTrack = null;
+  let lastAuto = store.getState().equalizer.auto;
+  let lastSliders = store.getState().equalizer.sliders;
+  const setSliders = values => {
+    applying = true;
+    try {
+      for (const slider of SLIDERS) {
+        const value = values[slider];
+        if (value != null && store.getState().equalizer.sliders[slider] !== value) {
+          store.dispatch({
+            type: SET_BAND_VALUE,
+            band: slider,
+            value
+          });
+        }
+      }
+    } finally {
+      applying = false;
+      lastSliders = store.getState().equalizer.sliders;
+    }
+  };
+  const cancelAnimation = () => {
+    if (animation != null) {
+      cancelAnimationFrame(animation);
+      animation = null;
+    }
+  };
+  const animateTo = target => {
+    cancelAnimation();
+    // Свёрнутое окно не получает кадров анимации: ставим значения сразу.
+    if (document.visibilityState === "hidden") {
+      setSliders(target);
+      return;
+    }
+    const from = _objectSpread({}, store.getState().equalizer.sliders);
+    const start = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - start) / ANIMATION_MS);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const values = {};
+      for (const slider of SLIDERS) {
+        values[slider] = Math.round(from[slider] + (target[slider] - from[slider]) * eased);
+      }
+      setSliders(values);
+      animation = t < 1 ? requestAnimationFrame(step) : null;
+    };
+    animation = requestAnimationFrame(step);
+  };
+  const showMessage = message => {
+    store.dispatch({
+      type: SET_USER_MESSAGE,
+      message
+    });
+    if (messageTimer != null) window.clearTimeout(messageTimer);
+    messageTimer = window.setTimeout(() => {
+      messageTimer = null;
+      if (store.getState().userInput.userMessage === message) {
+        store.dispatch({
+          type: UNSET_USER_MESSAGE
+        });
+      }
+    }, MESSAGE_MS);
+  };
+  let lastPreset = null;
+  const applyForTrack = track => {
+    if (!store.getState().equalizer.auto || manual == null) return;
+    const name = presetNameForGenre(genreOfTrack(track));
+    const target = name && presetSliders(name) || manual;
+    if (!store.getState().equalizer.on) {
+      store.dispatch({
+        type: SET_EQ_ON
+      });
+    }
+    animateTo(target);
+    if (name && name !== lastPreset) {
+      showMessage(`EQ: ${name}`);
+    }
+    lastPreset = name;
+  };
+  ipcRenderer.on("trackMetadata", (_event, track) => {
+    currentTrack = track;
+    applyForTrack(track);
+  });
+  store.subscribe(() => {
+    const state = store.getState();
+    const {
+      auto,
+      sliders
+    } = state.equalizer;
+
+    // Пользователь сам поменял ползунки или выбрал пресет.
+    if (sliders !== lastSliders) {
+      lastSliders = sliders;
+      if (!applying && auto) {
+        cancelAnimation();
+        offByUser = true;
+        store.dispatch({
+          type: SET_EQ_AUTO,
+          value: false
+        });
+        return;
+      }
+    }
+    if (auto === lastAuto) return;
+    lastAuto = auto;
+    ipcRenderer.invoke("setEqAuto", {
+      enabled: auto
+    }).catch(() => {});
+    if (auto) {
+      manual = _objectSpread({}, sliders);
+      lastPreset = null;
+      if (currentTrack) {
+        applyForTrack(currentTrack);
+      } else {
+        ipcRenderer.invoke("getCurrentTrackMetadata").then(track => {
+          currentTrack = currentTrack || track;
+          applyForTrack(currentTrack);
+        }).catch(() => {});
+      }
+    } else {
+      if (!offByUser && manual) {
+        animateTo(manual);
+      }
+      offByUser = false;
+      manual = null;
+      lastPreset = null;
+    }
+  });
+}
 // EXTERNAL MODULE: ../../node_modules/react-dom/index.js
 var react_dom = __webpack_require__(8316);
 ;// CONCATENATED MODULE: ../../node_modules/react-redux/es/components/Context.js
@@ -1401,445 +2023,10 @@ thunk.withExtraArgument = createThunkMiddleware;
 /* harmony default export */ const es = (thunk);
 // EXTERNAL MODULE: ../../node_modules/redux-devtools-extension/index.js
 var redux_devtools_extension = __webpack_require__(8267);
-;// CONCATENATED MODULE: ./js/actionTypes.ts
-const ADD_TRACK_FROM_URL = "ADD_TRACK_FROM_URL";
-const CLOSE_WINAMP = "CLOSE_WINAMP";
-const OPEN_WINAMP = "OPEN_WINAMP";
-const MINIMIZE_WINAMP = "MINIMIZE_WINAMP";
-const IS_PLAYING = "IS_PLAYING";
-const IS_STOPPED = "IS_STOPPED";
-const PAUSE = "PAUSE";
-const PLAY = "PLAY";
-const SEEK_TO_PERCENT_COMPLETE = "SEEK_TO_PERCENT_COMPLETE";
-const SET_BALANCE = "SET_BALANCE";
-const SET_BAND_VALUE = "SET_BAND_VALUE";
-const SET_FOCUS = "SET_FOCUS";
-const SET_BAND_FOCUS = "SET_BAND_FOCUS";
-const SET_FOCUSED_WINDOW = "SET_FOCUSED_WINDOW";
-const SET_MEDIA = "SET_MEDIA";
-const SET_SCRUB_POSITION = "SET_SCRUB_POSITION";
-const SET_SKIN_DATA = "SET_SKIN_DATA";
-const SET_VOLUME = "SET_VOLUME";
-const START_WORKING = "START_WORKING";
-const STEP_MARQUEE = "STEP_MARQUEE";
-const STOP = "STOP";
-const STOP_WORKING = "STOP_WORKING";
-const TOGGLE_DOUBLESIZE_MODE = "TOGGLE_DOUBLESIZE_MODE";
-const SET_EQ_AUTO = "SET_EQ_AUTO";
-const SET_EQ_ON = "SET_EQ_ON";
-const SET_EQ_OFF = "SET_EQ_OFF";
-const actionTypes_TOGGLE_LLAMA_MODE = "TOGGLE_LLAMA_MODE";
-const TOGGLE_REPEAT = "TOGGLE_REPEAT";
-const TOGGLE_SHUFFLE = "TOGGLE_SHUFFLE";
-const TOGGLE_TIME_MODE = "TOGGLE_TIME_MODE";
-const TOGGLE_VISUALIZER_STYLE = "TOGGLE_VISUALIZER_STYLE";
-const UNSET_FOCUS = "UNSET_FOCUS";
-const UPDATE_TIME_ELAPSED = "UPDATE_TIME_ELAPSED";
-const SET_USER_MESSAGE = "SET_USER_MESSAGE";
-const UNSET_USER_MESSAGE = "UNSET_USER_MESSAGE";
-const SET_PLAYLIST_SCROLL_POSITION = "SET_PLAYLIST_SCROLL_POSITION";
-const CLICKED_TRACK = "CLICKED_TRACK";
-const CTRL_CLICKED_TRACK = "CTRL_CLICKED_TRACK";
-const SHIFT_CLICKED_TRACK = "SHIFT_CLICKED_TRACK";
-const actionTypes_SELECT_ALL = "SELECT_ALL";
-const SELECT_ZERO = "SELECT_ZERO";
-const actionTypes_INVERT_SELECTION = "INVERT_SELECTION";
-const REMOVE_ALL_TRACKS = "REMOVE_ALL_TRACKS";
-const CROP_TRACKS = "CROP_TRACKS";
-const FILE_INFO = "FILE_INFO";
-const REMOVE_TRACKS = "REMOVE_TRACKS";
-const SET_AVAILABLE_SKINS = "SET_AVAILABLE_SKINS";
-const REVERSE_LIST = "REVERSE_LIST";
-const RANDOMIZE_LIST = "RANDOMIZE_LIST";
-const SET_TRACK_ORDER = "SET_TRACK_ORDER";
-const SET_PLAYLIST_SOURCE = "SET_PLAYLIST_SOURCE";
-const SHUFFLE_TRACK_ORDER = "SHUFFLE_TRACK_ORDER";
-const SET_SKIN_SMOOTHING = "SET_SKIN_SMOOTHING";
-const UNSHUFFLE_TRACK_ORDER = "UNSHUFFLE_TRACK_ORDER";
-const PLAY_TRACK = "PLAY_TRACK";
-const BUFFER_TRACK = "BUFFER_TRACK";
-const DRAG_SELECTED = "DRAG_SELECTED";
-const SET_MEDIA_TAGS = "SET_MEDIA_TAGS";
-const SET_MEDIA_DURATION = "SET_MEDIA_DURATION";
-const TOGGLE_WINDOW = "TOGGLE_WINDOW";
-const CLOSE_WINDOW = "CLOSE_WINDOW";
-const MEDIA_TAG_REQUEST_INITIALIZED = "MEDIA_TAG_REQUEST_INITIALIZED";
-const MEDIA_TAG_REQUEST_FAILED = "MEDIA_TAG_REQUEST_FAILED";
-const NETWORK_CONNECTED = "NETWORK_CONNECTED";
-const NETWORK_DISCONNECTED = "NETWORK_DISCONNECTED";
-const UPDATE_WINDOW_POSITIONS = "UPDATE_WINDOW_POSITIONS";
-const WINDOW_SIZE_CHANGED = "WINDOW_SIZE_CHANGED";
-const TOGGLE_WINDOW_SHADE_MODE = "TOGGLE_WINDOW_SHADE_MODE";
-const LOADED = "LOADED";
-const SET_Z_INDEX = "SET_Z_INDEX";
-const DISABLE_MARQUEE = "DISABLE_MARQUEE";
-const SET_DUMMY_VIZ_DATA = "SET_DUMMY_VIZ_DATA";
-const SET_WINDOW_VISIBILITY = "SET_WINDOW_VISIBILITY";
-const LOADING = "LOADING";
-const CLOSE_REQUESTED = "CLOSE_REQUESTED";
-const LOAD_SERIALIZED_STATE = "LOAD_SERIALIZED_STATE";
-const RESET_WINDOW_SIZES = "RESET_WINDOW_SIZES";
-const BROWSER_WINDOW_SIZE_CHANGED = "BROWSER_WINDOW_SIZE_CHANGED";
-const LOAD_DEFAULT_SKIN = "LOAD_DEFAULT_SKIN";
-const ENABLE_MILKDROP = "ENABLE_MILKDROP";
-const SET_MILKDROP_DESKTOP = "SET_MILKDROP_DESKTOP";
-const SET_VISUALIZER_STYLE = "SET_VISUALIZER_STYLE";
-const GOT_BUTTERCHURN_PRESETS = "GOT_BUTTERCHURN_PRESETS";
-const GOT_BUTTERCHURN = "GOT_BUTTERCHURN";
-const RESOLVE_PRESET_AT_INDEX = "RESOLVE_PRESET_AT_INDEX";
-const SELECT_PRESET_AT_INDEX = "SELECT_PRESET_AT_INDEX";
-const TOGGLE_PRESET_OVERLAY = "TOGGLE_PRESET_OVERLAY";
-const PRESET_REQUESTED = "PRESET_REQUESTED";
-const TOGGLE_RANDOMIZE_PRESETS = "TOGGLE_RANDOMIZE_PRESETS";
-const TOGGLE_PRESET_CYCLING = "TOGGLE_PRESET_CYCLING";
-const SCHEDULE_MILKDROP_MESSAGE = "SCHEDULE_MILKDROP_MESSAGE";
-const SET_MILKDROP_FULLSCREEN = "SET_MILKDROP_FULLSCREEN";
-const SET_MILKDROP_LOCK = "SET_MILKDROP_LOCK";
-;// CONCATENATED MODULE: ./js/baseSkin.json
-const baseSkin_namespaceObject = JSON.parse('{"images":{"EQ_PREAMP_LINE":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAAABCAYAAADpXEERAAAAE0lEQVQoU2Pcdfruf4ZRMKRDAAD1lwNjTqcaUQAAAABJRU5ErkJggg==","EQ_GRAPH_LINE_COLORS":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAATCAYAAABRC2cZAAAAR0lEQVQYV2O4rCT9n+F9kOJ/hvfViv8ZHkzSQCE2afxneH/HEJm49Nr0PwOYWPLIAkp0PjL4z1B41uQ/Q9QGnf8MWrPEIAQANWYwvnlToNIAAAAASUVORK5CYII="},"colors":["rgb(0,0,0)","rgb(24,33,41)","rgb(239,49,16)","rgb(206,41,16)","rgb(214,90,0)","rgb(214,102,0)","rgb(214,115,0)","rgb(198,123,8)","rgb(222,165,24)","rgb(214,181,33)","rgb(189,222,41)","rgb(148,222,33)","rgb(41,206,16)","rgb(50,190,16)","rgb(57,181,16)","rgb(49,156,8)","rgb(41,148,0)","rgb(24,132,8)","rgb(255,255,255)","rgb(214,214,222)","rgb(181,189,189)","rgb(160,170,175)","rgb(148,156,165)","rgb(150,150,150)"],"playlistStyle":{"normal":"#00FF00","current":"#FFFFFF","normalbg":"#000000","selectedbg":"#0000FF","font":"Arial"}}');
-;// CONCATENATED MODULE: ./js/constants.ts
-
-const BANDS = [60, 170, 310, 600, 1000, 3000, 6000, 12000, 14000, 16000];
-const WINDOWS = {
-  MAIN: "main",
-  PLAYLIST: "playlist",
-  EQUALIZER: "equalizer",
-  MILKDROP: "milkdrop",
-  NOW_PLAYING: "nowplaying",
-  HISTORY: "history",
-  LYRICS: "lyrics"
-};
-const constants_LOAD_STYLE = {
-  BUFFER: "BUFFER",
-  PLAY: "PLAY",
-  NONE: "NONE"
-};
-
-// TODO: Make this an enum?
-const MEDIA_TAG_REQUEST_STATUS = {
-  INITIALIZED: "INITIALIZED",
-  FAILED: "FAILED",
-  COMPLETE: "COMPLETE",
-  NOT_REQUESTED: "NOT_REQUESTED"
-};
-const UTF8_ELLIPSIS = "\u2026";
-const CHARACTER_WIDTH = 5;
-const WINDOW_RESIZE_SEGMENT_WIDTH = 25;
-const WINDOW_RESIZE_SEGMENT_HEIGHT = 29;
-const WINDOW_HEIGHT = 116;
-const WINDOW_WIDTH = 275;
-const TRACK_HEIGHT = 13;
-const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-const DEFAULT_SKIN = baseSkin_namespaceObject;
-const VISUALIZERS = {
-  OSCILLOSCOPE: "OSCILLOSCOPE",
-  BAR: "BAR",
-  NONE: "NONE",
-  MILKDROP: "MILKDROP"
-};
-const VISUALIZER_ORDER = [VISUALIZERS.BAR, VISUALIZERS.OSCILLOSCOPE,
-// TODO: Verify the order
-VISUALIZERS.NONE];
-const TIME_MODE = {
-  ELAPSED: "ELAPSED",
-  REMAINING: "REMAINING"
-};
-
-// TODO: Convert to enum once we are fully Typescript
-const MEDIA_STATUS = {
-  PLAYING: "PLAYING",
-  STOPPED: "STOPPED",
-  PAUSED: "PAUSED"
-};
-;// CONCATENATED MODULE: ./js/utils.ts
-
-function imgFromUrl(url) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      resolve(img);
-    };
-    img.onerror = reject;
-    img.src = url;
-  });
-}
-const getTimeObj = time => {
-  if (time == null) {
-    // If we clean up `<MiniTime />` we don't need to do this any more.
-    return {
-      minutesFirstDigit: " ",
-      minutesSecondDigit: " ",
-      secondsFirstDigit: " ",
-      secondsSecondDigit: " "
-    };
-  }
-  const minutes = Math.floor(time / 60);
-  const seconds = time % 60;
-  const digits = time == null ? [" ", " ", " ", " "] : [String(Math.floor(minutes / 10)), String(Math.floor(minutes % 10)), String(Math.floor(seconds / 10)), String(Math.floor(seconds % 10))];
-  const [minutesFirstDigit, minutesSecondDigit, secondsFirstDigit, secondsSecondDigit] = digits;
-  return {
-    minutesFirstDigit,
-    minutesSecondDigit,
-    secondsFirstDigit,
-    secondsSecondDigit
-  };
-};
-const getTimeStr = (time, truncate = true) => {
-  if (time == null) {
-    return "";
-  }
-  const {
-    minutesFirstDigit,
-    minutesSecondDigit,
-    secondsFirstDigit,
-    secondsSecondDigit
-  } = getTimeObj(time);
-  return [truncate && minutesFirstDigit === "0" ? "" : minutesFirstDigit, minutesSecondDigit, ":", secondsFirstDigit, secondsSecondDigit].join("");
-};
-const parseViscolors = text => {
-  const entries = text.split("\n");
-  const regex = /^\s*(\d+)\s*,?\s*(\d+)\s*,?\s*(\d+)/;
-  const colors = [...DEFAULT_SKIN.colors];
-  entries.map(line => regex.exec(line)).filter(Boolean).map(matches => matches.slice(1, 4).join(",")).map((rgb, i) => {
-    colors[i] = `rgb(${rgb})`;
-  });
-  return colors;
-};
-const SECTION_REGEX = /^\s*\[(.+?)\]\s*$/;
-const PROPERTY_REGEX = /^\s*([^;][^=]*)\s*=\s*(.*)\s*$/;
-const parseIni = text => {
-  let section, match;
-  return text.split(/[\r\n]+/g).reduce((data, line) => {
-    if ((match = line.match(PROPERTY_REGEX)) && section != null) {
-      const key = match[1].trim().toLowerCase();
-      const value = match[2]
-      // Ignore anything after a second `=`
-      // TODO: What if this is inside quotes or escaped?
-      .replace(/\=.*$/g, "").trim()
-      // Strip quotes
-      // TODO: What about escaped quotes?
-      // TODO: What about unbalanced quotes?
-      .replace(/(^")|("$)|(^')|('$)/g, "");
-      data[section][key] = value;
-    } else if (match = line.match(SECTION_REGEX)) {
-      section = match[1].trim().toLowerCase();
-      data[section] = {};
-    }
-    return data;
-  }, {});
-};
-const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
-const sum = values => values.reduce((total, value) => total + value, 0);
-const base64FromDataArray = dataArray => {
-  return window.btoa(String.fromCharCode(...dataArray));
-};
-const base64FromArrayBuffer = arrayBuffer => {
-  return base64FromDataArray(new Uint8Array(arrayBuffer));
-};
-
-// https://stackoverflow.com/a/15832662/1263117
-function downloadURI(uri, name) {
-  const link = document.createElement("a");
-  link.download = name;
-  link.href = uri;
-  window.document.body.appendChild(link);
-  link.click();
-  window.document.body.removeChild(link);
-}
-const toPercent = (min, max, value) => (value - min) / (max - min);
-const percentToRange = (percent, min, max) => min + Math.round(percent * (max - min));
-const percentToIndex = (percent, length) => percentToRange(percent, 0, length - 1);
-const rebound = (oldMin, oldMax, newMin, newMax) => oldValue => percentToRange(toPercent(oldMin, oldMax, oldValue), newMin, newMax);
-const normalizeEqBand = rebound(1, 64, 0, 2400);
-const denormalizeEqBand = rebound(0, 2400, 1, 64);
-const normalizedToDb = value => {
-  return value / 2400 * 24 - 12;
-};
-const dbToNormalized = db => {
-  return Math.round((db + 12) / 24 * 2400);
-};
-
-// Merge a `source` object to a `target` recursively
-// TODO: The typing here is a bit of a disaster.
-function merge(target, source) {
-  const s = source;
-  const t = target;
-  // Iterate through `source` properties and if an `Object` set property to merge of `target` and `source` properties
-  for (const key of Object.keys(s)) {
-    if (s[key] instanceof Object) Object.assign(s[key], merge(t[key], s[key]));
-  }
-
-  // Join `target` and modified `source`
-  Object.assign(target || {}, source);
-  return target;
-}
-
-// Maps a value in a range (defined my min/max) to a value in an array (options).
-function segment(min, max, value, newValues) {
-  const ratio = toPercent(min, max, value);
-  /*
-  | 0 | 1 | 2 |
-  0   1   2   3
-  */
-  return newValues[percentToIndex(ratio, newValues.length)];
-}
-
-// https://bost.ocks.org/mike/shuffle/
-// Shuffle an array in O(n)
-function shuffle(array) {
-  const sorted = [...array];
-  let m = sorted.length;
-
-  // While there remain elements to shuffle…
-  while (m) {
-    // Pick a remaining element…
-    const i = Math.floor(Math.random() * m--);
-
-    // And swap it with the current element.
-    const val = sorted[m];
-    sorted[m] = sorted[i];
-    sorted[i] = val;
-  }
-  return sorted;
-}
-function sort(array, iteratee) {
-  return [...array].sort((a, b) => {
-    const aKey = iteratee(a);
-    const bKey = iteratee(b);
-    if (aKey < bKey) {
-      return -1;
-    } else if (aKey > bKey) {
-      return 1;
-    }
-    return 0;
-  });
-}
-function moveSelected(arr, isSelected, offset) {
-  const newArr = new Array(arr.length);
-  let next = 0;
-  for (let i = 0; i < newArr.length; i++) {
-    const from = i - offset;
-    // Is a value supposed to move here?
-    if (from >= 0 && from < arr.length && isSelected(from)) {
-      newArr[i] = arr[from];
-    } else {
-      while (next < arr.length && isSelected(next)) {
-        next++;
-      }
-      newArr[i] = arr[next];
-      next++;
-    }
-  }
-  return newArr;
-}
-function spliceIn(original, start, newValues) {
-  const newArr = [...original];
-  newArr.splice(start, 0, ...newValues);
-  return newArr;
-}
-function replaceAtIndex(arr, index, newValue) {
-  return [...arr.slice(0, index), newValue, ...arr.slice(index + 1)];
-}
-function debounce(func, delay) {
-  let timeout;
-  let callbackArgs = [];
-  return function (context, ...args) {
-    callbackArgs = args;
-    if (timeout != null) {
-      clearTimeout(timeout);
-    }
-    timeout = window.setTimeout(() => {
-      func.apply(context, callbackArgs);
-    }, delay);
-  };
-}
-
-// Trailing edge only throttle
-function throttle(func, delay) {
-  let timeout = null;
-  let callbackArgs = [];
-  return function (context, ...args) {
-    callbackArgs = args;
-    if (!timeout) {
-      timeout = window.setTimeout(() => {
-        func.apply(context, callbackArgs);
-        timeout = null;
-      }, delay);
-    }
-  };
-}
-let counter = 0;
-function uniqueId() {
-  return counter++;
-}
-function objectForEach(obj, cb) {
-  Object.keys(obj).forEach(key => cb(obj[key], key));
-}
-function objectMap(obj, cb) {
-  const modified = {};
-  Object.keys(obj).forEach(key => modified[key] = cb(obj[key], key));
-  return modified;
-}
-function objectFilter(obj, predicate) {
-  // TODO: Could return the original reference if no values change
-  return Object.keys(obj).reduce((newObj, key) => {
-    if (predicate(obj[key], key)) {
-      newObj[key] = obj[key];
-    }
-    return newObj;
-  }, {});
-}
-const calculateBoundingBox = windows => {
-  if (windows.length === 0) {
-    return null;
-  }
-  const windowSizes = windows.map(w => ({
-    left: w.x,
-    top: w.y,
-    bottom: w.y + w.height,
-    right: w.x + w.width
-  }));
-  return windowSizes.reduce((b, w) => ({
-    left: Math.min(b.left, w.left),
-    top: Math.min(b.top, w.top),
-    bottom: Math.max(b.bottom, w.bottom),
-    right: Math.max(b.right, w.right)
-  }));
-};
-function findLastIndex(arr, cb) {
-  for (let i = arr.length - 1; i >= 0; i--) {
-    if (cb(arr[i])) {
-      return i;
-    }
-  }
-  return -1;
-}
-function getWindowSize() {
-  // Aparently this is crazy across browsers.
-  return {
-    width: Math.max(document.body.scrollWidth, document.documentElement.scrollWidth, document.body.offsetWidth, document.documentElement.offsetWidth, document.body.clientWidth, document.documentElement.clientWidth),
-    height: Math.max(document.body.scrollHeight, document.documentElement.scrollHeight, document.body.offsetHeight, document.documentElement.offsetHeight, document.body.clientHeight, document.documentElement.clientHeight)
-  };
-}
-function getScreenSize() {
-  return {
-    width: window.screen.width,
-    height: window.screen.height
-  };
-}
-function weakMapMemoize(func) {
-  const cache = new WeakMap();
-  return value => {
-    if (!cache.has(value)) {
-      cache.set(value, func(value));
-    }
-    return cache.get(value);
-  };
-}
 ;// CONCATENATED MODULE: ./js/reducers/playlist.ts
 
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { (0,defineProperty/* default */.Z)(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function playlist_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function playlist_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? playlist_ownKeys(Object(t), !0).forEach(function (r) { (0,defineProperty/* default */.Z)(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : playlist_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 
 
 // Порядок треков до перемешивания (shuffle).
@@ -1872,7 +2059,7 @@ function toggleSetMembership(set, value) {
 const playlist = (state = defaultPlaylistState, action) => {
   switch (action.type) {
     case CLICKED_TRACK:
-      return _objectSpread(_objectSpread({}, state), {}, {
+      return playlist_objectSpread(playlist_objectSpread({}, state), {}, {
         selectedTracks: new Set([state.trackOrder[action.index]]),
         lastSelectedIndex: action.index
       });
@@ -1881,7 +2068,7 @@ const playlist = (state = defaultPlaylistState, action) => {
         const id = state.trackOrder[action.index];
         const newSelectedTracks = new Set(state.selectedTracks);
         toggleSetMembership(newSelectedTracks, id);
-        return _objectSpread(_objectSpread({}, state), {}, {
+        return playlist_objectSpread(playlist_objectSpread({}, state), {}, {
           selectedTracks: newSelectedTracks,
           // Using this as the lastClickedIndex is kinda funny, since you
           // may have just _un_selected the track. However, this is what
@@ -1897,24 +2084,24 @@ const playlist = (state = defaultPlaylistState, action) => {
       const start = Math.min(clickedIndex, state.lastSelectedIndex);
       const end = Math.max(clickedIndex, state.lastSelectedIndex);
       const selectedTracks = new Set(state.trackOrder.slice(start, end + 1));
-      return _objectSpread(_objectSpread({}, state), {}, {
+      return playlist_objectSpread(playlist_objectSpread({}, state), {}, {
         selectedTracks
       });
     case actionTypes_SELECT_ALL:
-      return _objectSpread(_objectSpread({}, state), {}, {
+      return playlist_objectSpread(playlist_objectSpread({}, state), {}, {
         selectedTracks: new Set(state.trackOrder)
       });
     case SELECT_ZERO:
-      return _objectSpread(_objectSpread({}, state), {}, {
+      return playlist_objectSpread(playlist_objectSpread({}, state), {}, {
         selectedTracks: new Set()
       });
     case actionTypes_INVERT_SELECTION:
-      return _objectSpread(_objectSpread({}, state), {}, {
+      return playlist_objectSpread(playlist_objectSpread({}, state), {}, {
         selectedTracks: new Set(state.trackOrder.filter(id => !state.selectedTracks.has(id)))
       });
     case REMOVE_ALL_TRACKS:
       // TODO: Consider disposing of ObjectUrls
-      return _objectSpread(_objectSpread({}, state), {}, {
+      return playlist_objectSpread(playlist_objectSpread({}, state), {}, {
         trackOrder: [],
         currentTrack: null,
         selectedTracks: new Set(),
@@ -1927,7 +2114,7 @@ const playlist = (state = defaultPlaylistState, action) => {
       const {
         currentTrack
       } = state;
-      return _objectSpread(_objectSpread({}, state), {}, {
+      return playlist_objectSpread(playlist_objectSpread({}, state), {}, {
         trackOrder: state.trackOrder.filter(trackId => !actionIds.has(trackId)),
         currentTrack: actionIds.has(Number(currentTrack)) ? null : currentTrack,
         selectedTracks: new Set(Array.from(state.selectedTracks).filter(id => actionIds.has(id))),
@@ -1936,13 +2123,13 @@ const playlist = (state = defaultPlaylistState, action) => {
         unshuffledOrder: state.unshuffledOrder && state.unshuffledOrder.filter(trackId => !actionIds.has(trackId))
       });
     case REVERSE_LIST:
-      return _objectSpread(_objectSpread({}, state), {}, {
+      return playlist_objectSpread(playlist_objectSpread({}, state), {}, {
         trackOrder: [...state.trackOrder].reverse(),
         // TODO: This could probably be made to work, but we clear it just to be safe.
         lastSelectedIndex: null
       });
     case RANDOMIZE_LIST:
-      return _objectSpread(_objectSpread({}, state), {}, {
+      return playlist_objectSpread(playlist_objectSpread({}, state), {}, {
         trackOrder: shuffle(state.trackOrder)
       });
     case SHUFFLE_TRACK_ORDER:
@@ -1953,7 +2140,7 @@ const playlist = (state = defaultPlaylistState, action) => {
         } = state;
         const hasCurrent = currentTrack != null && state.trackOrder.includes(currentTrack);
         const rest = shuffle(state.trackOrder.filter(id => id !== currentTrack));
-        return _objectSpread(_objectSpread({}, state), {}, {
+        return playlist_objectSpread(playlist_objectSpread({}, state), {}, {
           trackOrder: hasCurrent ? [currentTrack, ...rest] : rest,
           unshuffledOrder: unshuffle(state),
           lastSelectedIndex: null
@@ -1963,13 +2150,13 @@ const playlist = (state = defaultPlaylistState, action) => {
       if (state.unshuffledOrder == null) {
         return state;
       }
-      return _objectSpread(_objectSpread({}, state), {}, {
+      return playlist_objectSpread(playlist_objectSpread({}, state), {}, {
         trackOrder: unshuffle(state),
         unshuffledOrder: null,
         lastSelectedIndex: null
       });
     case SET_PLAYLIST_SOURCE:
-      return _objectSpread(_objectSpread({}, state), {}, {
+      return playlist_objectSpread(playlist_objectSpread({}, state), {}, {
         source: action.source,
         myWave: !!action.myWave
       });
@@ -1977,12 +2164,12 @@ const playlist = (state = defaultPlaylistState, action) => {
       const {
         trackOrder
       } = action;
-      return _objectSpread(_objectSpread({}, state), {}, {
+      return playlist_objectSpread(playlist_objectSpread({}, state), {}, {
         trackOrder
       });
     case ADD_TRACK_FROM_URL:
       const atIndex = action.atIndex == null ? state.trackOrder.length : action.atIndex;
-      return _objectSpread(_objectSpread({}, state), {}, {
+      return playlist_objectSpread(playlist_objectSpread({}, state), {}, {
         trackOrder: [...state.trackOrder.slice(0, atIndex), Number(action.id), ...state.trackOrder.slice(atIndex)],
         unshuffledOrder: state.unshuffledOrder && [...state.unshuffledOrder, Number(action.id)],
         // TODO: This could probably be made to work, but we clear it just to be safe.
@@ -1990,11 +2177,11 @@ const playlist = (state = defaultPlaylistState, action) => {
       });
     case PLAY_TRACK:
     case BUFFER_TRACK:
-      return _objectSpread(_objectSpread({}, state), {}, {
+      return playlist_objectSpread(playlist_objectSpread({}, state), {}, {
         currentTrack: action.id
       });
     case DRAG_SELECTED:
-      return _objectSpread(_objectSpread({}, state), {}, {
+      return playlist_objectSpread(playlist_objectSpread({}, state), {}, {
         trackOrder: moveSelected(state.trackOrder, i => state.selectedTracks.has(state.trackOrder[i]), action.offset),
         // TODO: This could probably be made to work, but we clear it just to be safe.
         lastSelectedIndex: null
@@ -2144,13 +2331,27 @@ const defaultWindowsState = {
         x: 0,
         y: 0
       }
+    },
+    [WINDOWS.SKINS]: {
+      title: "Skins",
+      size: [6, 10],
+      open: false,
+      shade: false,
+      canResize: true,
+      canShade: false,
+      canDouble: false,
+      hotkey: "Alt+K",
+      position: {
+        x: 0,
+        y: 0
+      }
     }
   },
   browserWindowSize: {
     width: 0,
     height: 0
   },
-  windowOrder: [WINDOWS.PLAYLIST, WINDOWS.EQUALIZER, WINDOWS.MILKDROP, WINDOWS.NOW_PLAYING, WINDOWS.HISTORY, WINDOWS.LYRICS, WINDOWS.MAIN]
+  windowOrder: [WINDOWS.PLAYLIST, WINDOWS.EQUALIZER, WINDOWS.MILKDROP, WINDOWS.NOW_PLAYING, WINDOWS.HISTORY, WINDOWS.LYRICS, WINDOWS.SKINS, WINDOWS.MAIN]
 };
 const windows = (state = defaultWindowsState, action) => {
   switch (action.type) {
@@ -2425,6 +2626,8 @@ const defaultDisplayState = {
   // Index into VISUALIZER_ORDER
   dummyVizData: null,
   skinSmoothing: true,
+  lyricsInMarquee: true,
+  transition: "gapless",
   playlistScrollPosition: 0,
   skinGenLetterWidths: null,
   // TODO: Get the default value for this?
@@ -2437,6 +2640,14 @@ const display = (state = defaultDisplayState, action) => {
     case SET_SKIN_SMOOTHING:
       return display_objectSpread(display_objectSpread({}, state), {}, {
         skinSmoothing: action.enabled
+      });
+    case SET_LYRICS_IN_MARQUEE:
+      return display_objectSpread(display_objectSpread({}, state), {}, {
+        lyricsInMarquee: action.enabled
+      });
+    case SET_TRANSITION:
+      return display_objectSpread(display_objectSpread({}, state), {}, {
+        transition: action.mode
       });
     case LOAD_DEFAULT_SKIN:
       {
@@ -3907,6 +4118,12 @@ function getClosed(state) {
 function getSkinSmoothing(state) {
   return state.display.skinSmoothing;
 }
+function getLyricsInMarquee(state) {
+  return state.display.lyricsInMarquee;
+}
+function getTransition(state) {
+  return state.display.transition;
+}
 function getSkinImages(state) {
   return state.display.skinImages;
 }
@@ -4399,10 +4616,10 @@ function yaampPersistence_objectSpread(e) { for (var r = 1; r < arguments.length
 
 
 const {
-  ipcRenderer
+  ipcRenderer: yaampPersistence_ipcRenderer
 } = window.require("electron");
 function saveWindowState(windowId, state) {
-  ipcRenderer.invoke("saveWindowState", yaampPersistence_objectSpread({
+  yaampPersistence_ipcRenderer.invoke("saveWindowState", yaampPersistence_objectSpread({
     windowId
   }, state));
 }
@@ -4664,12 +4881,11 @@ function equalizer_toggleEq() {
   };
 }
 function toggleEqAuto() {
-  return dispatch => {
-    // We don't actually support this feature yet so don't let the user ever turn it on.
-    // dispatch({ type: SET_EQ_AUTO, value: !getState().equalizer.auto });
+  return (dispatch, getState) => {
+    // Yaamp: подбор пресета по жанру трека, см. eqAuto.ts.
     dispatch({
       type: SET_EQ_AUTO,
-      value: false
+      value: !getState().equalizer.auto
     });
   };
 }
@@ -7012,7 +7228,7 @@ function setSkinFromClient(data) {
     }
   };
 }
-function setSkinFromUrl(url) {
+function files_setSkinFromUrl(url) {
   return async dispatch => {
     dispatch({
       type: LOADING
@@ -7734,6 +7950,18 @@ function actionCreators_stepMarquee() {
   media.on("ended", () => {
     store.dispatch(media_next());
   });
+
+  // Yaamp: какой трек заиграет после текущего, если не вмешиваться.
+  // Повтор единственного трека и конец плейлиста — без перехода.
+  media.setTransition(getTransition(store.getState()));
+  media.setNextUrlProvider(() => {
+    const state = store.getState();
+    const currentId = getCurrentTrackId(state);
+    const nextId = getNextTrackId(state, 1);
+    if (nextId == null || nextId === currentId) return null;
+    const url = getTrackUrl(state)(nextId);
+    return url == null ? null : String(url);
+  });
   media.on("playing", () => {
     store.dispatch({
       type: IS_PLAYING
@@ -7783,6 +8011,9 @@ function actionCreators_stepMarquee() {
         break;
       case SET_BALANCE:
         media.setBalance(getBalance(state));
+        break;
+      case SET_TRANSITION:
+        media.setTransition(action.mode);
         break;
       case SEEK_TO_PERCENT_COMPLETE:
         media.seekToPercentComplete(action.percent);
@@ -9318,6 +9549,11 @@ function Milkdrop({
 
 
 
+
+const {
+  ipcRenderer: PlaybackContextMenu_ipcRenderer
+} = window.require("electron");
+const TRANSITIONS = [["gapless", "Без паузы"], ["fade3", "Плавно, 3 с"], ["fade6", "Плавно, 6 с"]];
 const PlaybackContextMenu = () => {
   const previous = useActionCreator(media_previous);
   const play = useActionCreator(media_play);
@@ -9327,6 +9563,11 @@ const PlaybackContextMenu = () => {
   const seekForward = useActionCreator(media_seekForward);
   const seekBackward = useActionCreator(media_seekBackward);
   const nextN = useActionCreator(media_nextN);
+  const transition = useTypedSelector(getTransition);
+  const setTransition = useActionCreator(mode => ({
+    type: "SET_TRANSITION",
+    mode
+  }));
   return /*#__PURE__*/(0,jsx_runtime.jsxs)(react.Fragment, {
     children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       label: "Previous",
@@ -9348,6 +9589,18 @@ const PlaybackContextMenu = () => {
       label: "Next",
       hotkey: "B",
       onClick: next
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
+      label: "\u041F\u0435\u0440\u0435\u0445\u043E\u0434 \u043C\u0435\u0436\u0434\u0443 \u0442\u0440\u0435\u043A\u0430\u043C\u0438",
+      children: TRANSITIONS.map(([mode, label]) => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+        label: label,
+        checked: transition === mode,
+        onClick: () => {
+          setTransition(mode);
+          PlaybackContextMenu_ipcRenderer.invoke("setTransition", {
+            mode
+          }).catch(() => {});
+        }
+      }, mode))
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       label: "Back 5 seconds",
       hotkey: "Left",
@@ -9377,6 +9630,7 @@ const PlaybackContextMenu = () => {
 
 
 
+
 const {
   ipcRenderer: OptionsContextMenu_ipcRenderer
 } = window.require('electron');
@@ -9389,8 +9643,15 @@ const OptionsContextMenu = () => {
   const timeMode = useTypedSelector(getTimeMode);
   const repeat = useTypedSelector(getRepeat);
   const shuffle = useTypedSelector(getShuffle);
+  const catalogOpen = useTypedSelector(state => selectors_getWindowOpen(state)(WINDOWS.SKINS));
+  const toggleCatalog = useActionCreator(() => toggleWindowAndSave(WINDOWS.SKINS));
   return /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
     children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: "\u041A\u0430\u0442\u0430\u043B\u043E\u0433 \u0441\u043A\u0438\u043D\u043E\u0432\u2026",
+      hotkey: "Alt+K",
+      onClick: toggleCatalog,
+      checked: catalogOpen
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       label: "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438",
       onClick: async () => {
         OptionsContextMenu_ipcRenderer.invoke("resetSettings").then(() => {});
@@ -9431,14 +9692,23 @@ const OptionsContextMenu = () => {
 
 
 
+
+
 const SkinContextMenu = () => {
   const loadDefaultSkin = useActionCreator(actionCreators_loadDefaultSkin);
   const openSkinFileDialog = useActionCreator(files_openSkinFileDialog);
-  const setSkin = useActionCreator(setSkinFromUrl);
+  const setSkin = useActionCreator(files_setSkinFromUrl);
   const availableSkins = useTypedSelector(getAvaliableSkins);
+  const catalogOpen = useTypedSelector(state => selectors_getWindowOpen(state)(WINDOWS.SKINS));
+  const toggleCatalog = useActionCreator(() => toggleWindowAndSave(WINDOWS.SKINS));
   return /*#__PURE__*/(0,jsx_runtime.jsxs)(Parent, {
     label: "Skins",
     children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      onClick: toggleCatalog,
+      label: "\u041A\u0430\u0442\u0430\u043B\u043E\u0433 \u0441\u043A\u0438\u043D\u043E\u0432\u2026",
+      checked: catalogOpen,
+      hotkey: "Alt+K"
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: openSkinFileDialog,
       label: "Load Skin..."
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
@@ -9548,6 +9818,61 @@ function LandingItems() {
     })
   });
 }
+function NewReleaseItems() {
+  const [albums] = useInvoke("getNewReleases", []);
+  if (albums.length === 0) return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+    label: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430\u2026"
+  });
+  return /*#__PURE__*/(0,jsx_runtime.jsx)(jsx_runtime.Fragment, {
+    children: albums.map(album => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: album.title,
+      onClick: () => play("setAlbum", {
+        id: album.id
+      })
+    }, album.id))
+  });
+}
+function NewPlaylistItems() {
+  const [playlists] = useInvoke("getNewPlaylists", []);
+  if (playlists.length === 0) return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+    label: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430\u2026"
+  });
+  return /*#__PURE__*/(0,jsx_runtime.jsx)(jsx_runtime.Fragment, {
+    children: playlists.map(playlist => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: playlist.title,
+      onClick: () => play("setPlaylist", {
+        uid: playlist.uid,
+        kind: playlist.kind,
+        title: playlist.title
+      })
+    }, `${playlist.uid}:${playlist.kind}`))
+  });
+}
+// Подкасты и аудиокниги: разделы каталога, внутри — альбомы. Выпуски
+// подкаста и главы книги играют как треки альбома.
+function NonMusicItems({
+  kind
+}) {
+  const [catalog] = useInvoke("getNonMusic", null);
+  if (catalog == null) return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+    label: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430\u2026"
+  });
+  const sections = catalog[kind];
+  if (sections.length === 0) return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+    label: "\u041D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u043D\u0430\u0448\u043B\u043E\u0441\u044C"
+  });
+  return /*#__PURE__*/(0,jsx_runtime.jsx)(jsx_runtime.Fragment, {
+    children: sections.map(section => /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
+      label: section.title,
+      children: section.items.map(item => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+        label: item.title,
+        onClick: () => play("setAlbum", {
+          id: item.id
+        })
+      }, item.id))
+    }, section.title))
+  });
+}
 
 // Выбор, что играть: кнопка ADD, клик по названию плейлиста, главное меню.
 function SourceMenuItems() {
@@ -9573,6 +9898,25 @@ function SourceMenuItems() {
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
       label: "\u041F\u043E\u0434\u0431\u043E\u0440\u043A\u0438",
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(LandingItems, {})
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: "\u0427\u0430\u0440\u0442",
+      onClick: () => play("setChart")
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
+      label: "\u041D\u043E\u0432\u044B\u0435 \u0440\u0435\u043B\u0438\u0437\u044B",
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(NewReleaseItems, {})
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
+      label: "\u041D\u043E\u0432\u044B\u0435 \u043F\u043B\u0435\u0439\u043B\u0438\u0441\u0442\u044B",
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(NewPlaylistItems, {})
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
+      label: "\u041F\u043E\u0434\u043A\u0430\u0441\u0442\u044B",
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(NonMusicItems, {
+        kind: "podcasts"
+      })
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
+      label: "\u0410\u0443\u0434\u0438\u043E\u043A\u043D\u0438\u0433\u0438",
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(NonMusicItems, {
+        kind: "books"
+      })
     })]
   });
 }
@@ -9695,6 +10039,9 @@ function RemoveMenuItems() {
 }
 ;// CONCATENATED MODULE: ./js/components/MainWindow/MainContextMenu.tsx
 
+function MainContextMenu_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function MainContextMenu_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? MainContextMenu_ownKeys(Object(t), !0).forEach(function (r) { (0,defineProperty/* default */.Z)(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : MainContextMenu_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+
 const {
   ipcRenderer: MainContextMenu_ipcRenderer
 } = window.require('electron');
@@ -9709,6 +10056,8 @@ const {
 
 
 
+const IS_MAC = window.navigator.platform.startsWith("Mac");
+const HOTKEYS_HINT = IS_MAC ? "⌃⌥⌘ + ← → пробел ↑ ↓ L" : "Ctrl+Alt + ← → пробел ↑ ↓ L";
 const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
   filePickers
 }) => {
@@ -9718,6 +10067,11 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
   const skinSmoothing = useTypedSelector(getSkinSmoothing);
   const setSkinSmoothing = useActionCreator(enabled => ({
     type: "SET_SKIN_SMOOTHING",
+    enabled
+  }));
+  const lyricsInMarquee = useTypedSelector(getLyricsInMarquee);
+  const setLyricsInMarquee = useActionCreator(enabled => ({
+    type: "SET_LYRICS_IN_MARQUEE",
     enabled
   }));
   const close = useActionCreator(actionCreators_close);
@@ -9823,7 +10177,16 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
       checked: genWindows[i].open,
       onClick: () => toggleWindow(i),
       hotkey: genWindows[i].hotkey
-    }, i)), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(SkinsContextMenu, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsxs)(Parent, {
+    }, i)), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+      label: "\u0422\u0435\u043A\u0441\u0442 \u0432 \u0431\u0435\u0433\u0443\u0449\u0435\u0439 \u0441\u0442\u0440\u043E\u043A\u0435",
+      checked: lyricsInMarquee,
+      onClick: () => {
+        setLyricsInMarquee(!lyricsInMarquee);
+        MainContextMenu_ipcRenderer.invoke("setLyricsInMarquee", {
+          enabled: !lyricsInMarquee
+        }).catch(() => {});
+      }
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(SkinsContextMenu, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsxs)(Parent, {
       label: "\u0423\u0432\u0435\u043B\u0438\u0447\u0435\u043D\u0438\u0435",
       children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
         onClick: async () => {
@@ -9881,6 +10244,37 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
       label: "Playback",
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(components_PlaybackContextMenu, {})
+    }), /*#__PURE__*/(0,jsx_runtime.jsxs)(Parent, {
+      label: "\u0423\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435",
+      children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+        label: "\u0413\u043B\u043E\u0431\u0430\u043B\u044C\u043D\u044B\u0435 \u0433\u043E\u0440\u044F\u0447\u0438\u0435 \u043A\u043B\u0430\u0432\u0438\u0448\u0438",
+        checked: userSettings.globalHotkeys !== false,
+        onClick: () => {
+          const enabled = userSettings.globalHotkeys === false;
+          setUserSettings(MainContextMenu_objectSpread(MainContextMenu_objectSpread({}, userSettings), {}, {
+            globalHotkeys: enabled
+          }));
+          MainContextMenu_ipcRenderer.invoke("setGlobalHotkeys", {
+            enabled
+          }).catch(() => {});
+        }
+      }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+        label: HOTKEYS_HINT
+      }), IS_MAC && /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
+        children: [/*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+          label: "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0442\u0440\u0435\u043A\u0430 \u0432 \u0441\u0442\u0440\u043E\u043A\u0435 \u043C\u0435\u043D\u044E",
+          checked: userSettings.trayTitle === true,
+          onClick: () => {
+            const enabled = userSettings.trayTitle !== true;
+            setUserSettings(MainContextMenu_objectSpread(MainContextMenu_objectSpread({}, userSettings), {}, {
+              trayTitle: enabled
+            }));
+            MainContextMenu_ipcRenderer.invoke("setTrayTitle", {
+              enabled
+            }).catch(() => {});
+          }
+        })]
+      })]
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsxs)(Parent, {
       label: "API",
       children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
@@ -11206,9 +11600,232 @@ const Khz = /*#__PURE__*/(0,react.memo)(() => {
   });
 });
 /* harmony default export */ const MainWindow_Khz = (Khz);
+;// CONCATENATED MODULE: ./js/components/MainWindow/LyricsMarquee.tsx
+// Yaamp: текст песни в бегущей строке главного окна.
+//
+// Показывается текущая строка синхронизированного текста шрифтом скина.
+// - При смене строки старая уезжает вверх, новая выезжает снизу: по пикселю
+//   за шаг, как в пиксельном интерфейсе Winamp.
+// - Короткая строка стоит на месте. Длинная сначала стоит, затем
+//   прокручивается так, чтобы конец стал виден до прихода следующей строки.
+// - В проигрышах (пустая строка или долгая пауза до следующей) показывается
+//   название трека, которое бежит по кругу, как обычная бегущая строка.
+//
+// Анимации идут таймерами с шагом в пиксель, а не каждым кадром экрана:
+// каждый шаг заставляет перерисовать прозрачное окно плеера целиком.
+
+
+
+
+const {
+  ipcRenderer: LyricsMarquee_ipcRenderer
+} = window.require("electron");
+const CHAR_WIDTH = 5;
+const ROW_HEIGHT = 6;
+const MARQUEE_WIDTH = 155;
+const SLIDE_STEP_MS = 30;
+const HOLD_BEFORE_SCROLL_MS = 700;
+const HOLD_AFTER_SCROLL_MS = 600;
+const MIN_SCROLL_STEP_MS = 20;
+const MAX_SCROLL_STEP_MS = 90;
+const TITLE_STEP_MS = 220;
+const TITLE_SEPARATOR = "  ***  ";
+// Строка появляется чуть раньше своего времени: так текст не отстаёт от голоса.
+const LEAD_SECONDS = 0.2;
+// Сколько строка остаётся на экране, если до следующей долго.
+const READ_BASE_SECONDS = 4;
+const READ_PER_CHAR_SECONDS = 0.12;
+const GAP_EXTRA_SECONDS = 4;
+const lyricsCache = new Map();
+function isYandexTrackId(url) {
+  return /^\d+(:\d+)?$/.test(url) || /^[0-9a-f-]{36}$/i.test(url);
+}
+function loadLyrics(url) {
+  const hit = lyricsCache.get(url);
+  if (hit) return hit;
+  const promise = LyricsMarquee_ipcRenderer.invoke("getLyrics", url).then(lyrics => lyrics && lyrics.synced && lyrics.lines.length > 0 ? lyrics : null).catch(() => {
+    lyricsCache.delete(url);
+    return null;
+  });
+  if (lyricsCache.size >= 50) {
+    const oldest = lyricsCache.keys().next().value;
+    if (oldest != null) lyricsCache.delete(oldest);
+  }
+  lyricsCache.set(url, promise);
+  return promise;
+}
+
+// Синхронизированный текст трека или null, пока его нет.
+function useSyncedLyrics(url, enabled) {
+  const [lyrics, setLyrics] = (0,react.useState)(null);
+  (0,react.useEffect)(() => {
+    setLyrics(null);
+    if (!enabled || !url || !isYandexTrackId(url)) return;
+    let cancelled = false;
+    loadLyrics(url).then(result => {
+      if (!cancelled) setLyrics(result);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [url, enabled]);
+  return lyrics;
+}
+
+// Знаки, которых нет в шрифте скина, заменяются похожими.
+function normalize(text) {
+  return text.replace(/[—–−]/g, "-").replace(/[«»„“”]/g, '"').replace(/[’‘ʼ`]/g, "'").replace(/\s+/g, " ").trim();
+}
+function slotAt(lines, t, title) {
+  const timed = lines.filter(line => line.time != null);
+  let index = -1;
+  for (let i = 0; i < timed.length; i++) {
+    if (timed[i].time > t + LEAD_SECONDS) break;
+    index = i;
+  }
+  const titleSlot = changeAt => ({
+    key: "title",
+    text: title,
+    kind: "title",
+    duration: Infinity,
+    changeIn: changeAt - t
+  });
+  if (index < 0) {
+    return titleSlot(timed.length > 0 ? timed[0].time - LEAD_SECONDS : Infinity);
+  }
+  const line = timed[index];
+  const nextTime = index + 1 < timed.length ? timed[index + 1].time - LEAD_SECONDS : Infinity;
+  const text = normalize(line.text);
+  if (!text) {
+    return titleSlot(nextTime);
+  }
+  const readTime = READ_BASE_SECONDS + READ_PER_CHAR_SECONDS * text.length;
+  const start = line.time - LEAD_SECONDS;
+  const hasGap = nextTime - start > readTime + GAP_EXTRA_SECONDS;
+  const end = hasGap ? start + readTime : nextTime;
+  if (t >= end) {
+    return titleSlot(nextTime);
+  }
+  return {
+    key: `line-${index}`,
+    text,
+    kind: "line",
+    duration: end - start,
+    changeIn: end - t
+  };
+}
+function textWidth(text) {
+  return text.length * CHAR_WIDTH;
+}
+function LyricsMarquee({
+  lyrics,
+  title,
+  elapsed,
+  playing
+}) {
+  // Время между обновлениями от плеера (они приходят ~4 раза в секунду)
+  // досчитываем сами, чтобы строка менялась вовремя.
+  const clock = (0,react.useRef)({
+    elapsed,
+    at: performance.now()
+  });
+  (0,react.useEffect)(() => {
+    clock.current = {
+      elapsed,
+      at: performance.now()
+    };
+  }, [elapsed]);
+  const [tick, setTick] = (0,react.useState)(0);
+  const now = () => playing ? clock.current.elapsed + (performance.now() - clock.current.at) / 1000 : clock.current.elapsed;
+  const normalizedTitle = (0,react.useMemo)(() => normalize(title), [title]);
+  const slot = (0,react.useMemo)(() => slotAt(lyrics.lines, now(), normalizedTitle),
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  [lyrics, elapsed, tick, normalizedTitle, playing]);
+
+  // Пересчитать строку точно к моменту её смены.
+  (0,react.useEffect)(() => {
+    if (!playing || !isFinite(slot.changeIn)) return;
+    const timer = window.setTimeout(() => setTick(n => n + 1), Math.max(0, slot.changeIn * 1000) + 5);
+    return () => window.clearTimeout(timer);
+  }, [slot, playing]);
+
+  // Смена строки: прежняя уезжает вверх, новая выезжает снизу.
+  const [current, setCurrent] = (0,react.useState)(slot);
+  const [previous, setPrevious] = (0,react.useState)(null);
+  const [slide, setSlide] = (0,react.useState)(ROW_HEIGHT);
+  (0,react.useEffect)(() => {
+    if (slot.key === current.key && slot.text === current.text) return;
+    setCurrent(slot);
+    // В скрытом окне таймеры замедляются до раза в секунду: анимацию
+    // пропускаем, чтобы строка не отставала, когда окно снова покажут.
+    if (document.visibilityState === "hidden") {
+      setPrevious(null);
+      setSlide(ROW_HEIGHT);
+      return;
+    }
+    setPrevious(current);
+    setSlide(0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slot]);
+  (0,react.useEffect)(() => {
+    if (slide >= ROW_HEIGHT) {
+      setPrevious(null);
+      return;
+    }
+    const timer = window.setTimeout(() => setSlide(s => s + 1), SLIDE_STEP_MS);
+    return () => window.clearTimeout(timer);
+  }, [slide]);
+
+  // Горизонтальная прокрутка текущей строки.
+  const [scrollX, setScrollX] = (0,react.useState)(0);
+  const sliding = slide < ROW_HEIGHT;
+  const overflow = textWidth(current.text) - MARQUEE_WIDTH;
+  (0,react.useEffect)(() => {
+    setScrollX(0);
+  }, [current.key, current.text]);
+  (0,react.useEffect)(() => {
+    if (sliding || overflow <= 0 || !playing || document.visibilityState === "hidden") return;
+    let timer;
+    if (current.kind === "title") {
+      // Название бежит по кругу, как обычная бегущая строка Winamp.
+      const loop = textWidth(current.text + TITLE_SEPARATOR);
+      timer = window.setTimeout(() => setScrollX(x => (x + CHAR_WIDTH) % loop), scrollX === 0 ? HOLD_BEFORE_SCROLL_MS : TITLE_STEP_MS);
+    } else {
+      if (scrollX >= overflow) return;
+      const scrollMs = current.duration * 1000 - HOLD_BEFORE_SCROLL_MS - HOLD_AFTER_SCROLL_MS - ROW_HEIGHT * SLIDE_STEP_MS;
+      const stepMs = Math.min(MAX_SCROLL_STEP_MS, Math.max(MIN_SCROLL_STEP_MS, scrollMs / overflow));
+      timer = window.setTimeout(() => setScrollX(x => Math.min(overflow, x + 1)), scrollX === 0 ? HOLD_BEFORE_SCROLL_MS : stepMs);
+    }
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sliding, overflow, playing, scrollX, current.key, current.text]);
+  const rowText = s => s.kind === "title" && textWidth(s.text) > MARQUEE_WIDTH ? s.text + TITLE_SEPARATOR + s.text : s.text;
+  return /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+    className: "yaamp-lyrics-marquee",
+    children: [previous && /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+      className: "yaamp-lyrics-row",
+      style: {
+        transform: `translate(0px, ${-slide}px)`
+      },
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(components_CharacterString, {
+        children: rowText(previous)
+      })
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+      className: "yaamp-lyrics-row",
+      style: {
+        transform: `translate(${-scrollX}px, ${ROW_HEIGHT - slide}px)`
+      },
+      children: /*#__PURE__*/(0,jsx_runtime.jsx)(components_CharacterString, {
+        children: rowText(current)
+      })
+    })]
+  });
+}
 ;// CONCATENATED MODULE: ./js/components/MainWindow/Marquee.tsx
 // Single line text display that can animate and hold multiple registers
 // Knows how to display various modes like tracking, volume, balance, etc.
+
+
 
 
 
@@ -11219,7 +11836,7 @@ const {
   ipcRenderer: Marquee_ipcRenderer
 } = window.require("electron");
 const SEPARATOR = "  ***  ";
-const CHAR_WIDTH = 5;
+const Marquee_CHAR_WIDTH = 5;
 const MARQUEE_MAX_LENGTH = 31;
 
 // Always positive modulus
@@ -11231,9 +11848,9 @@ const stepOffset = (text, step, pixels) => {
   if (!isLong(text)) {
     return 0;
   }
-  const stepOffsetWidth = step * CHAR_WIDTH; // Steps move one char at a time
+  const stepOffsetWidth = step * Marquee_CHAR_WIDTH; // Steps move one char at a time
   const offset = stepOffsetWidth + pixels;
-  const stringLength = (text.length + SEPARATOR.length) * CHAR_WIDTH;
+  const stringLength = (text.length + SEPARATOR.length) * Marquee_CHAR_WIDTH;
   return mod(offset, stringLength);
 };
 
@@ -11307,7 +11924,50 @@ function useDragX() {
     dragging: mouseDownX != null
   };
 }
+
+// Yaamp: вместо названия трека — текущая строка синхронизированного текста,
+// если это включено в меню. Сообщения о громкости, перемотке и т. п.
+// по-прежнему показываются поверх.
+function useLyricsForMarquee() {
+  var _track$url;
+  const enabled = useTypedSelector(getLyricsInMarquee);
+  const track = useTypedSelector(getCurrentTrack);
+  const status = useTypedSelector(getMediaStatus);
+  const overridden = useTypedSelector(state => state.userInput.userMessage != null || state.userInput.focus != null);
+  const active = enabled && track != null && status !== MEDIA_STATUS.STOPPED;
+  const lyrics = useSyncedLyrics(active && track ? String((_track$url = track.url) !== null && _track$url !== void 0 ? _track$url : "") : null, active);
+  return active && !overridden ? lyrics : null;
+}
+function LyricsMode({
+  lyrics
+}) {
+  const elapsed = useTypedSelector(getTimeElapsed);
+  const playing = useTypedSelector(getMediaIsPlaying);
+  const track = useTypedSelector(getCurrentTrack);
+  const name = track ? [track.artist, track.title].filter(Boolean).join(" - ") || track.defaultName || "" : "";
+  return /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+    id: "marquee",
+    className: "text",
+    onDoubleClick: () => Marquee_ipcRenderer.invoke("openPlayNow"),
+    title: "\u0414\u0432\u043E\u0439\u043D\u043E\u0439 \u043A\u043B\u0438\u043A \u2014 \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0432 \u042F\u043D\u0434\u0435\u043A\u0441 \u041C\u0443\u0437\u044B\u043A\u0435",
+    children: /*#__PURE__*/(0,jsx_runtime.jsx)(LyricsMarquee, {
+      lyrics: lyrics,
+      title: name,
+      elapsed: elapsed,
+      playing: playing
+    })
+  });
+}
 const Marquee = /*#__PURE__*/react.memo(() => {
+  const lyrics = useLyricsForMarquee();
+  if (lyrics) {
+    return /*#__PURE__*/(0,jsx_runtime.jsx)(LyricsMode, {
+      lyrics: lyrics
+    });
+  }
+  return /*#__PURE__*/(0,jsx_runtime.jsx)(TitleMarquee, {});
+});
+const TitleMarquee = () => {
   const text = useTypedSelector(getMarqueeText);
   const doubled = useTypedSelector(getDoubled);
   const marqueeStep = useTypedSelector(getMarqueeStep);
@@ -11345,7 +12005,7 @@ const Marquee = /*#__PURE__*/react.memo(() => {
       })
     }, doubled ? "doubled" : "not-doubled")
   });
-});
+};
 /* harmony default export */ const MainWindow_Marquee = (Marquee);
 ;// CONCATENATED MODULE: ./js/components/MainWindow/MonoStereo.tsx
 
@@ -12107,7 +12767,7 @@ const {
 
 // Треки Яндекса хранятся в плейлисте по ID (число или UUID у загруженных
 // пользователем), локальные файлы — по blob-ссылке.
-function isYandexTrackId(url) {
+function TrackContextMenu_isYandexTrackId(url) {
   return /^\d+(:\d+)?$/.test(url) || /^[0-9a-f-]{36}$/i.test(url);
 }
 const invoke = (channel, data) => TrackContextMenu_ipcRenderer.invoke(channel, data).catch(() => {});
@@ -12122,7 +12782,7 @@ function TrackContextMenu({
   const [info, setInfo] = (0,react.useState)(null);
   const [newPlaylist, setNewPlaylist] = (0,react.useState)("");
   const url = track ? String(track.url) : "";
-  const yandex = isYandexTrackId(url);
+  const yandex = TrackContextMenu_isYandexTrackId(url);
   (0,react.useEffect)(() => {
     if (!yandex) return;
     let cancelled = false;
@@ -12931,8 +13591,6 @@ function drawEqLine({
   }
 }
 /* harmony default export */ const EqualizerWindow_EqGraph = (EqGraph);
-;// CONCATENATED MODULE: ./presets/builtin.json
-const builtin_namespaceObject = JSON.parse('{"u":[{"name":"Classical","hz60":33,"hz170":33,"hz310":33,"hz600":33,"hz1000":33,"hz3000":33,"hz6000":20,"hz12000":20,"hz14000":20,"hz16000":16,"preamp":33},{"name":"Club","hz60":33,"hz170":33,"hz310":38,"hz600":42,"hz1000":42,"hz3000":42,"hz6000":38,"hz12000":33,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Dance","hz60":48,"hz170":44,"hz310":36,"hz600":32,"hz1000":32,"hz3000":22,"hz6000":20,"hz12000":20,"hz14000":32,"hz16000":32,"preamp":33},{"name":"Laptop speakers/headphones","hz60":40,"hz170":50,"hz310":41,"hz600":26,"hz1000":28,"hz3000":35,"hz6000":40,"hz12000":48,"hz14000":53,"hz16000":56,"preamp":33},{"name":"Large hall","hz60":49,"hz170":49,"hz310":42,"hz600":42,"hz1000":33,"hz3000":24,"hz6000":24,"hz12000":24,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Party","hz60":44,"hz170":44,"hz310":33,"hz600":33,"hz1000":33,"hz3000":33,"hz6000":33,"hz12000":33,"hz14000":44,"hz16000":44,"preamp":33},{"name":"Pop","hz60":29,"hz170":40,"hz310":44,"hz600":45,"hz1000":41,"hz3000":30,"hz6000":28,"hz12000":28,"hz14000":29,"hz16000":29,"preamp":33},{"name":"Reggae","hz60":33,"hz170":33,"hz310":31,"hz600":22,"hz1000":33,"hz3000":43,"hz6000":43,"hz12000":33,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Rock","hz60":45,"hz170":40,"hz310":23,"hz600":19,"hz1000":26,"hz3000":39,"hz6000":47,"hz12000":50,"hz14000":50,"hz16000":50,"preamp":33},{"name":"Soft","hz60":40,"hz170":35,"hz310":30,"hz600":28,"hz1000":30,"hz3000":39,"hz6000":46,"hz12000":48,"hz14000":50,"hz16000":52,"preamp":33},{"name":"Ska","hz60":28,"hz170":24,"hz310":25,"hz600":31,"hz1000":39,"hz3000":42,"hz6000":47,"hz12000":48,"hz14000":50,"hz16000":48,"preamp":33},{"name":"Full Bass","hz60":48,"hz170":48,"hz310":48,"hz600":42,"hz1000":35,"hz3000":25,"hz6000":18,"hz12000":15,"hz14000":14,"hz16000":14,"preamp":33},{"name":"Soft Rock","hz60":39,"hz170":39,"hz310":36,"hz600":31,"hz1000":25,"hz3000":23,"hz6000":26,"hz12000":31,"hz14000":37,"hz16000":47,"preamp":33},{"name":"Full Treble","hz60":16,"hz170":16,"hz310":16,"hz600":25,"hz1000":37,"hz3000":50,"hz6000":58,"hz12000":58,"hz14000":58,"hz16000":60,"preamp":33},{"name":"Full Bass & Treble","hz60":44,"hz170":42,"hz310":33,"hz600":20,"hz1000":24,"hz3000":35,"hz6000":46,"hz12000":50,"hz14000":52,"hz16000":52,"preamp":33},{"name":"Live","hz60":24,"hz170":33,"hz310":39,"hz600":41,"hz1000":42,"hz3000":42,"hz6000":39,"hz12000":37,"hz14000":37,"hz16000":36,"preamp":33},{"name":"Techno","hz60":45,"hz170":42,"hz310":33,"hz600":23,"hz1000":24,"hz3000":33,"hz6000":45,"hz12000":48,"hz14000":48,"hz16000":47,"preamp":33}]}');
 ;// CONCATENATED MODULE: ./js/components/EqualizerWindow/PresetsContextMenu.tsx
 
 
@@ -13719,6 +14377,272 @@ function LyricsWindow() {
     domId: "lyrics-window",
     resizeId: "lyrics-resize-target",
     children: () => /*#__PURE__*/(0,jsx_runtime.jsx)(LyricsContent, {})
+  });
+}
+// EXTERNAL MODULE: ./css/skin-catalog-window.css
+var skin_catalog_window = __webpack_require__(5575);
+;// CONCATENATED MODULE: ./js/components/SkinCatalogWindow/index.tsx
+
+
+
+
+
+
+
+
+
+// Yaamp: каталог скинов Winamp Skin Museum (skins.webamp.org).
+// - Без запроса показывается подборка музея, с запросом — поиск по
+//   классическим скинам. Скины с пометкой NSFW скрыты.
+// - Клик по скину применяет его и сохраняет, как скин из файла.
+// - Новые скины подгружаются при прокрутке к концу списка.
+
+
+
+const API = "https://api.webamp.org/graphql";
+const PAGE_SIZE = 24;
+const SEARCH_DELAY_MS = 400;
+// Случайный скин берётся из начала подборки музея: там лучшие.
+const RANDOM_POOL = 3000;
+const FIELDS = "md5 filename download_url screenshot_url nsfw";
+async function graphql(query, variables) {
+  const response = await fetch(API, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json"
+    },
+    body: JSON.stringify({
+      query,
+      variables
+    })
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const json = await response.json();
+  if (json.errors && !json.data) throw new Error(json.errors[0].message);
+  return json.data;
+}
+async function fetchPage(search, offset, count = PAGE_SIZE) {
+  if (search) {
+    const data = await graphql(`query($q: String!, $first: Int!, $offset: Int!) {
+        search_classic_skins(query: $q, first: $first, offset: $offset) { ${FIELDS} }
+      }`, {
+      q: search,
+      first: count,
+      offset
+    });
+    return data.search_classic_skins || [];
+  }
+  const data = await graphql(`query($first: Int!, $offset: Int!) {
+      skins(sort: MUSEUM, first: $first, offset: $offset) { nodes { ${FIELDS} } }
+    }`, {
+    first: count,
+    offset
+  });
+  return data.skins && data.skins.nodes || [];
+}
+
+// Только классические скины (.wsz) без пометки NSFW.
+function usable(skins) {
+  return skins.filter(skin => skin && !skin.nsfw && /\.wsz$/i.test(skin.download_url || ""));
+}
+function skinName(filename) {
+  return filename.replace(/\.(wsz|zip|wal)$/i, "").replace(/[_]+/g, " ");
+}
+function SkinCatalog() {
+  const style = useTypedSelector(getSkinPlaylistStyle);
+  const setSkinFromUrl = useActionCreator(files_setSkinFromUrl);
+  const [query, setQuery] = (0,react.useState)("");
+  const [search, setSearch] = (0,react.useState)("");
+  const [skins, setSkins] = (0,react.useState)([]);
+  const [status, setStatus] = (0,react.useState)("idle");
+  const [applied, setApplied] = (0,react.useState)(null);
+  const offset = (0,react.useRef)(0);
+  const generation = (0,react.useRef)(0);
+  const listRef = (0,react.useRef)(null);
+  const loadMore = (0,react.useCallback)(async () => {
+    if (status === "loading" || status === "done") return;
+    const gen = generation.current;
+    setStatus("loading");
+    try {
+      const page = await fetchPage(search, offset.current);
+      if (gen !== generation.current) return;
+      offset.current += page.length;
+      const fresh = usable(page);
+      setSkins(prev => {
+        const seen = new Set(prev.map(s => s.md5));
+        return prev.concat(fresh.filter(s => !seen.has(s.md5)));
+      });
+      setStatus(page.length < PAGE_SIZE ? "done" : "idle");
+    } catch (error) {
+      if (gen !== generation.current) return;
+      console.error("[skin catalog]", error);
+      setStatus("error");
+    }
+  }, [search, status]);
+
+  // Ввод в поиске применяется после паузы.
+  (0,react.useEffect)(() => {
+    const timer = window.setTimeout(() => setSearch(query.trim()), SEARCH_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [query]);
+
+  // Новый запрос: список с начала.
+  (0,react.useEffect)(() => {
+    var _listRef$current;
+    generation.current += 1;
+    offset.current = 0;
+    setSkins([]);
+    setStatus("idle");
+    (_listRef$current = listRef.current) === null || _listRef$current === void 0 ? void 0 : _listRef$current.scrollTo({
+      top: 0
+    });
+  }, [search]);
+
+  // Первая страница и догрузка, пока список не заполнит окно.
+  (0,react.useEffect)(() => {
+    const list = listRef.current;
+    if (status !== "idle" || !list) return;
+    if (skins.length === 0 || list.scrollHeight - list.scrollTop - list.clientHeight < 200) {
+      loadMore();
+    }
+  }, [status, skins.length, loadMore]);
+  const handleScroll = () => {
+    const list = listRef.current;
+    if (list && list.scrollHeight - list.scrollTop - list.clientHeight < 200) {
+      loadMore();
+    }
+  };
+  const apply = skin => {
+    setApplied(skin.md5);
+    setSkinFromUrl(skin.download_url);
+  };
+  const [randomBusy, setRandomBusy] = (0,react.useState)(false);
+  const applyRandom = async () => {
+    if (randomBusy) return;
+    setRandomBusy(true);
+    try {
+      for (let attempt = 0; attempt < 5; attempt++) {
+        const page = usable(await fetchPage("", Math.floor(Math.random() * RANDOM_POOL), 1));
+        if (page.length > 0) {
+          apply(page[0]);
+          break;
+        }
+      }
+    } catch (error) {
+      console.error("[skin catalog] random", error);
+      setStatus("error");
+    } finally {
+      setRandomBusy(false);
+    }
+  };
+  const retry = () => {
+    setStatus("idle");
+  };
+  const colors = {
+    color: style.normal,
+    backgroundColor: style.normalbg,
+    fontFamily: `${style.font}, Arial, sans-serif`
+  };
+  const inputColors = {
+    color: style.normal,
+    backgroundColor: style.normalbg,
+    borderColor: style.normal
+  };
+  let message = null;
+  if (status === "error" && skins.length === 0) {
+    message = /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
+      children: [/*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+        children: "\u041D\u0435\u0442 \u0441\u0432\u044F\u0437\u0438 \u0441 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u043E\u043C \u0441\u043A\u0438\u043D\u043E\u0432"
+      }), /*#__PURE__*/(0,jsx_runtime.jsx)("button", {
+        className: "skin-catalog-button",
+        style: inputColors,
+        onClick: retry,
+        children: "\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C"
+      })]
+    });
+  } else if (status === "done" && skins.length === 0) {
+    message = /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+      children: "\u041D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u043D\u0430\u0448\u043B\u043E\u0441\u044C"
+    });
+  } else if (skins.length === 0) {
+    message = /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+      children: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430\u2026"
+    });
+  }
+  return /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+    className: "skin-catalog",
+    style: colors,
+    children: [/*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+      className: "skin-catalog-toolbar",
+      children: [/*#__PURE__*/(0,jsx_runtime.jsx)("input", {
+        className: "skin-catalog-search",
+        style: inputColors,
+        type: "search",
+        placeholder: "\u041F\u043E\u0438\u0441\u043A \u0441\u043A\u0438\u043D\u043E\u0432",
+        value: query,
+        onChange: e => setQuery(e.target.value),
+        onKeyDown: e => e.stopPropagation()
+      }), /*#__PURE__*/(0,jsx_runtime.jsx)("button", {
+        className: "skin-catalog-button",
+        style: inputColors,
+        onClick: applyRandom,
+        disabled: randomBusy,
+        title: "\u041F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u044C \u0441\u043B\u0443\u0447\u0430\u0439\u043D\u044B\u0439 \u0441\u043A\u0438\u043D \u0438\u0437 \u043C\u0443\u0437\u0435\u044F",
+        children: "\u0421\u043B\u0443\u0447\u0430\u0439\u043D\u044B\u0439"
+      })]
+    }), /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+      className: "skin-catalog-list",
+      ref: listRef,
+      onScroll: handleScroll,
+      children: [message ? /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+        className: "skin-catalog-message",
+        children: message
+      }) : /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+        className: "skin-catalog-grid",
+        children: skins.map(skin => /*#__PURE__*/(0,jsx_runtime.jsxs)("button", {
+          className: classnames_default()("skin-catalog-item", {
+            applied: skin.md5 === applied
+          }),
+          style: skin.md5 === applied ? {
+            outlineColor: style.current
+          } : undefined,
+          title: `${skinName(skin.filename)} — применить`,
+          onClick: () => apply(skin),
+          children: [/*#__PURE__*/(0,jsx_runtime.jsx)("img", {
+            src: skin.screenshot_url,
+            alt: "",
+            loading: "lazy",
+            draggable: false
+          }), /*#__PURE__*/(0,jsx_runtime.jsx)("span", {
+            className: "skin-catalog-name",
+            children: skinName(skin.filename)
+          })]
+        }, skin.md5))
+      }), skins.length > 0 && status === "loading" && /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+        className: "skin-catalog-more",
+        children: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430\u2026"
+      }), skins.length > 0 && status === "error" && /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
+        className: "skin-catalog-more",
+        children: ["\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C", " ", /*#__PURE__*/(0,jsx_runtime.jsx)("button", {
+          className: "skin-catalog-button",
+          style: inputColors,
+          onClick: retry,
+          children: "\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C"
+        })]
+      })]
+    }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+      className: "skin-catalog-footer",
+      children: "\u0421\u043A\u0438\u043D\u044B \u0438\u0437 Winamp Skin Museum"
+    })]
+  });
+}
+function SkinCatalogWindow() {
+  return /*#__PURE__*/(0,jsx_runtime.jsx)(components_GenWindow, {
+    title: "Skins",
+    windowId: WINDOWS.SKINS,
+    domId: "skin-catalog-window",
+    resizeId: "skin-catalog-resize-target",
+    children: () => /*#__PURE__*/(0,jsx_runtime.jsx)(SkinCatalog, {})
   });
 }
 ;// CONCATENATED MODULE: ./js/skinSelectors.ts
@@ -14946,6 +15870,7 @@ var webamp = __webpack_require__(9479);
 
 
 
+
 /**
  * Constructs the windows to render
  */
@@ -15028,6 +15953,8 @@ function App({
           return /*#__PURE__*/(0,jsx_runtime.jsx)(HistoryWindow, {});
         case WINDOWS.LYRICS:
           return /*#__PURE__*/(0,jsx_runtime.jsx)(LyricsWindow, {});
+        case WINDOWS.SKINS:
+          return /*#__PURE__*/(0,jsx_runtime.jsx)(SkinCatalogWindow, {});
         default:
           throw new Error(`Tried to render an unknown window: ${id}`);
       }
@@ -15128,6 +16055,10 @@ function bindHotkeys(dispatch) {
         case 76:
           // ALT+L
           dispatch(toggleWindowAndSave("lyrics"));
+          break;
+        case 75:
+          // ALT+K
+          dispatch(toggleWindowAndSave("skins"));
           break;
       }
     } else {
@@ -15356,6 +16287,33 @@ function StereoBalanceNode(context, options = {
 const {
   ipcRenderer: elementSource_ipcRenderer
 } = window.require('electron');
+
+// Yaamp: переходы между треками.
+// - «Без паузы»: ссылка на следующий трек берётся заранее, и он
+//   начинает играть сразу, как закончился текущий.
+// - «Плавно»: за несколько секунд до конца следующий трек начинает играть
+//   параллельно, громкости меняются по равномощной кривой.
+// Для этого у источника две «деки» (audio-элемента), обе подключены к
+// одной цепочке эквалайзера и громкости. Ручное переключение, повтор
+// единственного трека и конец плейлиста работают как раньше.
+const FADE_SECONDS = {
+  gapless: 0,
+  fade3: 3,
+  fade6: 6
+};
+const PREFETCH_SECONDS = 15;
+const CURVE_POINTS = 64;
+function elementSource_isYandexTrackId(url) {
+  return /^\d+(:\d+)?$/.test(url) || /^.*-.*-.*-.*-.*$/.test(url);
+}
+function equalPowerCurve(fadeIn) {
+  const curve = new Float32Array(CURVE_POINTS);
+  for (let i = 0; i < CURVE_POINTS; i++) {
+    const t = i / (CURVE_POINTS - 1);
+    curve[i] = fadeIn ? Math.sin(t * Math.PI / 2) : Math.cos(t * Math.PI / 2);
+  }
+  return curve;
+}
 class ElementSource {
   on(eventType, cb) {
     return this._emitter.on(eventType, cb);
@@ -15363,95 +16321,284 @@ class ElementSource {
   constructor(context, destination) {
     (0,defineProperty/* default */.Z)(this, "_emitter", void 0);
     (0,defineProperty/* default */.Z)(this, "_context", void 0);
-    (0,defineProperty/* default */.Z)(this, "_source", void 0);
     (0,defineProperty/* default */.Z)(this, "_destination", void 0);
-    (0,defineProperty/* default */.Z)(this, "_audio", void 0);
+    (0,defineProperty/* default */.Z)(this, "_decks", void 0);
+    (0,defineProperty/* default */.Z)(this, "_active", void 0);
+    // Дека, которая доигрывает затухающий трек.
+    (0,defineProperty/* default */.Z)(this, "_fading", null);
+    (0,defineProperty/* default */.Z)(this, "_fadeTimer", null);
+    // Следующий трек, заранее загруженный в свободную деку.
+    (0,defineProperty/* default */.Z)(this, "_prepared", null);
+    (0,defineProperty/* default */.Z)(this, "_preparing", null);
+    // Свободная дека только что стала активной: следующая загрузка этого
+    // же трека её подхватывает, а не грузит трек заново.
+    (0,defineProperty/* default */.Z)(this, "_adopted", null);
+    (0,defineProperty/* default */.Z)(this, "_skipNextPlay", false);
+    (0,defineProperty/* default */.Z)(this, "_transition", "gapless");
+    (0,defineProperty/* default */.Z)(this, "_nextUrl", () => null);
     (0,defineProperty/* default */.Z)(this, "_stalled", void 0);
     (0,defineProperty/* default */.Z)(this, "_status", void 0);
     this._emitter = new Emitter();
     this._context = context;
     this._destination = destination;
-    this._audio = document.createElement("audio");
-    this._audio.crossOrigin = "anonymous";
     this._stalled = false;
     this._status = MEDIA_STATUS.STOPPED;
+    this._decks = [this._createDeck(), this._createDeck()];
+    this._active = this._decks[0];
+  }
+  get _audio() {
+    return this._active.audio;
+  }
+  _createDeck() {
+    const audio = document.createElement("audio");
+    audio.crossOrigin = "anonymous";
+    const node = this._context.createMediaElementSource(audio);
+    const gain = this._context.createGain();
+    node.connect(gain);
+    gain.connect(this._destination);
+    const deck = {
+      audio,
+      node,
+      gain,
+      url: null
+    };
+    const isActive = () => deck === this._active;
 
     // TODO: #leak
-    this._audio.addEventListener("suspend", () => {
-      this._setStalled(true);
+    audio.addEventListener("suspend", () => {
+      if (isActive()) this._setStalled(true);
     });
 
     // TODO: #leak
-    this._audio.addEventListener("durationchange", () => {
+    audio.addEventListener("durationchange", () => {
+      if (!isActive()) return;
       this._emitter.trigger("loaded");
       this._setStalled(false);
     });
 
     // TODO: #leak
-    this._audio.addEventListener("ended", () => {
+    audio.addEventListener("ended", () => {
+      if (!isActive()) return;
+      if (this._startPrepared(0)) return;
       this._emitter.trigger("ended");
       this._setStatus(MEDIA_STATUS.STOPPED);
     });
 
     // TODO: Throttle to 50 (if needed)
     // TODO: #leak
-    this._audio.addEventListener("timeupdate", () => {
+    audio.addEventListener("timeupdate", () => {
+      if (!isActive()) return;
       this._emitter.trigger("positionChange");
+      this._checkTransition();
     });
 
     // TODO: #leak
-    this._audio.addEventListener("error", e => {
-      switch (this._audio.error.code) {
+    audio.addEventListener("error", e => {
+      if (!isActive()) {
+        var _this$_prepared;
+        // Не загрузился заранее взятый следующий трек: загрузим обычным путём.
+        if (deck.url === ((_this$_prepared = this._prepared) === null || _this$_prepared === void 0 ? void 0 : _this$_prepared.url)) this._dropPrepared();
+        return;
+      }
+      switch (audio.error.code) {
         case 1:
           // The fetching of the associated resource was aborted by the user's request.
           console.error("MEDIA_ERR_ABORTED", e);
           break;
         case 2:
           console.error("MEDIA_ERR_NETWORK", e);
-          // Some kind of network error occurred which prevented the media from being successfully fetched, despite having previously been available.
           break;
         case 3:
-          // Despite having previously been determined to be usable, an error occurred while trying to decode the media resource, resulting in an error.
-
           // There is a bug in Chrome where improperly terminated mp3s can cuase this error.
           // https://bugs.chromium.org/p/chromium/issues/detail?id=794782
-          // Related: Commit f44e826c83c74fef04c2c448af30cfb353b28312
           console.error("PIPELINE_ERROR_DECODE", e);
           break;
         case 4:
           console.error("MEDIA_ERR_SRC_NOT_SUPPORTED", e);
-          // The associated resource or media provider object (such as a MediaStream) has been found to be unsuitable.
           break;
       }
       // Rather than just geting stuck in this error state, we can just pretend this is
       // the end of the track.
-
       this._emitter.trigger("ended");
       this._setStatus(MEDIA_STATUS.STOPPED);
     });
-    this._source = this._context.createMediaElementSource(this._audio);
-    this._source.connect(destination);
+    return deck;
+  }
+  _otherDeck() {
+    return this._decks[0] === this._active ? this._decks[1] : this._decks[0];
   }
   _setStalled(stalled) {
     this._stalled = stalled;
     this._emitter.trigger("stallChanged");
   }
+  setTransition(mode) {
+    this._transition = FADE_SECONDS[mode] == null ? "gapless" : mode;
+  }
+
+  // Откуда брать следующий трек: ID или null, если перехода не будет
+  // (конец плейлиста, повтор единственного трека, локальный файл).
+  setNextUrlProvider(provider) {
+    this._nextUrl = provider;
+  }
+  _nextTrackUrl() {
+    const url = this._nextUrl();
+    if (!url || !elementSource_isYandexTrackId(url) || url === this._active.url) return null;
+    return url;
+  }
+  _checkTransition() {
+    if (this._status !== MEDIA_STATUS.PLAYING) return;
+    const duration = this.getDuration();
+    if (duration <= 0) return;
+    const remaining = duration - this._active.audio.currentTime;
+    if (!this._prepared && !this._preparing && !this._fading && remaining < PREFETCH_SECONDS) {
+      const next = this._nextTrackUrl();
+      if (next) this._prepare(next);
+    }
+    const fade = FADE_SECONDS[this._transition];
+    if (fade > 0 && this._prepared && remaining <= fade) {
+      this._startPrepared(Math.max(0.5, remaining));
+    }
+  }
+  async _prepare(url) {
+    this._preparing = url;
+    const deck = this._otherDeck();
+    try {
+      const link = await elementSource_ipcRenderer.invoke("resolveTrackUrl", url);
+      if (this._preparing !== url || deck === this._active || this._fading) return;
+      deck.url = url;
+      deck.audio.preload = "auto";
+      deck.audio.src = link;
+      deck.audio.load();
+      this._prepared = {
+        url
+      };
+      this._checkTransition();
+    } catch (error) {
+      console.error("[transition] prefetch", error);
+    } finally {
+      if (this._preparing === url) this._preparing = null;
+    }
+  }
+  _dropPrepared() {
+    this._preparing = null;
+    if (!this._prepared) return;
+    this._prepared = null;
+    const deck = this._otherDeck();
+    if (deck !== this._fading) {
+      deck.audio.removeAttribute("src");
+      deck.audio.load();
+      deck.url = null;
+    }
+  }
+
+  // Запускает заранее загруженный трек; fade — длительность перехода в
+  // секундах (0 — сразу). Возвращает false, если запускать нечего.
+  _startPrepared(fade) {
+    if (!this._prepared) return false;
+    // Плейлист мог измениться: играем только то, что и так шло бы следующим.
+    if (this._prepared.url !== this._nextTrackUrl()) {
+      this._dropPrepared();
+      return false;
+    }
+    const next = this._otherDeck();
+    const previous = this._active;
+    this._prepared = null;
+    const now = this._context.currentTime;
+    next.gain.gain.cancelScheduledValues(now);
+    previous.gain.gain.cancelScheduledValues(now);
+    if (fade > 0) {
+      next.gain.gain.setValueCurveAtTime(equalPowerCurve(true), now, fade);
+      previous.gain.gain.setValueCurveAtTime(equalPowerCurve(false), now, fade);
+    } else {
+      next.gain.gain.setValueAtTime(1, now);
+    }
+    next.audio.currentTime = 0;
+    next.audio.play().catch(() => {});
+    this._active = next;
+    this._adopted = next.url;
+    if (fade > 0) {
+      this._fading = previous;
+      this._fadeTimer = window.setTimeout(() => this._finishFade(), fade * 1000 + 50);
+    } else {
+      this._silence(previous);
+    }
+
+    // Плеер переходит к следующему треку как обычно; загрузка этого же
+    // трека подхватит уже играющую деку.
+    this._emitter.trigger("ended");
+    this._emitter.trigger("positionChange");
+    return true;
+  }
+  _silence(deck) {
+    deck.audio.pause();
+    const now = this._context.currentTime;
+    deck.gain.gain.cancelScheduledValues(now);
+    deck.gain.gain.setValueAtTime(1, now);
+  }
+  _finishFade() {
+    if (this._fadeTimer != null) {
+      window.clearTimeout(this._fadeTimer);
+      this._fadeTimer = null;
+    }
+    if (this._fading) {
+      this._silence(this._fading);
+      this._fading = null;
+    }
+    // Если переход прервали, громкость активной деки — полная.
+    const now = this._context.currentTime;
+    this._active.gain.gain.cancelScheduledValues(now);
+    this._active.gain.gain.setValueAtTime(1, now);
+  }
   disconnect() {
-    this._source.disconnect();
+    this._decks.forEach(deck => deck.gain.disconnect());
   }
 
   // Async for now, for compatibility with BufferAudioSource
   // TODO: This does not need to be async
   async loadUrl(url) {
-    if (/^\d+$/.test(url) || /^.*-.*-.*-.*-.*$/.test(url)) {
+    // Трек уже играет после перехода: только сообщаем, что он начался.
+    if (this._adopted != null && url === this._adopted && url === this._active.url) {
+      this._adopted = null;
+      this._skipNextPlay = true;
+      elementSource_ipcRenderer.invoke("trackStarted", url).catch(() => {});
+      if (this.getDuration() > 0) this._emitter.trigger("loaded");
+      this._setStalled(false);
+      return;
+    }
+    this._adopted = null;
+    this._skipNextPlay = false;
+    this._finishFade();
+
+    // Ручной переход на трек, который уже загружен заранее.
+    if (this._prepared && url === this._prepared.url) {
+      const next = this._otherDeck();
+      this._silence(this._active);
+      this._prepared = null;
+      this._active = next;
+      elementSource_ipcRenderer.invoke("trackStarted", url).catch(() => {});
+      if (this.getDuration() > 0) this._emitter.trigger("loaded");
+      return;
+    }
+    this._dropPrepared();
+    const deck = this._active;
+    deck.url = url;
+    if (elementSource_isYandexTrackId(url)) {
       await elementSource_ipcRenderer.invoke('getTrackByID', url).then(link => {
-        this._audio.src = link;
+        if (deck.url === url) deck.audio.src = link;
       });
     } else {
-      this._audio.src = url;
+      deck.audio.src = url;
     }
   }
   async play() {
+    // После перехода новый трек уже играет: не перематываем его в начало.
+    if (this._skipNextPlay) {
+      this._skipNextPlay = false;
+      if (!this._audio.paused) {
+        this._setStatus(MEDIA_STATUS.PLAYING);
+        return;
+      }
+    }
     if (this._status !== MEDIA_STATUS.PAUSED) {
       this.seekToTime(0);
     }
@@ -15464,21 +16611,18 @@ class ElementSource {
     this._setStatus(MEDIA_STATUS.PLAYING);
   }
   pause() {
+    this._finishFade();
     this._audio.pause();
     this._setStatus(MEDIA_STATUS.PAUSED);
   }
   stop() {
+    this._finishFade();
+    this._dropPrepared();
     this._audio.pause();
     this._audio.currentTime = 0;
     this._setStatus(MEDIA_STATUS.STOPPED);
   }
   seekToTime(time) {
-    /* TODO: We could check if this is actually seekable:
-    const { seekable } = this._audio;
-    for (let i = 0; i < seekable.length; i++) {
-      console.log("start", seekable.start(i), "end", seekable.end(i));
-    }
-    */
     this._audio.currentTime = clamp(time, 0, this.getDuration());
     this._emitter.trigger("positionChange");
   }
@@ -15705,6 +16849,14 @@ class Media {
     this._staticSource.connect(this._preamp);
   }
 
+  // Yaamp: переход между треками, см. elementSource.ts.
+  setTransition(mode) {
+    this._source.setTransition(mode);
+  }
+  setNextUrlProvider(provider) {
+    this._source.setNextUrlProvider(provider);
+  }
+
   /* Listeners */
   on(event, callback) {
     this._emitter.on(event, callback);
@@ -15760,6 +16912,7 @@ class Disposable {
   }
 }
 ;// CONCATENATED MODULE: ./js/webampLazy.tsx
+
 
 
 
@@ -15863,6 +17016,7 @@ class Winamp {
       handleLoadListEvent,
       handleSaveListEvent
     });
+    startEqAuto(this.store);
     if (navigator.onLine) {
       this.store.dispatch({
         type: NETWORK_CONNECTED
@@ -15898,7 +17052,7 @@ class Winamp {
       window.removeEventListener("offline", handleOffline);
     });
     if (initialSkin) {
-      this.store.dispatch(setSkinFromUrl(initialSkin.url));
+      this.store.dispatch(files_setSkinFromUrl(initialSkin.url));
     } else {
       // We are using the default skin.
       this.store.dispatch({
@@ -16011,7 +17165,7 @@ class Winamp {
     return this._actionEmitter.on(MINIMIZE_WINAMP, cb);
   }
   setSkinFromUrl(url) {
-    this.store.dispatch(setSkinFromUrl(url));
+    this.store.dispatch(files_setSkinFromUrl(url));
   }
   setSkinFromClient(data) {
     this.store.dispatch(setSkinFromClient(data));
@@ -24239,7 +25393,7 @@ exports = module.exports = __webpack_require__(3965)(false);
 
 
 // module
-exports.push([module.id, "#webamp #main-window{position:absolute;height:116px;width:275px;image-rendering:-moz-crisp-edges;image-rendering:-o-crisp-edges;image-rendering:-webkit-optimize-contrast;image-rendering:pixelated;-ms-interpolation-mode:nearest-neighbor}#webamp #title-bar{position:absolute;top:0;left:0;height:14px;width:275px;-webkit-app-region:drag}#webamp #close,#webamp #minimize,#webamp #option-context,#webamp #shade{position:absolute;height:9px;width:9px;top:3px;-webkit-app-region:no-drag;cursor:pointer}#webamp #title-bar #option{width:100%;height:100%}#webamp #title-bar #option-context{left:6px}#webamp #title-bar #minimize{left:244px}#webamp #title-bar #shade{left:254px}#webamp #title-bar #close{left:264px}#webamp #clutter-bar{position:absolute;top:22px;left:10px;height:43px;width:8px}#webamp #clutter-bar div{position:absolute;height:7px;width:8px;left:0}#webamp #clutter-bar #button-o{top:3px;height:8px}#webamp #clutter-bar #button-a{top:11px}#webamp #clutter-bar #button-i{top:18px}#webamp #clutter-bar #button-d{top:25px;height:8px}#webamp #clutter-bar #button-v{top:33px}#webamp #play-pause{position:absolute;top:28px;left:26px;height:9px;width:9px;background-repeat:no-repeat}#webamp #work-indicator.selected,#webamp .play #work-indicator{position:absolute;top:28px;left:24px;height:9px;width:3px}#webamp .status #time{position:absolute;left:39px;top:26px;height:13px;width:59px}#webamp .stop .status #time{display:none}#webamp .pause .status #time{animation:blink 2s step-start 1s infinite;-webkit-animation:blink 2s step-start 1s infinite}#webamp .status #time #minus-sign{position:absolute;top:6px;left:-1px;width:5px;height:1px}#webamp .status #time #minute-first-digit{position:absolute;pointer-events:none;left:9px;height:13px;width:9px}#webamp .status #time #minute-second-digit{position:absolute;pointer-events:none;left:21px;height:13px;width:9px}#webamp .status #time #second-first-digit{position:absolute;pointer-events:none;left:39px;height:13px;width:9px}#webamp .status #time #second-second-digit{position:absolute;pointer-events:none;left:51px;height:13px;width:9px}#webamp #main-window #visualizer{position:absolute;top:43px;left:24px}#webamp #main-window.shade #visualizer{top:5px;left:79px}#webamp #main-window.stop #visualizer,#webamp .text{display:none}#webamp #marquee{top:24px;width:155px;display:block;padding:3px 0}#webamp #marquee,#webamp .media-info #kbps{position:absolute;left:111px;height:6px;overflow:hidden}#webamp .media-info #kbps{top:43px;width:15px}#webamp .stop .media-info #kbps{display:none}#webamp .media-info #khz{position:absolute;left:156px;top:43px;width:10px;height:6px;overflow:hidden}#webamp .stop .media-info #khz{display:none}#webamp .media-info .mono-stereo{position:absolute;left:212px;top:41px;width:57px;height:12px}#webamp .media-info .mono-stereo div{position:absolute;height:12px}#webamp .media-info .mono-stereo #mono{width:27px}#webamp .media-info .mono-stereo #stereo{left:27px;width:29px}#webamp #volume{position:absolute;left:107px;top:57px;height:13px;width:68px;background-position:0 0}#webamp #volume input{height:13px;width:65px;display:block}#webamp #volume input::-webkit-slider-thumb{top:1px;height:11px;width:14px}#webamp #volume input::-moz-range-thumb{top:1px;height:11px;width:14px}#webamp #balance{position:absolute;left:177px;top:57px;height:13px;width:38px;background-position:0 0}#webamp #balance::-webkit-slider-thumb{top:1px;height:11px;width:14px}#webamp #balance::-moz-range-thumb{top:1px;height:11px;width:14px}#webamp .windows{position:absolute;left:219px;top:58px;width:46px;height:12px}#webamp .windows div{position:absolute;width:23px;height:12px}#webamp .windows #equalizer-button{left:0}#webamp .windows #playlist-button{left:23px}#webamp #position{position:absolute;left:16px;top:72px;width:248px;height:10px}#webamp #position::-webkit-slider-thumb{height:10px;width:29px;-webkit-box-sizing:border-box;position:relative}#webamp #position::-moz-range-thumb{height:10px;width:29px}#webamp .stop #position::-webkit-slider-thumb{visibility:hidden}#webamp .stop #position::-moz-range-thumb{visibility:hidden}#webamp .play #position::-webkit-slider-thumb{visibility:visible}#webamp .actions div{height:18px;width:23px;position:absolute}#webamp .actions #previous{top:88px;left:16px}#webamp .actions #play{top:88px;left:39px}#webamp .actions #pause{top:88px;left:62px}#webamp .actions #stop{top:88px;left:85px}#webamp .actions #next{top:88px;left:108px;width:22px}#webamp #eject{position:absolute;top:89px;left:136px;height:16px;width:22px}#webamp .shuffle-repeat{position:absolute;top:89px;left:164px;width:74px}#webamp .shuffle-repeat div{position:absolute;height:15px}#webamp .shuffle-repeat #shuffle{width:47px}#webamp .shuffle-repeat #repeat{left:46px;width:28px}#webamp #about{position:absolute;top:91px;left:253px;height:15px;width:13px}#webamp .digit{position:absolute;display:inline-block;width:9px;height:13px;background-repeat:no-repeat;text-indent:-9999px}#webamp #main-window.shade{height:14px}#webamp .shade #balance,#webamp .shade #volume,#webamp .shade .media-info,#webamp .shade .shuffle-repeat,#webamp .shade .status,#webamp .shade .windows{display:none}#webamp .shade .actions div{position:absolute}#webamp .shade .actions #previous,#webamp .shade .actions #previous:active{background:none;height:10px;width:7px;top:2px;left:169px}#webamp .shade .actions #play,#webamp .shade .actions #play:active{background:none;height:10px;width:10px;top:2px;left:176px}#webamp .shade .actions #pause,#webamp .shade .actions #pause:active{background:none;height:10px;width:9px;top:2px;left:186px}#webamp .shade .actions #stop,#webamp .shade .actions #stop:active{background:none;height:10px;width:9px;top:2px;left:195px}#webamp .shade .actions #next,#webamp .shade .actions #next:active{background:none;height:10px;width:10px;top:2px;left:204px}#webamp .shade #eject,#webamp .shade #eject:active{height:10px;width:10px;top:2px;left:215px;background:none}#webamp .shade #position{position:absolute;left:226px;top:4px;width:17px;height:7px}#webamp .shade #position::-webkit-slider-thumb{height:7px;width:3px;background:none}#webamp .shade #position::-moz-range-thumb{height:7px;width:3px;background:none}#webamp #main-window .mini-time{position:absolute;top:4px;left:127px}", ""]);
+exports.push([module.id, "#webamp #main-window{position:absolute;height:116px;width:275px;image-rendering:-moz-crisp-edges;image-rendering:-o-crisp-edges;image-rendering:-webkit-optimize-contrast;image-rendering:pixelated;-ms-interpolation-mode:nearest-neighbor}#webamp #title-bar{position:absolute;top:0;left:0;height:14px;width:275px;-webkit-app-region:drag}#webamp #close,#webamp #minimize,#webamp #option-context,#webamp #shade{position:absolute;height:9px;width:9px;top:3px;-webkit-app-region:no-drag;cursor:pointer}#webamp #title-bar #option{width:100%;height:100%}#webamp #title-bar #option-context{left:6px}#webamp #title-bar #minimize{left:244px}#webamp #title-bar #shade{left:254px}#webamp #title-bar #close{left:264px}#webamp #clutter-bar{position:absolute;top:22px;left:10px;height:43px;width:8px}#webamp #clutter-bar div{position:absolute;height:7px;width:8px;left:0}#webamp #clutter-bar #button-o{top:3px;height:8px}#webamp #clutter-bar #button-a{top:11px}#webamp #clutter-bar #button-i{top:18px}#webamp #clutter-bar #button-d{top:25px;height:8px}#webamp #clutter-bar #button-v{top:33px}#webamp #play-pause{position:absolute;top:28px;left:26px;height:9px;width:9px;background-repeat:no-repeat}#webamp #work-indicator.selected,#webamp .play #work-indicator{position:absolute;top:28px;left:24px;height:9px;width:3px}#webamp .status #time{position:absolute;left:39px;top:26px;height:13px;width:59px}#webamp .stop .status #time{display:none}#webamp .pause .status #time{animation:blink 2s step-start 1s infinite;-webkit-animation:blink 2s step-start 1s infinite}#webamp .status #time #minus-sign{position:absolute;top:6px;left:-1px;width:5px;height:1px}#webamp .status #time #minute-first-digit{position:absolute;pointer-events:none;left:9px;height:13px;width:9px}#webamp .status #time #minute-second-digit{position:absolute;pointer-events:none;left:21px;height:13px;width:9px}#webamp .status #time #second-first-digit{position:absolute;pointer-events:none;left:39px;height:13px;width:9px}#webamp .status #time #second-second-digit{position:absolute;pointer-events:none;left:51px;height:13px;width:9px}#webamp #main-window #visualizer{position:absolute;top:43px;left:24px}#webamp #main-window.shade #visualizer{top:5px;left:79px}#webamp #main-window.stop #visualizer,#webamp .text{display:none}#webamp #marquee{top:24px;width:155px;display:block;padding:3px 0}#webamp #marquee,#webamp .media-info #kbps{position:absolute;left:111px;height:6px;overflow:hidden}#webamp .media-info #kbps{top:43px;width:15px}#webamp .stop .media-info #kbps{display:none}#webamp .media-info #khz{position:absolute;left:156px;top:43px;width:10px;height:6px;overflow:hidden}#webamp .stop .media-info #khz{display:none}#webamp .media-info .mono-stereo{position:absolute;left:212px;top:41px;width:57px;height:12px}#webamp .media-info .mono-stereo div{position:absolute;height:12px}#webamp .media-info .mono-stereo #mono{width:27px}#webamp .media-info .mono-stereo #stereo{left:27px;width:29px}#webamp #volume{position:absolute;left:107px;top:57px;height:13px;width:68px;background-position:0 0}#webamp #volume input{height:13px;width:65px;display:block}#webamp #volume input::-webkit-slider-thumb{top:1px;height:11px;width:14px}#webamp #volume input::-moz-range-thumb{top:1px;height:11px;width:14px}#webamp #balance{position:absolute;left:177px;top:57px;height:13px;width:38px;background-position:0 0}#webamp #balance::-webkit-slider-thumb{top:1px;height:11px;width:14px}#webamp #balance::-moz-range-thumb{top:1px;height:11px;width:14px}#webamp .windows{position:absolute;left:219px;top:58px;width:46px;height:12px}#webamp .windows div{position:absolute;width:23px;height:12px}#webamp .windows #equalizer-button{left:0}#webamp .windows #playlist-button{left:23px}#webamp #position{position:absolute;left:16px;top:72px;width:248px;height:10px}#webamp #position::-webkit-slider-thumb{height:10px;width:29px;-webkit-box-sizing:border-box;position:relative}#webamp #position::-moz-range-thumb{height:10px;width:29px}#webamp .stop #position::-webkit-slider-thumb{visibility:hidden}#webamp .stop #position::-moz-range-thumb{visibility:hidden}#webamp .play #position::-webkit-slider-thumb{visibility:visible}#webamp .actions div{height:18px;width:23px;position:absolute}#webamp .actions #previous{top:88px;left:16px}#webamp .actions #play{top:88px;left:39px}#webamp .actions #pause{top:88px;left:62px}#webamp .actions #stop{top:88px;left:85px}#webamp .actions #next{top:88px;left:108px;width:22px}#webamp #eject{position:absolute;top:89px;left:136px;height:16px;width:22px}#webamp .shuffle-repeat{position:absolute;top:89px;left:164px;width:74px}#webamp .shuffle-repeat div{position:absolute;height:15px}#webamp .shuffle-repeat #shuffle{width:47px}#webamp .shuffle-repeat #repeat{left:46px;width:28px}#webamp #about{position:absolute;top:91px;left:253px;height:15px;width:13px}#webamp .digit{position:absolute;display:inline-block;width:9px;height:13px;background-repeat:no-repeat;text-indent:-9999px}#webamp #main-window.shade{height:14px}#webamp .shade #balance,#webamp .shade #volume,#webamp .shade .media-info,#webamp .shade .shuffle-repeat,#webamp .shade .status,#webamp .shade .windows{display:none}#webamp .shade .actions div{position:absolute}#webamp .shade .actions #previous,#webamp .shade .actions #previous:active{background:none;height:10px;width:7px;top:2px;left:169px}#webamp .shade .actions #play,#webamp .shade .actions #play:active{background:none;height:10px;width:10px;top:2px;left:176px}#webamp .shade .actions #pause,#webamp .shade .actions #pause:active{background:none;height:10px;width:9px;top:2px;left:186px}#webamp .shade .actions #stop,#webamp .shade .actions #stop:active{background:none;height:10px;width:9px;top:2px;left:195px}#webamp .shade .actions #next,#webamp .shade .actions #next:active{background:none;height:10px;width:10px;top:2px;left:204px}#webamp .shade #eject,#webamp .shade #eject:active{height:10px;width:10px;top:2px;left:215px;background:none}#webamp .shade #position{position:absolute;left:226px;top:4px;width:17px;height:7px}#webamp .shade #position::-webkit-slider-thumb{height:7px;width:3px;background:none}#webamp .shade #position::-moz-range-thumb{height:7px;width:3px;background:none}#webamp #main-window .mini-time{position:absolute;top:4px;left:127px}#webamp .yaamp-lyrics-marquee{position:relative;height:6px;overflow:hidden}#webamp .yaamp-lyrics-row{position:absolute;left:0;top:0;white-space:nowrap}", ""]);
 
 // exports
 
@@ -24285,6 +25439,21 @@ exports = module.exports = __webpack_require__(3965)(false);
 
 // module
 exports.push([module.id, "#webamp #playlist-window{display:flex;flex-direction:column}#webamp .playlist-top{width:100%;min-height:20px;max-height:20px;position:relative;display:flex}#webamp .playlist-top-left{width:25px}#webamp .playlist-top-left-spacer{width:12px}#webamp .playlist-top-left-fill{flex-grow:1;background-position:100%}#webamp .playlist-top-right-spacer{width:13px}#webamp .playlist-top-right-fill{flex-grow:1;background-position:100%}#webamp .playlist-top-title{width:100px}#webamp .playlist-top-right{width:25px}#webamp .playlist-middle{flex-grow:1;display:flex;flex-direction:row;overflow:hidden}#webamp .playlist-middle-left{background-repeat:repeat-y;width:12px;min-width:12px}#webamp .playlist-middle-center{flex-grow:1;padding:3px 0;min-width:0}#webamp .playlist-tracks{display:flex;flex:1 0 auto}#webamp .playlist-tracks .track-cell{height:13px;line-height:13px;font-size:9px;letter-spacing:.5px;-webkit-user-select:none;-moz-user-select:none;user-select:none}#webamp .playlist-track-durations>div{padding-right:3px;text-align:right}#webamp .playlist-track-titles{flex:1 1 auto;overflow:hidden}#webamp .playlist-track-titles>div{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}#webamp .playlist-middle-right{background-repeat:repeat-y;background-position:100% 0;width:20px;min-width:20px;position:relative;padding-bottom:18px}#webamp .playlist-bottom{width:100%;height:38px;min-height:38px;max-height:38px;position:relative}#webamp .playlist-bottom-left{width:125px;height:100%;position:absolute}#webamp .playlist-menu li{list-style:none;display:none;width:22px;height:18px;padding:0;margin:0}#webamp .playlist-menu li>div{height:100%}#webamp .playlist-menu ul{padding:0;margin:0;position:absolute;bottom:0}#webamp .playlist-menu.selected li{display:block}#webamp .playlist-menu .bar{position:absolute;bottom:0;left:-3px;width:3px;height:54px}#webamp #playlist-add-menu{position:absolute;bottom:12px;left:14px;width:22px;height:18px}#webamp #playlist-remove-menu.playlist-menu .bar{height:72px}#webamp #playlist-remove-menu{position:absolute;bottom:12px;left:43px;width:22px;height:18px}#webamp #playlist-selection-menu{position:absolute;bottom:12px;left:72px;width:22px;height:18px}#webamp #playlist-misc-menu{position:absolute;bottom:12px;left:101px;width:22px;height:18px}#webamp #playlist-list-menu{position:absolute;bottom:12px;right:22px;width:22px;height:18px}#webamp .playlist-bottom-right{width:150px;height:100%;position:absolute;right:0}#webamp .playlist-running-time-display{position:absolute;top:10px;left:7px;height:10px}#webamp .playlist-action-buttons{position:absolute;top:22px;left:3px;display:flex}#webamp .playlist-action-buttons>div{height:10px;width:10px}#webamp #playlist-window .playlist-visualizer{width:75px;height:100%;position:absolute;right:150px}#webamp #playlist-window .mini-time{position:absolute;top:23px;left:66px}#webamp #playlist-window #playlist-resize-target{position:absolute;right:0;bottom:0;height:20px;width:20px}#webamp #playlist-close-button{position:absolute;right:2px;height:9px;width:9px;top:3px}#webamp #playlist-shade-button{position:absolute;right:12px;height:9px;width:9px;top:3px}#webamp #playlist-window-shade{height:14px}#webamp #playlist-window-shade .left,#webamp #playlist-window-shade .right{height:14px;background-repeat:no-repeat}#webamp #playlist-window-shade .right{background-position-x:right}#webamp #playlist-window #playlist-scroll-down-button,#webamp #playlist-window #playlist-scroll-up-button{position:absolute;width:8px;height:5px;right:7px}#webamp #playlist-window #playlist-scroll-up-button{top:2px}#webamp #playlist-window #playlist-scroll-down-button{top:8px}#webamp #playlist-window-shade #playlist-resize-target{position:absolute;right:20px;top:3px;height:9px;width:9px}#webamp #playlist-shade-track-title{position:absolute;top:4px;left:5px}#webamp #playlist-shade-time{position:absolute;top:4px;right:30px}#webamp #playlist-window .visualizer-wrapper{position:absolute;top:12px;left:2px;width:72px;overflow:hidden}#webamp .playlist-source{height:13px;line-height:13px;font-size:9px;letter-spacing:.5px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;opacity:.85;-webkit-user-select:none;user-select:none}#webamp .playlist-middle-center.with-source .playlist-tracks-wrapper{height:calc(100% - 13px)!important}#webamp .yaamp-playlist-button{cursor:pointer}#webamp #clutter-bar div:active>.yaamp-skin-icon,#webamp .yaamp-playlist-button:active .yaamp-skin-icon{filter:brightness(.8)}", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ 2516:
+/***/ ((module, exports, __webpack_require__) => {
+
+exports = module.exports = __webpack_require__(3965)(false);
+// imports
+
+
+// module
+exports.push([module.id, "#webamp #skin-catalog-window .gen-middle-center{background-color:#000}#webamp .skin-catalog{display:flex;flex-direction:column;height:100%;font-size:11px}#webamp .skin-catalog-toolbar{display:flex;gap:4px;padding:4px}#webamp .skin-catalog-search{flex:1;min-width:0;height:16px;padding:0 4px;border:1px solid;font:inherit;outline:none;-webkit-appearance:none}#webamp .skin-catalog-button{height:18px;padding:0 6px;border:1px solid;font:inherit;cursor:pointer}#webamp .skin-catalog-button:active{filter:brightness(.8)}#webamp .skin-catalog-button:disabled{opacity:.6;cursor:default}#webamp .skin-catalog-list{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 4px 4px}#webamp .skin-catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}#webamp .skin-catalog-item{display:flex;flex-direction:column;padding:0;border:none;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;outline:2px solid transparent;outline-offset:1px}#webamp .skin-catalog-item img{display:block;width:100%;aspect-ratio:275/348;object-fit:cover;object-position:top;image-rendering:pixelated;background:hsla(0,0%,100%,.06)}#webamp .skin-catalog-item:hover img{filter:brightness(1.15)}#webamp .skin-catalog-item.applied{outline-style:solid}#webamp .skin-catalog-name{overflow:hidden;padding:2px 0 0;white-space:nowrap;text-overflow:ellipsis;opacity:.85}#webamp .skin-catalog-message,#webamp .skin-catalog-more{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center;opacity:.8}#webamp .skin-catalog-message{min-height:100%}#webamp .skin-catalog-footer{padding:2px 4px 3px;font-size:10px;opacity:.5;text-align:right}", ""]);
 
 // exports
 
@@ -45331,6 +46500,32 @@ if(false) {}
 
 /***/ }),
 
+/***/ 5575:
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
+
+
+var content = __webpack_require__(2516);
+
+if(typeof content === 'string') content = [[module.id, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(2379)(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
 /***/ 9479:
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
@@ -53315,8 +54510,8 @@ async function parseFile(filePath, options = {}) {
     throw new Error('To load Web API File objects use parseBlob instead. For loading files, you need to import with the "node" condition is set.');
 }
 //# sourceMappingURL=core.js.map
-// EXTERNAL MODULE: ./js/webampLazy.tsx + 152 modules
-var webampLazy = __webpack_require__(8148);
+// EXTERNAL MODULE: ./js/webampLazy.tsx + 155 modules
+var webampLazy = __webpack_require__(4946);
 ;// CONCATENATED MODULE: ./js/webamp.js
 
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }

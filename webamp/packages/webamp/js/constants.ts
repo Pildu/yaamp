@@ -27,6 +27,7 @@ export const WINDOWS = {
   NOW_PLAYING: "nowplaying",
   HISTORY: "history",
   LYRICS: "lyrics",
+  SKINS: "skins",
 };
 
 export const LOAD_STYLE: Record<LoadStyle, LoadStyle> = {

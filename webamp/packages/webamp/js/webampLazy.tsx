@@ -1,4 +1,5 @@
 import * as React from "react";
+import { startEqAuto } from "./eqAuto";
 import ReactDOM from "react-dom";
 import { Provider } from "react-redux";
 
@@ -227,6 +228,8 @@ class Winamp {
         handleSaveListEvent,
       }
     ) as Store;
+
+    startEqAuto(this.store);
 
     if (navigator.onLine) {
       this.store.dispatch({ type: NETWORK_CONNECTED });

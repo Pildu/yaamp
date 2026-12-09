@@ -14,12 +14,22 @@ interface Props {
   filePickers: FilePicker[];
 }
 
+const IS_MAC = window.navigator.platform.startsWith("Mac");
+const HOTKEYS_HINT = IS_MAC
+  ? "⌃⌥⌘ + ← → пробел ↑ ↓ L"
+  : "Ctrl+Alt + ← → пробел ↑ ↓ L";
+
 const MainContextMenu = memo(({ filePickers }: Props) => {
   const networkConnected = useTypedSelector(Selectors.getNetworkConnected);
   const genWindows = useTypedSelector(Selectors.getGenWindows);
   const skinSmoothing = useTypedSelector(Selectors.getSkinSmoothing);
   const setSkinSmoothing = useActionCreator((enabled: boolean) => ({
     type: "SET_SKIN_SMOOTHING" as const,
+    enabled,
+  }));
+  const lyricsInMarquee = useTypedSelector(Selectors.getLyricsInMarquee);
+  const setLyricsInMarquee = useActionCreator((enabled: boolean) => ({
+    type: "SET_LYRICS_IN_MARQUEE" as const,
     enabled,
   }));
 
@@ -120,6 +130,14 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
           hotkey={genWindows[i].hotkey}
         />
       ))}
+      <Node
+        label="Текст в бегущей строке"
+        checked={lyricsInMarquee}
+        onClick={() => {
+          setLyricsInMarquee(!lyricsInMarquee);
+          ipcRenderer.invoke("setLyricsInMarquee", { enabled: !lyricsInMarquee }).catch(() => {});
+        }}
+      />
       <Hr />
       <SkinsContextMenu />
       <Hr />
@@ -168,6 +186,32 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
       </Parent>
       <Parent label="Playback">
         <PlaybackContextMenu />
+      </Parent>
+      <Parent label="Управление">
+        <Node
+          label="Глобальные горячие клавиши"
+          checked={userSettings.globalHotkeys !== false}
+          onClick={() => {
+            const enabled = userSettings.globalHotkeys === false;
+            setUserSettings({ ...userSettings, globalHotkeys: enabled });
+            ipcRenderer.invoke("setGlobalHotkeys", { enabled }).catch(() => {});
+          }}
+        />
+        <Node label={HOTKEYS_HINT} />
+        {IS_MAC && (
+          <>
+            <Hr />
+            <Node
+              label="Название трека в строке меню"
+              checked={userSettings.trayTitle === true}
+              onClick={() => {
+                const enabled = userSettings.trayTitle !== true;
+                setUserSettings({ ...userSettings, trayTitle: enabled });
+                ipcRenderer.invoke("setTrayTitle", { enabled }).catch(() => {});
+              }}
+            />
+          </>
+        )}
       </Parent>
       <Hr />
       <Parent label="API">

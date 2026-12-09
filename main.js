@@ -10,6 +10,8 @@ const userData = require('./src/node/user-data');
 const mainWindowRef = require('./src/node/main-window');
 const { touchBar } = require('./src/node/touch-bar');
 const { registerIpcHandlers } = require('./src/node/ipc');
+const { setHotkeysEnabled, disableHotkeys } = require('./src/node/hotkeys');
+const { createTray } = require('./src/node/tray');
 
 const { app, BrowserWindow } = electron;
 
@@ -76,6 +78,8 @@ function createWindow() {
       win.webContents.setZoomFactor(userData.settingsData.zoom ? userData.settingsData.zoom : 1);
       win.show();
       checkForUpdatesAndNotify();
+      setHotkeysEnabled(userData.settingsData.globalHotkeys !== false);
+      createTray();
 
       if (userData.settingsData.api && userData.settingsData.api.enabled) {
         createApiServer(userData.settingsData.api.port || 8080, win);
@@ -167,6 +171,10 @@ if (process.platform === 'linux') {
 }
 
 app.on('ready', startApp);
+
+app.on('will-quit', () => {
+  disableHotkeys();
+});
 
 app.on('window-all-closed', () => {
   stopApiServer();

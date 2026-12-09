@@ -106,6 +106,61 @@ function LandingItems() {
   );
 }
 
+function NewReleaseItems() {
+  const [albums] = useInvoke<any[]>("getNewReleases", []);
+  if (albums.length === 0) return <Node label="Загрузка…" />;
+  return (
+    <>
+      {albums.map((album) => (
+        <Node key={album.id} label={album.title} onClick={() => play("setAlbum", { id: album.id })} />
+      ))}
+    </>
+  );
+}
+
+function NewPlaylistItems() {
+  const [playlists] = useInvoke<any[]>("getNewPlaylists", []);
+  if (playlists.length === 0) return <Node label="Загрузка…" />;
+  return (
+    <>
+      {playlists.map((playlist) => (
+        <Node
+          key={`${playlist.uid}:${playlist.kind}`}
+          label={playlist.title}
+          onClick={() =>
+            play("setPlaylist", { uid: playlist.uid, kind: playlist.kind, title: playlist.title })
+          }
+        />
+      ))}
+    </>
+  );
+}
+
+type NonMusicSection = { title: string; items: { id: number; title: string }[] };
+
+// Подкасты и аудиокниги: разделы каталога, внутри — альбомы. Выпуски
+// подкаста и главы книги играют как треки альбома.
+function NonMusicItems({ kind }: { kind: "podcasts" | "books" }) {
+  const [catalog] = useInvoke<{ podcasts: NonMusicSection[]; books: NonMusicSection[] } | null>(
+    "getNonMusic",
+    null
+  );
+  if (catalog == null) return <Node label="Загрузка…" />;
+  const sections = catalog[kind];
+  if (sections.length === 0) return <Node label="Ничего не нашлось" />;
+  return (
+    <>
+      {sections.map((section) => (
+        <Parent key={section.title} label={section.title}>
+          {section.items.map((item) => (
+            <Node key={item.id} label={item.title} onClick={() => play("setAlbum", { id: item.id })} />
+          ))}
+        </Parent>
+      ))}
+    </>
+  );
+}
+
 // Выбор, что играть: кнопка ADD, клик по названию плейлиста, главное меню.
 export function SourceMenuItems() {
   return (
@@ -127,6 +182,20 @@ export function SourceMenuItems() {
       </Parent>
       <Parent label="Подборки">
         <LandingItems />
+      </Parent>
+      <Hr />
+      <Node label="Чарт" onClick={() => play("setChart")} />
+      <Parent label="Новые релизы">
+        <NewReleaseItems />
+      </Parent>
+      <Parent label="Новые плейлисты">
+        <NewPlaylistItems />
+      </Parent>
+      <Parent label="Подкасты">
+        <NonMusicItems kind="podcasts" />
+      </Parent>
+      <Parent label="Аудиокниги">
+        <NonMusicItems kind="books" />
       </Parent>
     </>
   );

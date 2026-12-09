@@ -72,6 +72,7 @@
       "package.json",
       "src/node/**/*",
       "res/icon.png",
+      "res/tray/**/*",
       "dist/**/*",
       "!dist/**/*.map",
       "!dist/.gitignore",

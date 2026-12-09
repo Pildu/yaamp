@@ -30,6 +30,8 @@ import {
   LOAD_SERIALIZED_STATE,
   LOAD_DEFAULT_SKIN,
   SET_SKIN_SMOOTHING,
+  SET_LYRICS_IN_MARQUEE,
+  SET_TRANSITION,
 } from "../actionTypes";
 import { DEFAULT_SKIN, VISUALIZER_ORDER } from "../constants";
 import { DisplaySerializedStateV1 } from "../serializedStates/v1Types";
@@ -55,6 +57,8 @@ export interface DisplayState {
   dummyVizData: DummyVizData | null;
   // Yaamp: сглаживать спрайты скина при увеличении (см. skinUpscale.ts).
   skinSmoothing: boolean;
+  lyricsInMarquee: boolean;
+  transition: "gapless" | "fade3" | "fade6";
 }
 
 const defaultSkinGenExColors = {
@@ -98,6 +102,8 @@ const defaultDisplayState = {
   visualizerStyle: 0, // Index into VISUALIZER_ORDER
   dummyVizData: null,
   skinSmoothing: true,
+  lyricsInMarquee: true,
+  transition: "gapless" as const,
   playlistScrollPosition: 0,
   skinGenLetterWidths: null, // TODO: Get the default value for this?
   skinGenExColors: defaultSkinGenExColors,
@@ -112,6 +118,10 @@ const display = (
   switch (action.type) {
     case SET_SKIN_SMOOTHING:
       return { ...state, skinSmoothing: action.enabled };
+    case SET_LYRICS_IN_MARQUEE:
+      return { ...state, lyricsInMarquee: action.enabled };
+    case SET_TRANSITION:
+      return { ...state, transition: action.mode };
     case LOAD_DEFAULT_SKIN: {
       const {
         skinImages,

@@ -123,6 +123,17 @@ const defaultWindowsState: WindowsState = {
       hotkey: "Alt+L",
       position: { x: 0, y: 0 },
     },
+    [WINDOWS.SKINS]: {
+      title: "Skins",
+      size: [6, 10],
+      open: false,
+      shade: false,
+      canResize: true,
+      canShade: false,
+      canDouble: false,
+      hotkey: "Alt+K",
+      position: { x: 0, y: 0 },
+    },
   },
   browserWindowSize: { width: 0, height: 0 },
   windowOrder: [
@@ -132,6 +143,7 @@ const defaultWindowsState: WindowsState = {
     WINDOWS.NOW_PLAYING,
     WINDOWS.HISTORY,
     WINDOWS.LYRICS,
+    WINDOWS.SKINS,
     WINDOWS.MAIN,
   ],
 };

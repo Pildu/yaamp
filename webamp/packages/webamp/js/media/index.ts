@@ -3,7 +3,7 @@ import { BANDS, MEDIA_STATUS } from "../constants";
 import { Band } from "../types";
 import Emitter from "../emitter";
 import StereoBalanceNode from "./StereoBalanceNode";
-import ElementSource from "./elementSource";
+import ElementSource, { TransitionMode } from "./elementSource";
 
 interface StereoBalanceNodeType extends AudioNode {
   constructor(context: AudioContext): StereoBalanceNodeType;
@@ -220,6 +220,15 @@ export default class Media {
   enableEq() {
     this._staticSource.disconnect();
     this._staticSource.connect(this._preamp);
+  }
+
+  // Yaamp: переход между треками, см. elementSource.ts.
+  setTransition(mode: TransitionMode) {
+    this._source.setTransition(mode);
+  }
+
+  setNextUrlProvider(provider: () => string | null) {
+    this._source.setNextUrlProvider(provider);
   }
 
   /* Listeners */

@@ -1,8 +1,8 @@
 import { Hr, Node } from "./ContextMenu";
-import SkinsContextMenu from "./SkinsContextMenu";
 import * as Actions from "../actionCreators";
 import * as Selectors from "../selectors";
-import { TIME_MODE } from "../constants";
+import { TIME_MODE, WINDOWS } from "../constants";
+import { toggleWindowAndSave } from "../yaampPersistence";
 import { useActionCreator, useTypedSelector } from "../hooks";
 const { ipcRenderer } = window.require('electron');
 
@@ -16,8 +16,12 @@ const OptionsContextMenu = () => {
   const timeMode = useTypedSelector(Selectors.getTimeMode);
   const repeat = useTypedSelector(Selectors.getRepeat);
   const shuffle = useTypedSelector(Selectors.getShuffle);
+  const catalogOpen = useTypedSelector((state) => Selectors.getWindowOpen(state)(WINDOWS.SKINS));
+  const toggleCatalog = useActionCreator(() => toggleWindowAndSave(WINDOWS.SKINS));
   return (
     <>
+      <Node label="Каталог скинов…" hotkey="Alt+K" onClick={toggleCatalog} checked={catalogOpen} />
+      <Hr />
       <Node
         label="Сбросить настройки"
         onClick={

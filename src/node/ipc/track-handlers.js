@@ -2,6 +2,7 @@
 // лайка. Лайки и дизлайки во время волны отправляются ей как отклик.
 
 const playbackState = require('../playback-state');
+const controls = require('../player-controls');
 
 function registerTrackHandlers({ client, handle, sendToRenderer, sources, playSource }) {
   const { accountData } = playbackState;
@@ -39,6 +40,7 @@ function registerTrackHandlers({ client, handle, sendToRenderer, sources, playSo
     if (like) ids.add(id); else ids.delete(id);
     sources.sendFeedback(like ? 'like' : 'unlike', id);
     sendToRenderer('likeChanged', { trackId: id, liked: like });
+    controls.likeChanged(id, like);
     sendToRenderer('showMessage', like ? 'Добавлено в «Мне нравится»' : 'Убрано из «Мне нравится»');
   };
 
@@ -48,6 +50,7 @@ function registerTrackHandlers({ client, handle, sendToRenderer, sources, playSo
     (await getLikedIds()).delete(id);
     sources.sendFeedback('dislike', id);
     sendToRenderer('likeChanged', { trackId: id, liked: false });
+    controls.likeChanged(id, false);
     sendToRenderer('showMessage', 'Больше не будем рекомендовать');
   };
 
@@ -126,6 +129,11 @@ function registerTrackHandlers({ client, handle, sendToRenderer, sources, playSo
   });
 
   // Кнопка лайка на главном окне и в меню: действуют на играющий трек.
+  controls.setLikeApi({
+    isLiked: async (trackId) => (await getLikedIds()).has(String(trackId)),
+    setLiked,
+  });
+
   handle('setLike', async () => setLiked(playbackState.nowPlaying, true));
   handle('setDislike', async () => dislike(playbackState.nowPlaying));
 }

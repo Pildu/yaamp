@@ -40,5 +40,13 @@
     "size": [4, 9],
     "visible": false,
     "resizeId": "lyrics-resize-target"
+  },
+  "skins": {
+    "settingsKey": "skinsWindow",
+    "x": 275,
+    "y": 12,
+    "size": [6, 10],
+    "visible": false,
+    "resizeId": "skin-catalog-resize-target"
   }
 }

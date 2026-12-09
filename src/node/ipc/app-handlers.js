@@ -11,6 +11,9 @@ const {
 } = require('../window-defaults');
 const { createApiServer, stopApiServer } = require('../api-server');
 const { play, trackinfo } = require('../touch-bar');
+const controls = require('../player-controls');
+const { setHotkeysEnabled } = require('../hotkeys');
+const { setTrayTitleEnabled } = require('../tray');
 
 function sendToRenderer(channel, ...args) {
   mainWindow.get()?.webContents.send(channel, ...args);
@@ -126,6 +129,37 @@ function registerAppHandlers() {
     }, 3000);
   });
 
+  ipcMain.handle('setGlobalHotkeys', async (event, data) => {
+    userData.settingsData.globalHotkeys = !!data.enabled;
+    userData.saveSettings();
+    setHotkeysEnabled(!!data.enabled);
+    return true;
+  });
+
+  ipcMain.handle('setTrayTitle', async (event, data) => {
+    setTrayTitleEnabled(!!data.enabled);
+    return true;
+  });
+
+  ipcMain.handle('setTransition', async (event, data) => {
+    const modes = ['gapless', 'fade3', 'fade6'];
+    userData.settingsData.transition = modes.includes(data.mode) ? data.mode : 'gapless';
+    userData.saveSettings();
+    return true;
+  });
+
+  ipcMain.handle('setEqAuto', async (event, data) => {
+    userData.settingsData.eqAuto = !!data.enabled;
+    userData.saveSettings();
+    return true;
+  });
+
+  ipcMain.handle('setLyricsInMarquee', async (event, data) => {
+    userData.settingsData.lyricsInMarquee = !!data.enabled;
+    userData.saveSettings();
+    return true;
+  });
+
   ipcMain.handle('setSkinSmoothing', async (event, data) => {
     userData.settingsData.skinSmoothing = !!data.enabled;
     userData.saveSettings();
@@ -232,11 +266,17 @@ function registerAppHandlers() {
   });
 
   ipcMain.handle('isPlay', async (event, data) => {
+    controls.update({ playing: !data });
     if (data) {
       play.icon = nativeImage.createFromDataURL('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABcAAAASCAYAAACw50UTAAAAAXNSR0IArs4c6QAAAQ9JREFUOE/FlbESwUAQhnfzLswo6YxOoTBDyzsoeQQlHaWSjoKhVJ4uoRGqoFFKR3dmw0oGiRM345rM3F2+/78/uxccToUEzcN2HBh0e4AEzxez2vDz2QL6oyFshOXDTcv+WcA9ukCuhRBwWG3+BG+3ut5J6o2a8onIuWmZYK1t2C0jnBO8VC7DZDxWFgnCI2NhONtWEfna+XMmUSKxnauIaINXKwVPL1jCQfh+tQ0vxefM2fk7KK/Fdh4FfQ9XcK4C/RqeSadeMv3UTaGZ04WjY3CHPj4oQenCObsnHXyv/Q9ULc1OX5La5XzRAmaI5zyZyEkABDTQhyMC8i8Eb/PIT+B9/n7j/q6ktfs0SgOutQw52vzOQLoAAAAASUVORK5CYII=');
     } else {
       play.icon = nativeImage.createFromDataURL('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABcAAAASCAYAAACw50UTAAAAAXNSR0IArs4c6QAAAPZJREFUOE9jXLv12H8GKoPr9+8zrJmzjIERZLiTlyXVjN+37TjD0nVrGe6duYkw/Nz56xRb8OH5BwaQq48dO8bw/PqjATC8t2cqii+KS7LhfHxyIJefO3+O4fy16wzPrj7E7nKQAb5+fmADI8LdGJCDDJ8csuE4g2VkGz4a5vBkSr/UcgNHDjUy1ETJRMjpHJ8cTpeDChxqAFgOfX79MSSHggwFFTjfP7ynhvng7A/OoS1Tlv4H2fbj+w+qGAwz5AXI5To6rv8ZGBgZGBkZEYYzMjIwwqoQEJuRkeH///9gGgRh4D8jAwMjiGBgYGBkQoiD1IC0AwDEdnVTCfcsTgAAAABJRU5ErkJggg==');
     }
+  });
+
+  // Название текущего трека для трея: не сбрасывается на паузе.
+  ipcMain.handle('currentTrackTitle', async (event, title) => {
+    controls.update({ title: title || '' });
   });
 
   ipcMain.handle('nowPlaying', async (event, data) => {

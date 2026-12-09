@@ -61,6 +61,10 @@ async function restoreSavedLayout() {
     const settingsRaw = await ipcRenderer.invoke('getSettings');
     const settings = JSON.parse(settingsRaw);
     webamp.store.dispatch({ type: 'SET_SKIN_SMOOTHING', enabled: settings.skinSmoothing !== false });
+    webamp.store.dispatch({ type: 'SET_LYRICS_IN_MARQUEE', enabled: settings.lyricsInMarquee !== false });
+    if (['gapless', 'fade3', 'fade6'].includes(settings.transition)) {
+      webamp.store.dispatch({ type: 'SET_TRANSITION', mode: settings.transition });
+    }
     applySavedWindows(webamp.store, settings.windows);
 
     await ipcRenderer.invoke('movingWindowStarted');
@@ -171,9 +175,15 @@ ipcRenderer.invoke('getSkin').then((rs: any) => {
   }
 });
 
-ipcRenderer.invoke('getEq').then((rs: any) => {
+ipcRenderer.invoke('getEq').then(async (rs: any) => {
   if (rs) {
-    webamp.setEqFromClient(rs);
+    await webamp.setEqFromClient(rs);
+  }
+  // AUTO включаем после сохранённого эквалайзера: иначе его загрузка
+  // выглядела бы как ручная правка и сразу выключила бы AUTO.
+  const settings = JSON.parse(await ipcRenderer.invoke('getSettings'));
+  if (settings.eqAuto) {
+    webamp.store.dispatch({ type: 'SET_EQ_AUTO', value: true });
   }
 });
 
@@ -241,6 +251,22 @@ function syncPlayButton() {
 webamp.store.subscribe(syncPlayButton);
 syncPlayButton();
 
+// Название текущего трека для трея и строки меню.
+let lastTrackTitle: string | null = null;
+function syncTrackTitle() {
+  const state = webamp.store.getState();
+  const id = state.playlist.currentTrack;
+  const track = id == null ? null : state.tracks[id];
+  const title = track
+    ? [track.artist, track.title].filter(Boolean).join(' — ') || track.defaultName || ''
+    : '';
+  if (title === lastTrackTitle) return;
+  lastTrackTitle = title;
+  ipcRenderer.invoke('currentTrackTitle', title);
+}
+webamp.store.subscribe(syncTrackTitle);
+syncTrackTitle();
+
 ipcRenderer.on("prevTrack", (event:any) => {
   webamp.previousTrack();
 });
@@ -251,4 +277,19 @@ ipcRenderer.on("nextTrack", (event:any) => {
 
 ipcRenderer.on("setVolume", (event:any, volume: number) => {
   window.webampSetVolume(volume);
+});
+
+// Глобальные клавиши громкости: шаг громкости и подпись в бегущей строке.
+let volumeMessageTimer: number | undefined;
+ipcRenderer.on("volumeStep", (event:any, delta: number) => {
+  const volume = Math.max(0, Math.min(100, webamp.store.getState().media.volume + delta));
+  window.webampSetVolume(volume);
+  const message = `Громкость: ${volume}%`;
+  webamp.store.dispatch({ type: 'SET_USER_MESSAGE', message });
+  window.clearTimeout(volumeMessageTimer);
+  volumeMessageTimer = window.setTimeout(() => {
+    if (webamp.store.getState().userInput.userMessage === message) {
+      webamp.store.dispatch({ type: 'UNSET_USER_MESSAGE' });
+    }
+  }, 1000);
 });

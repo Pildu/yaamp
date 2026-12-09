@@ -8,6 +8,11 @@ const DEFAULT_SETTINGS = {
   zoom: 1,
   // Сглаживание спрайтов скина при увеличении.
   skinSmoothing: true,
+  eqAuto: false,
+  lyricsInMarquee: true,
+  globalHotkeys: true,
+  transition: 'gapless',
+  trayTitle: false,
   api: { enabled: false, port: 8080 },
   wheelSeeds: ['user:onyourwave'],
 };

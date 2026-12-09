@@ -77,6 +77,9 @@ export function bindHotkeys(dispatch: Dispatch): () => void {
         case 76: // ALT+L
           dispatch(toggleWindowAndSave("lyrics"));
           break;
+        case 75: // ALT+K
+          dispatch(toggleWindowAndSave("skins"));
+          break;
       }
     } else {
       switch (e.keyCode) {

@@ -77,6 +77,12 @@ function createPlaySources({ client, accountData, userData, sendToRenderer, acco
       return { tracks, title: source.title || (artist && artist.name) || 'Исполнитель' };
     },
 
+    async chart() {
+      const { result } = await client.landing.getChart('russia');
+      const tracks = (result.chart.tracks || []).map((item) => item.track).filter(Boolean);
+      return { tracks, title: 'Чарт Яндекс Музыки' };
+    },
+
     async similar(source) {
       const { result } = await client.tracks.getSimilarTracks(source.trackId);
       const title = result.track ? `Похожие на «${result.track.title}»` : 'Похожие треки';

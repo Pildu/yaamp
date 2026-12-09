@@ -510,3 +510,17 @@
   top: 4px;
   left: 127px;
 }
+
+/* Yaamp: текст песни в бегущей строке */
+#webamp .yaamp-lyrics-marquee {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+}
+
+#webamp .yaamp-lyrics-row {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+}
