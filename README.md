@@ -8,10 +8,12 @@
 
 ## Скачать
 
-**[Последний релиз](https://github.com/Pildu/yaamp/releases/latest)**. Сейчас это [0.1.2](https://github.com/Pildu/yaamp/releases/tag/v0.1.2), в нём только сборки для macOS:
+**[Последний релиз](https://github.com/Pildu/yaamp/releases/latest)**. Сейчас это [0.1.2](https://github.com/Pildu/yaamp/releases/tag/v0.1.2).
 
-- Apple Silicon (M1 и новее): `Yaamp-0.1.2-arm64.pkg`
-- Intel: `Yaamp-0.1.2.pkg`
+- **macOS, Apple Silicon (M1 и новее):** `Yaamp-0.1.2-arm64.pkg`
+- **macOS, Intel:** `Yaamp-0.1.2.pkg`
+- **Windows:** `Yaamp-Web-Setup-0.1.2.exe`, сам скачает приложение во время установки
+- **Linux:** `yaamp_0.1.2_amd64.deb` для Ubuntu и Debian или `Yaamp-0.1.2.AppImage` для любого дистрибутива
 
 Приложение не подписано сертификатом Apple, поэтому при первом запуске macOS его заблокирует. Откройте его правой кнопкой мыши → «Открыть». Если не помогает, выполните в Терминале:
 
@@ -21,7 +23,7 @@ xattr -cr /Applications/Yaamp.app
 
 Если уже стоит оригинальный Yaamp, настройки и вход в аккаунт сохранятся. Дальше приложение само сообщает о новых версиях форка.
 
-Для Windows и Linux готовых сборок пока нет: используйте [оригинальный Yaamp](https://github.com/umnik1/yaamp/releases) или соберите из исходников (см. ниже).
+Сборки для Windows и Linux собраны на Mac и пока не проверялись на этих системах. Если что-то не работает, напишите в [Issues](https://github.com/Pildu/yaamp/issues).
 
 ## Что изменено в форке
 
