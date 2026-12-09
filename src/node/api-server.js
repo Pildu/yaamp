@@ -1,16 +1,22 @@
 const http = require('http');
 const url = require('url');
 
+const { t, language } = require('./i18n');
+
+// Текст для HTML страницы и строка для её скрипта.
+const h = (key) => t(key).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const js = (key) => JSON.stringify(t(key)).replace(/</g, '\\u003c');
+
 let apiServer = null;
 let mainWindow = null;
 
 function getHtmlInterface() {
   return `<!DOCTYPE html>
-<html lang="ru">
+<html lang="${language()}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yaamp - Управление плеером</title>
+    <title>${h('pageTitle')}</title>
     <style>
         * {
             margin: 0;
@@ -317,13 +323,13 @@ function getHtmlInterface() {
             <h1>YAAMP</h1>
             
             <div class="controls">
-                <button class="prev-btn" onclick="sendCommand('prev')" title="Предыдущий трек">
+                <button class="prev-btn" onclick="sendCommand('prev')" title="${h('previousTrack')}">
                     |&lt;&lt;
                 </button>
-                <button class="play-pause-btn" onclick="sendCommand('playpause')" title="Воспроизведение / Пауза">
+                <button class="play-pause-btn" onclick="sendCommand('playpause')" title="${h('pagePlayPause')}">
                     &gt;
                 </button>
-                <button class="next-btn" onclick="sendCommand('next')" title="Следующий трек">
+                <button class="next-btn" onclick="sendCommand('next')" title="${h('nextTrack')}">
                     &gt;&gt;|
                 </button>
             </div>
@@ -344,25 +350,25 @@ function getHtmlInterface() {
             </div>
             
             <div class="playlist-controls" style="margin-top: 12px; display: flex; gap: 4px; flex-wrap: wrap;">
-                <button class="playlist-btn" onclick="sendCommand('mywave')" title="Моя волна">
-                    Моя волна
+                <button class="playlist-btn" onclick="sendCommand('mywave')" title="${h('sourceMyWave')}">
+                    ${h('sourceMyWave')}
                 </button>
-                <button class="playlist-btn" onclick="sendCommand('myloved')" title="Любимые треки">
-                    Любимые
+                <button class="playlist-btn" onclick="sendCommand('myloved')" title="${h('pageLiked')}">
+                    ${h('pageLikedShort')}
                 </button>
             </div>
             
             <div class="search-section">
-                <label for="searchInput">Поиск:</label>
+                <label for="searchInput">${h('pageSearchLabel')}</label>
                 <div class="search-input-group">
                     <input 
                         type="text" 
                         id="searchInput" 
-                        placeholder="Введите запрос..." 
+                        placeholder="${h('pageSearchPlaceholder')}" 
                         onkeypress="if(event.key === 'Enter') searchTracks()"
                     />
-                    <button class="search-btn" onclick="searchTracks()" title="Поиск">
-                        Найти
+                    <button class="search-btn" onclick="searchTracks()" title="${h('pageSearch')}">
+                        ${h('pageFind')}
                     </button>
                 </div>
                 <div class="search-results" id="searchResults" style="display: none;"></div>
@@ -370,11 +376,11 @@ function getHtmlInterface() {
             
             <div class="status">
                 <div class="status-item">
-                    <span class="status-label">Статус:</span>
-                    <span class="status-value" id="apiStatus">Проверка...</span>
+                    <span class="status-label">${h('pageStatus')}</span>
+                    <span class="status-value" id="apiStatus">${h('pageChecking')}</span>
                 </div>
                 <div class="status-item">
-                    <span class="status-label">Действие:</span>
+                    <span class="status-label">${h('pageAction')}</span>
                     <span class="status-value" id="lastAction">-</span>
                 </div>
             </div>
@@ -405,13 +411,13 @@ function getHtmlInterface() {
                     document.getElementById('lastAction').textContent = data.message;
                     document.getElementById('lastAction').className = 'status-value success';
                 } else {
-                    showMessage(data.error || 'Ошибка выполнения команды', 'error');
-                    document.getElementById('lastAction').textContent = data.error || 'Ошибка';
+                    showMessage(data.error || ${js('pageCommandError')}, 'error');
+                    document.getElementById('lastAction').textContent = data.error || ${js('pageError')};
                     document.getElementById('lastAction').className = 'status-value error';
                 }
             } catch (error) {
-                showMessage('Ошибка подключения к API', 'error');
-                document.getElementById('lastAction').textContent = 'Ошибка подключения';
+                showMessage(${js('pageConnectionErrorApi')}, 'error');
+                document.getElementById('lastAction').textContent = ${js('pageConnectionError')};
                 document.getElementById('lastAction').className = 'status-value error';
             }
         }
@@ -433,12 +439,12 @@ function getHtmlInterface() {
             const resultsEl = document.getElementById('searchResults');
             
             if (!query) {
-                showMessage('Введите запрос для поиска', 'error');
+                showMessage(${js('pageEnterQuery')}, 'error');
                 return;
             }
             
             resultsEl.style.display = 'block';
-            resultsEl.innerHTML = '<div class="search-loading">Поиск...</div>';
+            resultsEl.innerHTML = '<div class="search-loading">' + ${js('pageSearching')} + '</div>';
             
             try {
                 const response = await fetch(baseUrl + '/search?query=' + encodeURIComponent(query));
@@ -447,7 +453,7 @@ function getHtmlInterface() {
                 if (data.success && data.results && data.results.length > 0) {
                     let html = '';
                     data.results.forEach((result) => {
-                        const typeLabel = result.type === 'artist' ? 'Артист' : 'Альбом';
+                        const typeLabel = result.type === 'artist' ? ${js('pageArtist')} : ${js('pageAlbum')};
                         const onClick = result.type === 'artist' 
                             ? 'playSearchResult(\\'artist\\', \\'' + result.id + '\\')'
                             : 'playSearchResult(\\'album\\', \\'' + result.id + '\\')';
@@ -457,11 +463,11 @@ function getHtmlInterface() {
                     });
                     resultsEl.innerHTML = html;
                 } else {
-                    resultsEl.innerHTML = '<div class="search-loading">Ничего не найдено</div>';
+                    resultsEl.innerHTML = '<div class="search-loading">' + ${js('pageNothingFound')} + '</div>';
                 }
             } catch (error) {
-                resultsEl.innerHTML = '<div class="search-loading" style="color: #FF0000;">Ошибка поиска</div>';
-                showMessage('Ошибка поиска', 'error');
+                resultsEl.innerHTML = '<div class="search-loading" style="color: #FF0000;">' + ${js('pageSearchError')} + '</div>';
+                showMessage(${js('pageSearchError')}, 'error');
             }
         }
         
@@ -472,17 +478,17 @@ function getHtmlInterface() {
                 const data = await response.json();
                 
                 if (data.success) {
-                    showMessage(data.message || (type === 'artist' ? 'Артист загружен' : 'Альбом загружен'), 'success');
-                    document.getElementById('lastAction').textContent = data.message || 'Загружено';
+                    showMessage(data.message || (type === 'artist' ? ${js('apiArtistLoaded')} : ${js('apiAlbumLoaded')}), 'success');
+                    document.getElementById('lastAction').textContent = data.message || ${js('pageLoaded')};
                     document.getElementById('lastAction').className = 'status-value success';
                 } else {
-                    showMessage(data.error || 'Ошибка загрузки', 'error');
-                    document.getElementById('lastAction').textContent = data.error || 'Ошибка';
+                    showMessage(data.error || ${js('pageLoadError')}, 'error');
+                    document.getElementById('lastAction').textContent = data.error || ${js('pageError')};
                     document.getElementById('lastAction').className = 'status-value error';
                 }
             } catch (error) {
-                showMessage('Ошибка подключения к API', 'error');
-                document.getElementById('lastAction').textContent = 'Ошибка подключения';
+                showMessage(${js('pageConnectionErrorApi')}, 'error');
+                document.getElementById('lastAction').textContent = ${js('pageConnectionError')};
                 document.getElementById('lastAction').className = 'status-value error';
             }
         }
@@ -499,14 +505,14 @@ function getHtmlInterface() {
                 const data = await response.json();
                 
                 if (data.success) {
-                    document.getElementById('apiStatus').textContent = 'Работает';
+                    document.getElementById('apiStatus').textContent = ${js('pageWorking')};
                     document.getElementById('apiStatus').className = 'status-value success';
                 } else {
-                    document.getElementById('apiStatus').textContent = 'Ошибка';
+                    document.getElementById('apiStatus').textContent = ${js('pageError')};
                     document.getElementById('apiStatus').className = 'status-value error';
                 }
             } catch (error) {
-                document.getElementById('apiStatus').textContent = 'Недоступен';
+                document.getElementById('apiStatus').textContent = ${js('pageUnavailable')};
                 document.getElementById('apiStatus').className = 'status-value error';
             }
         }
@@ -628,7 +634,7 @@ function createApiServer(port, window) {
       if (mainWindow && !mainWindow.isDestroyed()) {
         mainWindow.webContents.executeJavaScript('window.require("electron").ipcRenderer.invoke("setMywave")').catch(() => {});
         res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ success: true, message: 'Моя волна запущена' }));
+        res.end(JSON.stringify({ success: true, message: t('apiMyWaveStarted') }));
       } else {
         res.writeHead(500, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ success: false, error: 'Window not available' }));
@@ -637,7 +643,7 @@ function createApiServer(port, window) {
       if (mainWindow && !mainWindow.isDestroyed()) {
         mainWindow.webContents.executeJavaScript('window.require("electron").ipcRenderer.invoke("setMyloved")').catch(() => {});
         res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ success: true, message: 'Любимые треки загружены' }));
+        res.end(JSON.stringify({ success: true, message: t('apiLikedLoaded') }));
       } else {
         res.writeHead(500, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ success: false, error: 'Window not available' }));
@@ -676,7 +682,7 @@ function createApiServer(port, window) {
         mainWindow.webContents.executeJavaScript(`window.require("electron").ipcRenderer.invoke("setArtist", {id: "${artistId.replace(/"/g, '\\"')}"})`)
           .then((result) => {
             res.writeHead(200, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ success: true, message: 'Артист загружен' }));
+            res.end(JSON.stringify({ success: true, message: t('apiArtistLoaded') }));
           })
           .catch((error) => {
             console.error('Set artist error:', error);
@@ -698,7 +704,7 @@ function createApiServer(port, window) {
         mainWindow.webContents.executeJavaScript(`window.require("electron").ipcRenderer.invoke("setAlbum", {id: "${albumId.replace(/"/g, '\\"')}"})`)
           .then((result) => {
             res.writeHead(200, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ success: true, message: 'Альбом загружен' }));
+            res.end(JSON.stringify({ success: true, message: t('apiAlbumLoaded') }));
           })
           .catch((error) => {
             console.error('Set album error:', error);
@@ -725,7 +731,7 @@ function createApiServer(port, window) {
   apiServer.listen(port, '127.0.0.1', () => {
     console.log(`API server is running on http://127.0.0.1:${port}`);
     if (mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.webContents.send('showMessage', `API сервер запущен на порту ${port}`);
+      mainWindow.webContents.send('showMessage', t('apiStarted', { port }));
     }
   });
 
@@ -733,12 +739,12 @@ function createApiServer(port, window) {
     if (err.code === 'EADDRINUSE') {
       console.error(`Port ${port} is already in use. Please choose a different port.`);
       if (mainWindow && !mainWindow.isDestroyed()) {
-        mainWindow.webContents.send('showMessage', `Порт ${port} уже занят. Выберите другой порт.`);
+        mainWindow.webContents.send('showMessage', t('apiPortBusy', { port }));
       }
     } else {
       console.error('API server error:', err);
       if (mainWindow && !mainWindow.isDestroyed()) {
-        mainWindow.webContents.send('showMessage', `Ошибка API сервера: ${err.message}`);
+        mainWindow.webContents.send('showMessage', t('apiServerError', { message: err.message }));
       }
     }
   });

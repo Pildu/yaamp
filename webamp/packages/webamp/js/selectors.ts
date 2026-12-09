@@ -736,6 +736,10 @@ export function getLyricsInMarquee(state: AppState): boolean {
   return state.display.lyricsInMarquee;
 }
 
+export function getLanguageSetting(state: AppState) {
+  return state.display.languageSetting;
+}
+
 export function getTransition(state: AppState) {
   return state.display.transition;
 }

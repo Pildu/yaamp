@@ -231,7 +231,7 @@ exports.parseAni = parseAni;
 
 /***/ }),
 
-/***/ 4946:
+/***/ 9886:
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -245,630 +245,6 @@ __webpack_require__.d(__webpack_exports__, {
 var defineProperty = __webpack_require__(2601);
 // EXTERNAL MODULE: ../../node_modules/react/index.js
 var react = __webpack_require__(2784);
-;// CONCATENATED MODULE: ./presets/builtin.json
-const builtin_namespaceObject = JSON.parse('{"u":[{"name":"Classical","hz60":33,"hz170":33,"hz310":33,"hz600":33,"hz1000":33,"hz3000":33,"hz6000":20,"hz12000":20,"hz14000":20,"hz16000":16,"preamp":33},{"name":"Club","hz60":33,"hz170":33,"hz310":38,"hz600":42,"hz1000":42,"hz3000":42,"hz6000":38,"hz12000":33,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Dance","hz60":48,"hz170":44,"hz310":36,"hz600":32,"hz1000":32,"hz3000":22,"hz6000":20,"hz12000":20,"hz14000":32,"hz16000":32,"preamp":33},{"name":"Laptop speakers/headphones","hz60":40,"hz170":50,"hz310":41,"hz600":26,"hz1000":28,"hz3000":35,"hz6000":40,"hz12000":48,"hz14000":53,"hz16000":56,"preamp":33},{"name":"Large hall","hz60":49,"hz170":49,"hz310":42,"hz600":42,"hz1000":33,"hz3000":24,"hz6000":24,"hz12000":24,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Party","hz60":44,"hz170":44,"hz310":33,"hz600":33,"hz1000":33,"hz3000":33,"hz6000":33,"hz12000":33,"hz14000":44,"hz16000":44,"preamp":33},{"name":"Pop","hz60":29,"hz170":40,"hz310":44,"hz600":45,"hz1000":41,"hz3000":30,"hz6000":28,"hz12000":28,"hz14000":29,"hz16000":29,"preamp":33},{"name":"Reggae","hz60":33,"hz170":33,"hz310":31,"hz600":22,"hz1000":33,"hz3000":43,"hz6000":43,"hz12000":33,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Rock","hz60":45,"hz170":40,"hz310":23,"hz600":19,"hz1000":26,"hz3000":39,"hz6000":47,"hz12000":50,"hz14000":50,"hz16000":50,"preamp":33},{"name":"Soft","hz60":40,"hz170":35,"hz310":30,"hz600":28,"hz1000":30,"hz3000":39,"hz6000":46,"hz12000":48,"hz14000":50,"hz16000":52,"preamp":33},{"name":"Ska","hz60":28,"hz170":24,"hz310":25,"hz600":31,"hz1000":39,"hz3000":42,"hz6000":47,"hz12000":48,"hz14000":50,"hz16000":48,"preamp":33},{"name":"Full Bass","hz60":48,"hz170":48,"hz310":48,"hz600":42,"hz1000":35,"hz3000":25,"hz6000":18,"hz12000":15,"hz14000":14,"hz16000":14,"preamp":33},{"name":"Soft Rock","hz60":39,"hz170":39,"hz310":36,"hz600":31,"hz1000":25,"hz3000":23,"hz6000":26,"hz12000":31,"hz14000":37,"hz16000":47,"preamp":33},{"name":"Full Treble","hz60":16,"hz170":16,"hz310":16,"hz600":25,"hz1000":37,"hz3000":50,"hz6000":58,"hz12000":58,"hz14000":58,"hz16000":60,"preamp":33},{"name":"Full Bass & Treble","hz60":44,"hz170":42,"hz310":33,"hz600":20,"hz1000":24,"hz3000":35,"hz6000":46,"hz12000":50,"hz14000":52,"hz16000":52,"preamp":33},{"name":"Live","hz60":24,"hz170":33,"hz310":39,"hz600":41,"hz1000":42,"hz3000":42,"hz6000":39,"hz12000":37,"hz14000":37,"hz16000":36,"preamp":33},{"name":"Techno","hz60":45,"hz170":42,"hz310":33,"hz600":23,"hz1000":24,"hz3000":33,"hz6000":45,"hz12000":48,"hz14000":48,"hz16000":47,"preamp":33}]}');
-;// CONCATENATED MODULE: ./js/baseSkin.json
-const baseSkin_namespaceObject = JSON.parse('{"images":{"EQ_PREAMP_LINE":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAAABCAYAAADpXEERAAAAE0lEQVQoU2Pcdfruf4ZRMKRDAAD1lwNjTqcaUQAAAABJRU5ErkJggg==","EQ_GRAPH_LINE_COLORS":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAATCAYAAABRC2cZAAAAR0lEQVQYV2O4rCT9n+F9kOJ/hvfViv8ZHkzSQCE2afxneH/HEJm49Nr0PwOYWPLIAkp0PjL4z1B41uQ/Q9QGnf8MWrPEIAQANWYwvnlToNIAAAAASUVORK5CYII="},"colors":["rgb(0,0,0)","rgb(24,33,41)","rgb(239,49,16)","rgb(206,41,16)","rgb(214,90,0)","rgb(214,102,0)","rgb(214,115,0)","rgb(198,123,8)","rgb(222,165,24)","rgb(214,181,33)","rgb(189,222,41)","rgb(148,222,33)","rgb(41,206,16)","rgb(50,190,16)","rgb(57,181,16)","rgb(49,156,8)","rgb(41,148,0)","rgb(24,132,8)","rgb(255,255,255)","rgb(214,214,222)","rgb(181,189,189)","rgb(160,170,175)","rgb(148,156,165)","rgb(150,150,150)"],"playlistStyle":{"normal":"#00FF00","current":"#FFFFFF","normalbg":"#000000","selectedbg":"#0000FF","font":"Arial"}}');
-;// CONCATENATED MODULE: ./js/constants.ts
-
-const BANDS = [60, 170, 310, 600, 1000, 3000, 6000, 12000, 14000, 16000];
-const WINDOWS = {
-  MAIN: "main",
-  PLAYLIST: "playlist",
-  EQUALIZER: "equalizer",
-  MILKDROP: "milkdrop",
-  NOW_PLAYING: "nowplaying",
-  HISTORY: "history",
-  LYRICS: "lyrics",
-  SKINS: "skins"
-};
-const constants_LOAD_STYLE = {
-  BUFFER: "BUFFER",
-  PLAY: "PLAY",
-  NONE: "NONE"
-};
-
-// TODO: Make this an enum?
-const MEDIA_TAG_REQUEST_STATUS = {
-  INITIALIZED: "INITIALIZED",
-  FAILED: "FAILED",
-  COMPLETE: "COMPLETE",
-  NOT_REQUESTED: "NOT_REQUESTED"
-};
-const UTF8_ELLIPSIS = "\u2026";
-const CHARACTER_WIDTH = 5;
-const WINDOW_RESIZE_SEGMENT_WIDTH = 25;
-const WINDOW_RESIZE_SEGMENT_HEIGHT = 29;
-const WINDOW_HEIGHT = 116;
-const WINDOW_WIDTH = 275;
-const TRACK_HEIGHT = 13;
-const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-const DEFAULT_SKIN = baseSkin_namespaceObject;
-const VISUALIZERS = {
-  OSCILLOSCOPE: "OSCILLOSCOPE",
-  BAR: "BAR",
-  NONE: "NONE",
-  MILKDROP: "MILKDROP"
-};
-const VISUALIZER_ORDER = [VISUALIZERS.BAR, VISUALIZERS.OSCILLOSCOPE,
-// TODO: Verify the order
-VISUALIZERS.NONE];
-const TIME_MODE = {
-  ELAPSED: "ELAPSED",
-  REMAINING: "REMAINING"
-};
-
-// TODO: Convert to enum once we are fully Typescript
-const MEDIA_STATUS = {
-  PLAYING: "PLAYING",
-  STOPPED: "STOPPED",
-  PAUSED: "PAUSED"
-};
-;// CONCATENATED MODULE: ./js/utils.ts
-
-function imgFromUrl(url) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      resolve(img);
-    };
-    img.onerror = reject;
-    img.src = url;
-  });
-}
-const getTimeObj = time => {
-  if (time == null) {
-    // If we clean up `<MiniTime />` we don't need to do this any more.
-    return {
-      minutesFirstDigit: " ",
-      minutesSecondDigit: " ",
-      secondsFirstDigit: " ",
-      secondsSecondDigit: " "
-    };
-  }
-  const minutes = Math.floor(time / 60);
-  const seconds = time % 60;
-  const digits = time == null ? [" ", " ", " ", " "] : [String(Math.floor(minutes / 10)), String(Math.floor(minutes % 10)), String(Math.floor(seconds / 10)), String(Math.floor(seconds % 10))];
-  const [minutesFirstDigit, minutesSecondDigit, secondsFirstDigit, secondsSecondDigit] = digits;
-  return {
-    minutesFirstDigit,
-    minutesSecondDigit,
-    secondsFirstDigit,
-    secondsSecondDigit
-  };
-};
-const getTimeStr = (time, truncate = true) => {
-  if (time == null) {
-    return "";
-  }
-  const {
-    minutesFirstDigit,
-    minutesSecondDigit,
-    secondsFirstDigit,
-    secondsSecondDigit
-  } = getTimeObj(time);
-  return [truncate && minutesFirstDigit === "0" ? "" : minutesFirstDigit, minutesSecondDigit, ":", secondsFirstDigit, secondsSecondDigit].join("");
-};
-const parseViscolors = text => {
-  const entries = text.split("\n");
-  const regex = /^\s*(\d+)\s*,?\s*(\d+)\s*,?\s*(\d+)/;
-  const colors = [...DEFAULT_SKIN.colors];
-  entries.map(line => regex.exec(line)).filter(Boolean).map(matches => matches.slice(1, 4).join(",")).map((rgb, i) => {
-    colors[i] = `rgb(${rgb})`;
-  });
-  return colors;
-};
-const SECTION_REGEX = /^\s*\[(.+?)\]\s*$/;
-const PROPERTY_REGEX = /^\s*([^;][^=]*)\s*=\s*(.*)\s*$/;
-const parseIni = text => {
-  let section, match;
-  return text.split(/[\r\n]+/g).reduce((data, line) => {
-    if ((match = line.match(PROPERTY_REGEX)) && section != null) {
-      const key = match[1].trim().toLowerCase();
-      const value = match[2]
-      // Ignore anything after a second `=`
-      // TODO: What if this is inside quotes or escaped?
-      .replace(/\=.*$/g, "").trim()
-      // Strip quotes
-      // TODO: What about escaped quotes?
-      // TODO: What about unbalanced quotes?
-      .replace(/(^")|("$)|(^')|('$)/g, "");
-      data[section][key] = value;
-    } else if (match = line.match(SECTION_REGEX)) {
-      section = match[1].trim().toLowerCase();
-      data[section] = {};
-    }
-    return data;
-  }, {});
-};
-const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
-const sum = values => values.reduce((total, value) => total + value, 0);
-const base64FromDataArray = dataArray => {
-  return window.btoa(String.fromCharCode(...dataArray));
-};
-const base64FromArrayBuffer = arrayBuffer => {
-  return base64FromDataArray(new Uint8Array(arrayBuffer));
-};
-
-// https://stackoverflow.com/a/15832662/1263117
-function downloadURI(uri, name) {
-  const link = document.createElement("a");
-  link.download = name;
-  link.href = uri;
-  window.document.body.appendChild(link);
-  link.click();
-  window.document.body.removeChild(link);
-}
-const toPercent = (min, max, value) => (value - min) / (max - min);
-const percentToRange = (percent, min, max) => min + Math.round(percent * (max - min));
-const percentToIndex = (percent, length) => percentToRange(percent, 0, length - 1);
-const rebound = (oldMin, oldMax, newMin, newMax) => oldValue => percentToRange(toPercent(oldMin, oldMax, oldValue), newMin, newMax);
-const normalizeEqBand = rebound(1, 64, 0, 2400);
-const denormalizeEqBand = rebound(0, 2400, 1, 64);
-const normalizedToDb = value => {
-  return value / 2400 * 24 - 12;
-};
-const dbToNormalized = db => {
-  return Math.round((db + 12) / 24 * 2400);
-};
-
-// Merge a `source` object to a `target` recursively
-// TODO: The typing here is a bit of a disaster.
-function merge(target, source) {
-  const s = source;
-  const t = target;
-  // Iterate through `source` properties and if an `Object` set property to merge of `target` and `source` properties
-  for (const key of Object.keys(s)) {
-    if (s[key] instanceof Object) Object.assign(s[key], merge(t[key], s[key]));
-  }
-
-  // Join `target` and modified `source`
-  Object.assign(target || {}, source);
-  return target;
-}
-
-// Maps a value in a range (defined my min/max) to a value in an array (options).
-function segment(min, max, value, newValues) {
-  const ratio = toPercent(min, max, value);
-  /*
-  | 0 | 1 | 2 |
-  0   1   2   3
-  */
-  return newValues[percentToIndex(ratio, newValues.length)];
-}
-
-// https://bost.ocks.org/mike/shuffle/
-// Shuffle an array in O(n)
-function shuffle(array) {
-  const sorted = [...array];
-  let m = sorted.length;
-
-  // While there remain elements to shuffle…
-  while (m) {
-    // Pick a remaining element…
-    const i = Math.floor(Math.random() * m--);
-
-    // And swap it with the current element.
-    const val = sorted[m];
-    sorted[m] = sorted[i];
-    sorted[i] = val;
-  }
-  return sorted;
-}
-function sort(array, iteratee) {
-  return [...array].sort((a, b) => {
-    const aKey = iteratee(a);
-    const bKey = iteratee(b);
-    if (aKey < bKey) {
-      return -1;
-    } else if (aKey > bKey) {
-      return 1;
-    }
-    return 0;
-  });
-}
-function moveSelected(arr, isSelected, offset) {
-  const newArr = new Array(arr.length);
-  let next = 0;
-  for (let i = 0; i < newArr.length; i++) {
-    const from = i - offset;
-    // Is a value supposed to move here?
-    if (from >= 0 && from < arr.length && isSelected(from)) {
-      newArr[i] = arr[from];
-    } else {
-      while (next < arr.length && isSelected(next)) {
-        next++;
-      }
-      newArr[i] = arr[next];
-      next++;
-    }
-  }
-  return newArr;
-}
-function spliceIn(original, start, newValues) {
-  const newArr = [...original];
-  newArr.splice(start, 0, ...newValues);
-  return newArr;
-}
-function replaceAtIndex(arr, index, newValue) {
-  return [...arr.slice(0, index), newValue, ...arr.slice(index + 1)];
-}
-function debounce(func, delay) {
-  let timeout;
-  let callbackArgs = [];
-  return function (context, ...args) {
-    callbackArgs = args;
-    if (timeout != null) {
-      clearTimeout(timeout);
-    }
-    timeout = window.setTimeout(() => {
-      func.apply(context, callbackArgs);
-    }, delay);
-  };
-}
-
-// Trailing edge only throttle
-function throttle(func, delay) {
-  let timeout = null;
-  let callbackArgs = [];
-  return function (context, ...args) {
-    callbackArgs = args;
-    if (!timeout) {
-      timeout = window.setTimeout(() => {
-        func.apply(context, callbackArgs);
-        timeout = null;
-      }, delay);
-    }
-  };
-}
-let counter = 0;
-function uniqueId() {
-  return counter++;
-}
-function objectForEach(obj, cb) {
-  Object.keys(obj).forEach(key => cb(obj[key], key));
-}
-function objectMap(obj, cb) {
-  const modified = {};
-  Object.keys(obj).forEach(key => modified[key] = cb(obj[key], key));
-  return modified;
-}
-function objectFilter(obj, predicate) {
-  // TODO: Could return the original reference if no values change
-  return Object.keys(obj).reduce((newObj, key) => {
-    if (predicate(obj[key], key)) {
-      newObj[key] = obj[key];
-    }
-    return newObj;
-  }, {});
-}
-const calculateBoundingBox = windows => {
-  if (windows.length === 0) {
-    return null;
-  }
-  const windowSizes = windows.map(w => ({
-    left: w.x,
-    top: w.y,
-    bottom: w.y + w.height,
-    right: w.x + w.width
-  }));
-  return windowSizes.reduce((b, w) => ({
-    left: Math.min(b.left, w.left),
-    top: Math.min(b.top, w.top),
-    bottom: Math.max(b.bottom, w.bottom),
-    right: Math.max(b.right, w.right)
-  }));
-};
-function findLastIndex(arr, cb) {
-  for (let i = arr.length - 1; i >= 0; i--) {
-    if (cb(arr[i])) {
-      return i;
-    }
-  }
-  return -1;
-}
-function getWindowSize() {
-  // Aparently this is crazy across browsers.
-  return {
-    width: Math.max(document.body.scrollWidth, document.documentElement.scrollWidth, document.body.offsetWidth, document.documentElement.offsetWidth, document.body.clientWidth, document.documentElement.clientWidth),
-    height: Math.max(document.body.scrollHeight, document.documentElement.scrollHeight, document.body.offsetHeight, document.documentElement.offsetHeight, document.body.clientHeight, document.documentElement.clientHeight)
-  };
-}
-function getScreenSize() {
-  return {
-    width: window.screen.width,
-    height: window.screen.height
-  };
-}
-function weakMapMemoize(func) {
-  const cache = new WeakMap();
-  return value => {
-    if (!cache.has(value)) {
-      cache.set(value, func(value));
-    }
-    return cache.get(value);
-  };
-}
-;// CONCATENATED MODULE: ./js/actionTypes.ts
-const ADD_TRACK_FROM_URL = "ADD_TRACK_FROM_URL";
-const CLOSE_WINAMP = "CLOSE_WINAMP";
-const OPEN_WINAMP = "OPEN_WINAMP";
-const MINIMIZE_WINAMP = "MINIMIZE_WINAMP";
-const IS_PLAYING = "IS_PLAYING";
-const IS_STOPPED = "IS_STOPPED";
-const PAUSE = "PAUSE";
-const PLAY = "PLAY";
-const SEEK_TO_PERCENT_COMPLETE = "SEEK_TO_PERCENT_COMPLETE";
-const SET_BALANCE = "SET_BALANCE";
-const SET_BAND_VALUE = "SET_BAND_VALUE";
-const SET_FOCUS = "SET_FOCUS";
-const SET_BAND_FOCUS = "SET_BAND_FOCUS";
-const SET_FOCUSED_WINDOW = "SET_FOCUSED_WINDOW";
-const SET_MEDIA = "SET_MEDIA";
-const SET_SCRUB_POSITION = "SET_SCRUB_POSITION";
-const SET_SKIN_DATA = "SET_SKIN_DATA";
-const SET_VOLUME = "SET_VOLUME";
-const START_WORKING = "START_WORKING";
-const STEP_MARQUEE = "STEP_MARQUEE";
-const STOP = "STOP";
-const STOP_WORKING = "STOP_WORKING";
-const TOGGLE_DOUBLESIZE_MODE = "TOGGLE_DOUBLESIZE_MODE";
-const SET_EQ_AUTO = "SET_EQ_AUTO";
-const SET_EQ_ON = "SET_EQ_ON";
-const SET_EQ_OFF = "SET_EQ_OFF";
-const actionTypes_TOGGLE_LLAMA_MODE = "TOGGLE_LLAMA_MODE";
-const TOGGLE_REPEAT = "TOGGLE_REPEAT";
-const TOGGLE_SHUFFLE = "TOGGLE_SHUFFLE";
-const TOGGLE_TIME_MODE = "TOGGLE_TIME_MODE";
-const TOGGLE_VISUALIZER_STYLE = "TOGGLE_VISUALIZER_STYLE";
-const UNSET_FOCUS = "UNSET_FOCUS";
-const UPDATE_TIME_ELAPSED = "UPDATE_TIME_ELAPSED";
-const SET_USER_MESSAGE = "SET_USER_MESSAGE";
-const UNSET_USER_MESSAGE = "UNSET_USER_MESSAGE";
-const SET_PLAYLIST_SCROLL_POSITION = "SET_PLAYLIST_SCROLL_POSITION";
-const CLICKED_TRACK = "CLICKED_TRACK";
-const CTRL_CLICKED_TRACK = "CTRL_CLICKED_TRACK";
-const SHIFT_CLICKED_TRACK = "SHIFT_CLICKED_TRACK";
-const actionTypes_SELECT_ALL = "SELECT_ALL";
-const SELECT_ZERO = "SELECT_ZERO";
-const actionTypes_INVERT_SELECTION = "INVERT_SELECTION";
-const REMOVE_ALL_TRACKS = "REMOVE_ALL_TRACKS";
-const CROP_TRACKS = "CROP_TRACKS";
-const FILE_INFO = "FILE_INFO";
-const REMOVE_TRACKS = "REMOVE_TRACKS";
-const SET_AVAILABLE_SKINS = "SET_AVAILABLE_SKINS";
-const REVERSE_LIST = "REVERSE_LIST";
-const RANDOMIZE_LIST = "RANDOMIZE_LIST";
-const SET_TRACK_ORDER = "SET_TRACK_ORDER";
-const SET_PLAYLIST_SOURCE = "SET_PLAYLIST_SOURCE";
-const SHUFFLE_TRACK_ORDER = "SHUFFLE_TRACK_ORDER";
-const SET_SKIN_SMOOTHING = "SET_SKIN_SMOOTHING";
-const SET_LYRICS_IN_MARQUEE = "SET_LYRICS_IN_MARQUEE";
-const SET_TRANSITION = "SET_TRANSITION";
-const UNSHUFFLE_TRACK_ORDER = "UNSHUFFLE_TRACK_ORDER";
-const PLAY_TRACK = "PLAY_TRACK";
-const BUFFER_TRACK = "BUFFER_TRACK";
-const DRAG_SELECTED = "DRAG_SELECTED";
-const SET_MEDIA_TAGS = "SET_MEDIA_TAGS";
-const SET_MEDIA_DURATION = "SET_MEDIA_DURATION";
-const TOGGLE_WINDOW = "TOGGLE_WINDOW";
-const CLOSE_WINDOW = "CLOSE_WINDOW";
-const MEDIA_TAG_REQUEST_INITIALIZED = "MEDIA_TAG_REQUEST_INITIALIZED";
-const MEDIA_TAG_REQUEST_FAILED = "MEDIA_TAG_REQUEST_FAILED";
-const NETWORK_CONNECTED = "NETWORK_CONNECTED";
-const NETWORK_DISCONNECTED = "NETWORK_DISCONNECTED";
-const UPDATE_WINDOW_POSITIONS = "UPDATE_WINDOW_POSITIONS";
-const WINDOW_SIZE_CHANGED = "WINDOW_SIZE_CHANGED";
-const TOGGLE_WINDOW_SHADE_MODE = "TOGGLE_WINDOW_SHADE_MODE";
-const LOADED = "LOADED";
-const SET_Z_INDEX = "SET_Z_INDEX";
-const DISABLE_MARQUEE = "DISABLE_MARQUEE";
-const SET_DUMMY_VIZ_DATA = "SET_DUMMY_VIZ_DATA";
-const SET_WINDOW_VISIBILITY = "SET_WINDOW_VISIBILITY";
-const LOADING = "LOADING";
-const CLOSE_REQUESTED = "CLOSE_REQUESTED";
-const LOAD_SERIALIZED_STATE = "LOAD_SERIALIZED_STATE";
-const RESET_WINDOW_SIZES = "RESET_WINDOW_SIZES";
-const BROWSER_WINDOW_SIZE_CHANGED = "BROWSER_WINDOW_SIZE_CHANGED";
-const LOAD_DEFAULT_SKIN = "LOAD_DEFAULT_SKIN";
-const ENABLE_MILKDROP = "ENABLE_MILKDROP";
-const SET_MILKDROP_DESKTOP = "SET_MILKDROP_DESKTOP";
-const SET_VISUALIZER_STYLE = "SET_VISUALIZER_STYLE";
-const GOT_BUTTERCHURN_PRESETS = "GOT_BUTTERCHURN_PRESETS";
-const GOT_BUTTERCHURN = "GOT_BUTTERCHURN";
-const RESOLVE_PRESET_AT_INDEX = "RESOLVE_PRESET_AT_INDEX";
-const SELECT_PRESET_AT_INDEX = "SELECT_PRESET_AT_INDEX";
-const TOGGLE_PRESET_OVERLAY = "TOGGLE_PRESET_OVERLAY";
-const PRESET_REQUESTED = "PRESET_REQUESTED";
-const TOGGLE_RANDOMIZE_PRESETS = "TOGGLE_RANDOMIZE_PRESETS";
-const TOGGLE_PRESET_CYCLING = "TOGGLE_PRESET_CYCLING";
-const SCHEDULE_MILKDROP_MESSAGE = "SCHEDULE_MILKDROP_MESSAGE";
-const SET_MILKDROP_FULLSCREEN = "SET_MILKDROP_FULLSCREEN";
-const SET_MILKDROP_LOCK = "SET_MILKDROP_LOCK";
-;// CONCATENATED MODULE: ./js/eqAuto.ts
-
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { (0,defineProperty/* default */.Z)(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-// Yaamp: кнопка AUTO в эквалайзере. Для каждого трека берётся жанр альбома
-// из Яндекс Музыки и подбирается один из встроенных пресетов Winamp.
-//
-// - При включении AUTO запоминаются собственные настройки пользователя;
-//   для жанров без пресета (и при выключении AUTO) они возвращаются.
-// - Ползунки доезжают до новых значений плавно.
-// - Если пользователь сам двигает ползунок или выбирает пресет, AUTO
-//   выключается, а его настройки остаются.
-
-
-
-
-const {
-  ipcRenderer
-} = window.require("electron");
-const ANIMATION_MS = 300;
-const MESSAGE_MS = 1500;
-
-// Порядок важен: dubstep должен попасть в Techno раньше, чем dub в Reggae.
-const GENRE_PRESETS = [[/techno|trance|industrial|dnb|drumandbass|dubstep|electronic|edm|breakbeat/, "Techno"], [/house|club/, "Club"], [/dance|disco|eurodance/, "Dance"], [/postrock|indie|shoegaze/, "Soft Rock"], [/metal|rock|punk|grunge|alternative|hardcore/, "Rock"], [/rap|hiphop|trap|phonk|grime/, "Full Bass"], [/rnb|soul|funk/, "Full Bass & Treble"], [/jazz|blues|swing/, "Live"], [/classical|opera|baroque|symphon/, "Classical"], [/reggae|dub/, "Reggae"], [/^ska$/, "Ska"], [/soundtrack|films|tvseries|videogame|musical|animated/, "Large hall"], [/lounge|relax|ambient|newage|chill|meditation|folk|country|bard|shanson|romance|acoustic/, "Soft"], [/pop|estrada|kpop|jpop/, "Pop"]];
-const SLIDERS = ["preamp", ...BANDS];
-function presetNameForGenre(genre) {
-  if (!genre) return null;
-  const normalized = genre.toLowerCase().replace(/[^a-z]/g, "");
-  const match = GENRE_PRESETS.find(([pattern]) => pattern.test(normalized));
-  return match ? match[1] : null;
-}
-function presetSliders(name) {
-  const preset = builtin_namespaceObject.u.find(p => p.name === name);
-  if (!preset) return null;
-  const sliders = {
-    preamp: normalizeEqBand(Number(preset.preamp))
-  };
-  for (const band of BANDS) {
-    sliders[band] = normalizeEqBand(Number(preset[`hz${band}`]));
-  }
-  return sliders;
-}
-function genreOfTrack(track) {
-  if (!track) return null;
-  const album = Array.isArray(track.albums) ? track.albums[0] : null;
-  return album && album.genre || track.genre || null;
-}
-function startEqAuto(store) {
-  let applying = false;
-  let offByUser = false;
-  let manual = null;
-  let animation = null;
-  let messageTimer = null;
-  let currentTrack = null;
-  let lastAuto = store.getState().equalizer.auto;
-  let lastSliders = store.getState().equalizer.sliders;
-  const setSliders = values => {
-    applying = true;
-    try {
-      for (const slider of SLIDERS) {
-        const value = values[slider];
-        if (value != null && store.getState().equalizer.sliders[slider] !== value) {
-          store.dispatch({
-            type: SET_BAND_VALUE,
-            band: slider,
-            value
-          });
-        }
-      }
-    } finally {
-      applying = false;
-      lastSliders = store.getState().equalizer.sliders;
-    }
-  };
-  const cancelAnimation = () => {
-    if (animation != null) {
-      cancelAnimationFrame(animation);
-      animation = null;
-    }
-  };
-  const animateTo = target => {
-    cancelAnimation();
-    // Свёрнутое окно не получает кадров анимации: ставим значения сразу.
-    if (document.visibilityState === "hidden") {
-      setSliders(target);
-      return;
-    }
-    const from = _objectSpread({}, store.getState().equalizer.sliders);
-    const start = performance.now();
-    const step = now => {
-      const t = Math.min(1, (now - start) / ANIMATION_MS);
-      const eased = 1 - Math.pow(1 - t, 3);
-      const values = {};
-      for (const slider of SLIDERS) {
-        values[slider] = Math.round(from[slider] + (target[slider] - from[slider]) * eased);
-      }
-      setSliders(values);
-      animation = t < 1 ? requestAnimationFrame(step) : null;
-    };
-    animation = requestAnimationFrame(step);
-  };
-  const showMessage = message => {
-    store.dispatch({
-      type: SET_USER_MESSAGE,
-      message
-    });
-    if (messageTimer != null) window.clearTimeout(messageTimer);
-    messageTimer = window.setTimeout(() => {
-      messageTimer = null;
-      if (store.getState().userInput.userMessage === message) {
-        store.dispatch({
-          type: UNSET_USER_MESSAGE
-        });
-      }
-    }, MESSAGE_MS);
-  };
-  let lastPreset = null;
-  const applyForTrack = track => {
-    if (!store.getState().equalizer.auto || manual == null) return;
-    const name = presetNameForGenre(genreOfTrack(track));
-    const target = name && presetSliders(name) || manual;
-    if (!store.getState().equalizer.on) {
-      store.dispatch({
-        type: SET_EQ_ON
-      });
-    }
-    animateTo(target);
-    if (name && name !== lastPreset) {
-      showMessage(`EQ: ${name}`);
-    }
-    lastPreset = name;
-  };
-  ipcRenderer.on("trackMetadata", (_event, track) => {
-    currentTrack = track;
-    applyForTrack(track);
-  });
-  store.subscribe(() => {
-    const state = store.getState();
-    const {
-      auto,
-      sliders
-    } = state.equalizer;
-
-    // Пользователь сам поменял ползунки или выбрал пресет.
-    if (sliders !== lastSliders) {
-      lastSliders = sliders;
-      if (!applying && auto) {
-        cancelAnimation();
-        offByUser = true;
-        store.dispatch({
-          type: SET_EQ_AUTO,
-          value: false
-        });
-        return;
-      }
-    }
-    if (auto === lastAuto) return;
-    lastAuto = auto;
-    ipcRenderer.invoke("setEqAuto", {
-      enabled: auto
-    }).catch(() => {});
-    if (auto) {
-      manual = _objectSpread({}, sliders);
-      lastPreset = null;
-      if (currentTrack) {
-        applyForTrack(currentTrack);
-      } else {
-        ipcRenderer.invoke("getCurrentTrackMetadata").then(track => {
-          currentTrack = currentTrack || track;
-          applyForTrack(currentTrack);
-        }).catch(() => {});
-      }
-    } else {
-      if (!offByUser && manual) {
-        animateTo(manual);
-      }
-      offByUser = false;
-      manual = null;
-      lastPreset = null;
-    }
-  });
-}
-// EXTERNAL MODULE: ../../node_modules/react-dom/index.js
-var react_dom = __webpack_require__(8316);
 ;// CONCATENATED MODULE: ../../node_modules/react-redux/es/components/Context.js
 
 var Context_ReactReduxContext = /*#__PURE__*/react.createContext(null);
@@ -1975,6 +1351,8 @@ var useSelector = /*#__PURE__*/createSelectorHook();
 
 
 
+// EXTERNAL MODULE: ../../node_modules/react-dom/index.js
+var react_dom = __webpack_require__(8316);
 ;// CONCATENATED MODULE: ../../node_modules/react-redux/es/utils/reactBatchedUpdates.js
 /* eslint-disable import/no-unresolved */
 
@@ -1986,6 +1364,1161 @@ var useSelector = /*#__PURE__*/createSelectorHook();
 
 setBatch(react_dom.unstable_batchedUpdates);
 
+;// CONCATENATED MODULE: ./js/baseSkin.json
+const baseSkin_namespaceObject = JSON.parse('{"images":{"EQ_PREAMP_LINE":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHEAAAABCAYAAADpXEERAAAAE0lEQVQoU2Pcdfruf4ZRMKRDAAD1lwNjTqcaUQAAAABJRU5ErkJggg==","EQ_GRAPH_LINE_COLORS":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAATCAYAAABRC2cZAAAAR0lEQVQYV2O4rCT9n+F9kOJ/hvfViv8ZHkzSQCE2afxneH/HEJm49Nr0PwOYWPLIAkp0PjL4z1B41uQ/Q9QGnf8MWrPEIAQANWYwvnlToNIAAAAASUVORK5CYII="},"colors":["rgb(0,0,0)","rgb(24,33,41)","rgb(239,49,16)","rgb(206,41,16)","rgb(214,90,0)","rgb(214,102,0)","rgb(214,115,0)","rgb(198,123,8)","rgb(222,165,24)","rgb(214,181,33)","rgb(189,222,41)","rgb(148,222,33)","rgb(41,206,16)","rgb(50,190,16)","rgb(57,181,16)","rgb(49,156,8)","rgb(41,148,0)","rgb(24,132,8)","rgb(255,255,255)","rgb(214,214,222)","rgb(181,189,189)","rgb(160,170,175)","rgb(148,156,165)","rgb(150,150,150)"],"playlistStyle":{"normal":"#00FF00","current":"#FFFFFF","normalbg":"#000000","selectedbg":"#0000FF","font":"Arial"}}');
+;// CONCATENATED MODULE: ./js/constants.ts
+
+const BANDS = [60, 170, 310, 600, 1000, 3000, 6000, 12000, 14000, 16000];
+const WINDOWS = {
+  MAIN: "main",
+  PLAYLIST: "playlist",
+  EQUALIZER: "equalizer",
+  MILKDROP: "milkdrop",
+  NOW_PLAYING: "nowplaying",
+  HISTORY: "history",
+  LYRICS: "lyrics",
+  SKINS: "skins"
+};
+const constants_LOAD_STYLE = {
+  BUFFER: "BUFFER",
+  PLAY: "PLAY",
+  NONE: "NONE"
+};
+
+// TODO: Make this an enum?
+const MEDIA_TAG_REQUEST_STATUS = {
+  INITIALIZED: "INITIALIZED",
+  FAILED: "FAILED",
+  COMPLETE: "COMPLETE",
+  NOT_REQUESTED: "NOT_REQUESTED"
+};
+const UTF8_ELLIPSIS = "\u2026";
+const CHARACTER_WIDTH = 5;
+const WINDOW_RESIZE_SEGMENT_WIDTH = 25;
+const WINDOW_RESIZE_SEGMENT_HEIGHT = 29;
+const WINDOW_HEIGHT = 116;
+const WINDOW_WIDTH = 275;
+const TRACK_HEIGHT = 13;
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const DEFAULT_SKIN = baseSkin_namespaceObject;
+const VISUALIZERS = {
+  OSCILLOSCOPE: "OSCILLOSCOPE",
+  BAR: "BAR",
+  NONE: "NONE",
+  MILKDROP: "MILKDROP"
+};
+const VISUALIZER_ORDER = [VISUALIZERS.BAR, VISUALIZERS.OSCILLOSCOPE,
+// TODO: Verify the order
+VISUALIZERS.NONE];
+const TIME_MODE = {
+  ELAPSED: "ELAPSED",
+  REMAINING: "REMAINING"
+};
+
+// TODO: Convert to enum once we are fully Typescript
+const MEDIA_STATUS = {
+  PLAYING: "PLAYING",
+  STOPPED: "STOPPED",
+  PAUSED: "PAUSED"
+};
+;// CONCATENATED MODULE: ./js/utils.ts
+
+function imgFromUrl(url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      resolve(img);
+    };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+const getTimeObj = time => {
+  if (time == null) {
+    // If we clean up `<MiniTime />` we don't need to do this any more.
+    return {
+      minutesFirstDigit: " ",
+      minutesSecondDigit: " ",
+      secondsFirstDigit: " ",
+      secondsSecondDigit: " "
+    };
+  }
+  const minutes = Math.floor(time / 60);
+  const seconds = time % 60;
+  const digits = time == null ? [" ", " ", " ", " "] : [String(Math.floor(minutes / 10)), String(Math.floor(minutes % 10)), String(Math.floor(seconds / 10)), String(Math.floor(seconds % 10))];
+  const [minutesFirstDigit, minutesSecondDigit, secondsFirstDigit, secondsSecondDigit] = digits;
+  return {
+    minutesFirstDigit,
+    minutesSecondDigit,
+    secondsFirstDigit,
+    secondsSecondDigit
+  };
+};
+const getTimeStr = (time, truncate = true) => {
+  if (time == null) {
+    return "";
+  }
+  const {
+    minutesFirstDigit,
+    minutesSecondDigit,
+    secondsFirstDigit,
+    secondsSecondDigit
+  } = getTimeObj(time);
+  return [truncate && minutesFirstDigit === "0" ? "" : minutesFirstDigit, minutesSecondDigit, ":", secondsFirstDigit, secondsSecondDigit].join("");
+};
+const parseViscolors = text => {
+  const entries = text.split("\n");
+  const regex = /^\s*(\d+)\s*,?\s*(\d+)\s*,?\s*(\d+)/;
+  const colors = [...DEFAULT_SKIN.colors];
+  entries.map(line => regex.exec(line)).filter(Boolean).map(matches => matches.slice(1, 4).join(",")).map((rgb, i) => {
+    colors[i] = `rgb(${rgb})`;
+  });
+  return colors;
+};
+const SECTION_REGEX = /^\s*\[(.+?)\]\s*$/;
+const PROPERTY_REGEX = /^\s*([^;][^=]*)\s*=\s*(.*)\s*$/;
+const parseIni = text => {
+  let section, match;
+  return text.split(/[\r\n]+/g).reduce((data, line) => {
+    if ((match = line.match(PROPERTY_REGEX)) && section != null) {
+      const key = match[1].trim().toLowerCase();
+      const value = match[2]
+      // Ignore anything after a second `=`
+      // TODO: What if this is inside quotes or escaped?
+      .replace(/\=.*$/g, "").trim()
+      // Strip quotes
+      // TODO: What about escaped quotes?
+      // TODO: What about unbalanced quotes?
+      .replace(/(^")|("$)|(^')|('$)/g, "");
+      data[section][key] = value;
+    } else if (match = line.match(SECTION_REGEX)) {
+      section = match[1].trim().toLowerCase();
+      data[section] = {};
+    }
+    return data;
+  }, {});
+};
+const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+const sum = values => values.reduce((total, value) => total + value, 0);
+const base64FromDataArray = dataArray => {
+  return window.btoa(String.fromCharCode(...dataArray));
+};
+const base64FromArrayBuffer = arrayBuffer => {
+  return base64FromDataArray(new Uint8Array(arrayBuffer));
+};
+
+// https://stackoverflow.com/a/15832662/1263117
+function downloadURI(uri, name) {
+  const link = document.createElement("a");
+  link.download = name;
+  link.href = uri;
+  window.document.body.appendChild(link);
+  link.click();
+  window.document.body.removeChild(link);
+}
+const toPercent = (min, max, value) => (value - min) / (max - min);
+const percentToRange = (percent, min, max) => min + Math.round(percent * (max - min));
+const percentToIndex = (percent, length) => percentToRange(percent, 0, length - 1);
+const rebound = (oldMin, oldMax, newMin, newMax) => oldValue => percentToRange(toPercent(oldMin, oldMax, oldValue), newMin, newMax);
+const normalizeEqBand = rebound(1, 64, 0, 2400);
+const denormalizeEqBand = rebound(0, 2400, 1, 64);
+const normalizedToDb = value => {
+  return value / 2400 * 24 - 12;
+};
+const dbToNormalized = db => {
+  return Math.round((db + 12) / 24 * 2400);
+};
+
+// Merge a `source` object to a `target` recursively
+// TODO: The typing here is a bit of a disaster.
+function merge(target, source) {
+  const s = source;
+  const t = target;
+  // Iterate through `source` properties and if an `Object` set property to merge of `target` and `source` properties
+  for (const key of Object.keys(s)) {
+    if (s[key] instanceof Object) Object.assign(s[key], merge(t[key], s[key]));
+  }
+
+  // Join `target` and modified `source`
+  Object.assign(target || {}, source);
+  return target;
+}
+
+// Maps a value in a range (defined my min/max) to a value in an array (options).
+function segment(min, max, value, newValues) {
+  const ratio = toPercent(min, max, value);
+  /*
+  | 0 | 1 | 2 |
+  0   1   2   3
+  */
+  return newValues[percentToIndex(ratio, newValues.length)];
+}
+
+// https://bost.ocks.org/mike/shuffle/
+// Shuffle an array in O(n)
+function shuffle(array) {
+  const sorted = [...array];
+  let m = sorted.length;
+
+  // While there remain elements to shuffle…
+  while (m) {
+    // Pick a remaining element…
+    const i = Math.floor(Math.random() * m--);
+
+    // And swap it with the current element.
+    const val = sorted[m];
+    sorted[m] = sorted[i];
+    sorted[i] = val;
+  }
+  return sorted;
+}
+function sort(array, iteratee) {
+  return [...array].sort((a, b) => {
+    const aKey = iteratee(a);
+    const bKey = iteratee(b);
+    if (aKey < bKey) {
+      return -1;
+    } else if (aKey > bKey) {
+      return 1;
+    }
+    return 0;
+  });
+}
+function moveSelected(arr, isSelected, offset) {
+  const newArr = new Array(arr.length);
+  let next = 0;
+  for (let i = 0; i < newArr.length; i++) {
+    const from = i - offset;
+    // Is a value supposed to move here?
+    if (from >= 0 && from < arr.length && isSelected(from)) {
+      newArr[i] = arr[from];
+    } else {
+      while (next < arr.length && isSelected(next)) {
+        next++;
+      }
+      newArr[i] = arr[next];
+      next++;
+    }
+  }
+  return newArr;
+}
+function spliceIn(original, start, newValues) {
+  const newArr = [...original];
+  newArr.splice(start, 0, ...newValues);
+  return newArr;
+}
+function replaceAtIndex(arr, index, newValue) {
+  return [...arr.slice(0, index), newValue, ...arr.slice(index + 1)];
+}
+function debounce(func, delay) {
+  let timeout;
+  let callbackArgs = [];
+  return function (context, ...args) {
+    callbackArgs = args;
+    if (timeout != null) {
+      clearTimeout(timeout);
+    }
+    timeout = window.setTimeout(() => {
+      func.apply(context, callbackArgs);
+    }, delay);
+  };
+}
+
+// Trailing edge only throttle
+function throttle(func, delay) {
+  let timeout = null;
+  let callbackArgs = [];
+  return function (context, ...args) {
+    callbackArgs = args;
+    if (!timeout) {
+      timeout = window.setTimeout(() => {
+        func.apply(context, callbackArgs);
+        timeout = null;
+      }, delay);
+    }
+  };
+}
+let counter = 0;
+function uniqueId() {
+  return counter++;
+}
+function objectForEach(obj, cb) {
+  Object.keys(obj).forEach(key => cb(obj[key], key));
+}
+function objectMap(obj, cb) {
+  const modified = {};
+  Object.keys(obj).forEach(key => modified[key] = cb(obj[key], key));
+  return modified;
+}
+function objectFilter(obj, predicate) {
+  // TODO: Could return the original reference if no values change
+  return Object.keys(obj).reduce((newObj, key) => {
+    if (predicate(obj[key], key)) {
+      newObj[key] = obj[key];
+    }
+    return newObj;
+  }, {});
+}
+const calculateBoundingBox = windows => {
+  if (windows.length === 0) {
+    return null;
+  }
+  const windowSizes = windows.map(w => ({
+    left: w.x,
+    top: w.y,
+    bottom: w.y + w.height,
+    right: w.x + w.width
+  }));
+  return windowSizes.reduce((b, w) => ({
+    left: Math.min(b.left, w.left),
+    top: Math.min(b.top, w.top),
+    bottom: Math.max(b.bottom, w.bottom),
+    right: Math.max(b.right, w.right)
+  }));
+};
+function findLastIndex(arr, cb) {
+  for (let i = arr.length - 1; i >= 0; i--) {
+    if (cb(arr[i])) {
+      return i;
+    }
+  }
+  return -1;
+}
+function getWindowSize() {
+  // Aparently this is crazy across browsers.
+  return {
+    width: Math.max(document.body.scrollWidth, document.documentElement.scrollWidth, document.body.offsetWidth, document.documentElement.offsetWidth, document.body.clientWidth, document.documentElement.clientWidth),
+    height: Math.max(document.body.scrollHeight, document.documentElement.scrollHeight, document.body.offsetHeight, document.documentElement.offsetHeight, document.body.clientHeight, document.documentElement.clientHeight)
+  };
+}
+function getScreenSize() {
+  return {
+    width: window.screen.width,
+    height: window.screen.height
+  };
+}
+function weakMapMemoize(func) {
+  const cache = new WeakMap();
+  return value => {
+    if (!cache.has(value)) {
+      cache.set(value, func(value));
+    }
+    return cache.get(value);
+  };
+}
+;// CONCATENATED MODULE: ./js/hooks.ts
+
+
+
+function useUnmountedRef() {
+  const unmountedRef = (0,react.useRef)(false);
+  (0,react.useEffect)(() => {
+    return () => {
+      unmountedRef.current = true;
+    };
+  }, []);
+  return unmountedRef;
+}
+function usePromiseValueOrNull(propValue) {
+  const [value, setValue] = (0,react.useState)(null);
+  (0,react.useEffect)(() => {
+    let disposed = false;
+    propValue.then(resolvedValue => {
+      if (disposed) {
+        return;
+      }
+      setValue(resolvedValue);
+    });
+    return () => {
+      disposed = true;
+    };
+  }, [propValue]);
+  return value;
+}
+function useScreenSize() {
+  const [size] = (0,react.useState)(getScreenSize());
+  // TODO: We could subscribe to screen size changes.
+  return size;
+}
+function useWindowSize() {
+  const [size, setSize] = (0,react.useState)(getWindowSize());
+  const handler = (0,react.useCallback)(throttle(() => {
+    setSize(getWindowSize());
+  }, 100), []);
+  (0,react.useEffect)(() => {
+    window.addEventListener("resize", handler);
+    return () => {
+      window.removeEventListener("resize", handler);
+    };
+  }, [handler]);
+  return size;
+}
+const cursorPositionRef = {
+  current: {
+    pageX: 0,
+    pageY: 0
+  }
+};
+window.document.addEventListener("mousemove", ({
+  pageX,
+  pageY
+}) => {
+  cursorPositionRef.current = {
+    pageX,
+    pageY
+  };
+});
+
+// We use a single global event listener because there is no way to get the
+// mouse position aside from an event. Ideally we could create/clean up the
+// event listener in the hook, but in the case where we want to check the cursor
+// position on mount, that we wouldn't have had time to capture an event.
+function useCursorPositionRef() {
+  return cursorPositionRef;
+}
+
+// CSS hover state is not respected if the cursor is already over the node when
+// it is added to the DOM. This hook allows your component to know its hover
+// state on mount without waiting for the mouse to move.
+// https://stackoverflow.com/a/13259049/1263117
+function useIsHovered() {
+  const cursorRef = useCursorPositionRef();
+  const [hover, setHover] = useState(false);
+  const [node, setNode] = useState(null);
+  useLayoutEffect(() => {
+    if (node == null) {
+      setHover(false);
+      return;
+    }
+    const domRect = node.getBoundingClientRect();
+    const {
+      pageX,
+      pageY
+    } = cursorRef.current;
+    setHover(pageX >= domRect.left && pageX <= domRect.right && pageY >= domRect.top && pageY <= domRect.bottom);
+    const enter = () => setHover(true);
+    const leave = () => setHover(false);
+    node.addEventListener("mouseenter", enter);
+    node.addEventListener("mouseleave", leave);
+    return () => {
+      node.removeEventListener("mouseenter", enter);
+      node.removeEventListener("mouseleave", leave);
+    };
+  }, [node, cursorRef]);
+  return {
+    ref: setNode,
+    hover
+  };
+}
+function useOnClickAway(ref, callback) {
+  useEffect(() => {
+    if (ref == null || callback == null) {
+      return;
+    }
+    const handleClickOut = ee => {
+      const clickOutTarget = ee.target;
+      if (!(clickOutTarget instanceof Element)) {
+        // TypeScript doesn't realize this will always be true
+        return;
+      }
+      if (ref.contains(clickOutTarget)) {
+        return;
+      }
+      // If the click is _not_ inside the menu.
+      callback();
+      window.document.removeEventListener("click", handleClickOut, {
+        capture: true
+      });
+    };
+    window.document.addEventListener("click", handleClickOut, {
+      capture: true
+    });
+    return () => {
+      window.document.removeEventListener("click", handleClickOut, {
+        capture: true
+      });
+    };
+  }, [ref, callback]);
+}
+
+// TODO: Return useSelector directly and apply the type without wrapping
+function useTypedSelector(selector) {
+  return useSelector(selector);
+}
+function useActionCreator(actionCreator) {
+  const dispatch = useDispatch();
+  return (0,react.useCallback)((...args) => dispatch(actionCreator(...args)), [dispatch, actionCreator]);
+}
+function useTypedDispatch() {
+  return useDispatch();
+}
+;// CONCATENATED MODULE: ./js/i18n.ts
+// Yaamp: строки интерфейса на русском и английском.
+// Компоненты берут строки через useT(), остальной код — через t().
+
+
+const ru = {
+  // Общее
+  loading: "Загрузка…",
+  nothingFound: "Ничего не нашлось",
+  retry: "Повторить",
+  play: "Играть",
+  pause: "Пауза",
+  stop: "Стоп",
+  like: "Лайк",
+  dislike: "Дизлайк",
+  myWave: "Моя волна",
+  liked: "Мне нравится",
+  unlike: "Убрать из «Мне нравится»",
+  dontRecommend: "Не рекомендовать",
+  search: "Поиск",
+  clear: "Очистить",
+  // Что играть
+  myPlaylists: "Мои плейлисты",
+  albums: "Альбомы",
+  artists: "Исполнители",
+  stations: "Станции",
+  collections: "Подборки",
+  chart: "Чарт",
+  newReleases: "Новые релизы",
+  newPlaylists: "Новые плейлисты",
+  podcasts: "Подкасты",
+  audiobooks: "Аудиокниги",
+  searchPlaceholder: "Исполнитель или альбом",
+  wheel: "Колесо",
+  resetWheel: "Сбросить колесо",
+  playlistRecommendations: "Рекомендации по плейлисту",
+  trackOrder: "Порядок треков",
+  orderByTitle: "По названию",
+  orderReverse: "В обратном порядке",
+  orderShuffle: "Перемешать",
+  removeSelected: "Убрать выбранные",
+  keepSelected: "Оставить только выбранные",
+  clearPlaylist: "Очистить плейлист",
+  // Главное меню
+  searchMenu: "Поиск...",
+  nowPlaying: "Сейчас играет...",
+  lyricsInMarquee: "Текст в бегущей строке",
+  zoom: "Увеличение",
+  smoothSkin: "Сглаживать скин",
+  options: "Настройки",
+  playback: "Воспроизведение",
+  controls: "Управление",
+  globalHotkeys: "Глобальные горячие клавиши",
+  hotkeysHint: "{mod} + ← → пробел ↑ ↓ L",
+  trayTitle: "Название трека в строке меню",
+  enableApi: "Включить API",
+  disableApi: "Выключить API",
+  apiPort: "Порт (8080)",
+  savePort: "Сохранить порт",
+  donate: "Поддержать автора Yaamp",
+  logout: "Выйти из аккаунта",
+  exit: "Выход",
+  language: "Язык / Language",
+  languageAuto: "Как в системе",
+  // Окна
+  "window.main": "Главное окно",
+  "window.equalizer": "Эквалайзер",
+  "window.playlist": "Плейлист",
+  "window.milkdrop": "Milkdrop",
+  "window.nowplaying": "О треке",
+  "window.history": "История",
+  "window.lyrics": "Текст песни",
+  "window.skins": "Каталог скинов",
+  // Скины
+  skins: "Скины",
+  skinCatalog: "Каталог скинов…",
+  loadSkin: "Открыть скин…",
+  baseSkin: "<Базовый скин>",
+  // Воспроизведение
+  previous: "Предыдущий",
+  next: "Следующий",
+  back5: "Назад на 5 секунд",
+  forward5: "Вперёд на 5 секунд",
+  back10Tracks: "На 10 треков назад",
+  forward10Tracks: "На 10 треков вперёд",
+  transition: "Переход между треками",
+  transitionGapless: "Без паузы",
+  transitionFade3: "Плавно, 3 с",
+  transitionFade6: "Плавно, 6 с",
+  // Настройки
+  timeElapsed: "Прошедшее время",
+  timeRemaining: "Оставшееся время",
+  doubleSize: "Двойной размер",
+  repeat: "Повтор",
+  shuffle: "Перемешивание",
+  resetSettings: "Сбросить настройки",
+  ctrlTToggles: "(Ctrl+T переключает)",
+  keyLeft: "←",
+  keyRight: "→",
+  // Подсказки кнопок
+  tipPrevious: "Предыдущий трек",
+  tipNext: "Следующий трек",
+  tipShuffle: "Перемешивание",
+  tipRepeat: "Повтор",
+  tipPlaylist: "Плейлист",
+  tipEqualizer: "Эквалайзер",
+  tipVolume: "Громкость",
+  tipBalance: "Баланс",
+  tipSeek: "Перемотка",
+  tipMinimize: "Свернуть",
+  tipClose: "Закрыть",
+  tipShade: "Свернуть в полоску",
+  tipMenu: "Меню",
+  tipOpenInYandex: "Двойной клик — открыть в Яндекс Музыке",
+  tipEject: "Моя волна (Shift+клик — открыть файлы)",
+  tipLyrics: "Текст песни",
+  tipDislikeSkip: "Не рекомендовать и пропустить",
+  tipVisualization: "Визуализация",
+  tipSourceHeader: "{source} — нажмите, чтобы выбрать, что играть",
+  tipWhatToPlay: "Что играть",
+  tipRemoveTracks: "Убрать треки",
+  tipWaveSettings: "Настройки волны и порядок треков",
+  // Бегущая строка
+  marqueeVolume: "Громкость: {value}%",
+  marqueeBalanceCenter: "Баланс: центр",
+  marqueeBalanceLeft: "Баланс: {value}% влево",
+  marqueeBalanceRight: "Баланс: {value}% вправо",
+  marqueeSeek: "Перемотка: {time}/{duration} ({percent}%)",
+  marqueeDoubleSizeOn: "Включить двойной размер",
+  marqueeDoubleSizeOff: "Выключить двойной размер",
+  // Эквалайзер и Milkdrop
+  presetLoad: "Загрузить",
+  presetFromEqf: "Из файла EQF…",
+  presetSave: "Сохранить",
+  fullscreen: "Во весь экран",
+  lockPreset: "Закрепить пресет",
+  selectPreset: "Выбрать пресет",
+  quit: "Закрыть",
+  // История
+  historyEmpty: "История пуста",
+  historyPlay: "Двойной клик — воспроизвести",
+  historyCount: "{count} тр.",
+  // Текст песни
+  lyricsNothingPlaying: "Ничего не играет",
+  lyricsLocalFile: "Для локальных файлов текста нет",
+  lyricsError: "Не удалось загрузить текст",
+  lyricsLoading: "Загрузка текста…",
+  lyricsNone: "Текста для этого трека нет",
+  lyricsSeek: "Перемотать сюда",
+  lyricsWriters: "Авторы: {value}",
+  lyricsSource: "Источник: {value}",
+  // О треке
+  artistTracks: "Треки исполнителя",
+  share: "Поделиться",
+  noTrack: "Нет активного трека",
+  artist: "Исполнитель",
+  album: "Альбом",
+  type: "Тип",
+  genre: "Жанр",
+  year: "Год",
+  release: "Релиз",
+  label: "Лейбл",
+  duration: "Длительность",
+  // Каталог скинов
+  catalogOffline: "Нет связи с каталогом скинов",
+  catalogSearch: "Поиск скинов",
+  catalogRandomTip: "Применить случайный скин из музея",
+  catalogRandom: "Случайный",
+  catalogApply: "{name} — применить",
+  catalogLoadFailed: "Не удалось загрузить",
+  catalogFooter: "Скины из Winamp Skin Museum",
+  // Меню трека
+  waveByTrack: "Моя волна по треку",
+  similarTracks: "Похожие треки",
+  addToPlaylist: "Добавить в плейлист",
+  newPlaylist: "Новый плейлист… ⏎",
+  artistName: "Исполнитель: {value}",
+  albumTitle: "Альбом: {value}",
+  copyLink: "Копировать ссылку",
+  // Ошибки
+  noCustomSkins: "Yaamp не настроен для загрузки скинов.",
+  skinParserFailed: "Не удалось загрузить разбор скинов.",
+  skinParseFailed: "Не удалось прочитать скин",
+  skinDownloadFailed: "Не удалось скачать скин: {url}",
+  notSupported: "В Yaamp это не поддерживается"
+};
+const en = {
+  loading: "Loading…",
+  nothingFound: "Nothing found",
+  retry: "Retry",
+  play: "Play",
+  pause: "Pause",
+  stop: "Stop",
+  like: "Like",
+  dislike: "Dislike",
+  myWave: "My Wave",
+  liked: "Liked",
+  unlike: "Remove from Liked",
+  dontRecommend: "Don't recommend",
+  search: "Search",
+  clear: "Clear",
+  myPlaylists: "My playlists",
+  albums: "Albums",
+  artists: "Artists",
+  stations: "Stations",
+  collections: "Collections",
+  chart: "Chart",
+  newReleases: "New releases",
+  newPlaylists: "New playlists",
+  podcasts: "Podcasts",
+  audiobooks: "Audiobooks",
+  searchPlaceholder: "Artist or album",
+  wheel: "Wheel",
+  resetWheel: "Reset wheel",
+  playlistRecommendations: "Recommendations for this playlist",
+  trackOrder: "Track order",
+  orderByTitle: "By title",
+  orderReverse: "Reverse",
+  orderShuffle: "Shuffle",
+  removeSelected: "Remove selected",
+  keepSelected: "Keep only selected",
+  clearPlaylist: "Clear playlist",
+  searchMenu: "Search...",
+  nowPlaying: "Now playing...",
+  lyricsInMarquee: "Lyrics in the marquee",
+  zoom: "Zoom",
+  smoothSkin: "Smooth skin",
+  options: "Options",
+  playback: "Playback",
+  controls: "Controls",
+  globalHotkeys: "Global hotkeys",
+  hotkeysHint: "{mod} + ← → Space ↑ ↓ L",
+  trayTitle: "Track title in the menu bar",
+  enableApi: "Enable API",
+  disableApi: "Disable API",
+  apiPort: "Port (8080)",
+  savePort: "Save port",
+  donate: "Support the Yaamp author",
+  logout: "Log out",
+  exit: "Exit",
+  language: "Язык / Language",
+  languageAuto: "System default",
+  "window.main": "Main Window",
+  "window.equalizer": "Equalizer",
+  "window.playlist": "Playlist Editor",
+  "window.milkdrop": "Milkdrop",
+  "window.nowplaying": "Track Info",
+  "window.history": "History",
+  "window.lyrics": "Lyrics",
+  "window.skins": "Skin Catalog",
+  skins: "Skins",
+  skinCatalog: "Skin catalog…",
+  loadSkin: "Load Skin…",
+  baseSkin: "<Base Skin>",
+  previous: "Previous",
+  next: "Next",
+  back5: "Back 5 seconds",
+  forward5: "Fwd 5 seconds",
+  back10Tracks: "10 tracks back",
+  forward10Tracks: "10 tracks fwd",
+  transition: "Track transition",
+  transitionGapless: "Gapless",
+  transitionFade3: "Crossfade, 3 s",
+  transitionFade6: "Crossfade, 6 s",
+  timeElapsed: "Time elapsed",
+  timeRemaining: "Time remaining",
+  doubleSize: "Double Size",
+  repeat: "Repeat",
+  shuffle: "Shuffle",
+  resetSettings: "Reset settings",
+  ctrlTToggles: "(Ctrl+T toggles)",
+  keyLeft: "Left",
+  keyRight: "Right",
+  tipPrevious: "Previous Track",
+  tipNext: "Next Track",
+  tipShuffle: "Toggle Shuffle",
+  tipRepeat: "Toggle Repeat",
+  tipPlaylist: "Toggle Playlist Editor",
+  tipEqualizer: "Toggle Graphical Equalizer",
+  tipVolume: "Volume Bar",
+  tipBalance: "Balance",
+  tipSeek: "Seeking Bar",
+  tipMinimize: "Minimize",
+  tipClose: "Close",
+  tipShade: "Toggle Windowshade Mode",
+  tipMenu: "Main Menu",
+  tipOpenInYandex: "Double-click to open in Yandex Music",
+  tipEject: "My Wave (Shift+click to open files)",
+  tipLyrics: "Lyrics",
+  tipDislikeSkip: "Don't recommend and skip",
+  tipVisualization: "Visualization",
+  tipSourceHeader: "{source}: click to choose what to play",
+  tipWhatToPlay: "What to play",
+  tipRemoveTracks: "Remove tracks",
+  tipWaveSettings: "Wave settings and track order",
+  marqueeVolume: "Volume: {value}%",
+  marqueeBalanceCenter: "Balance: Center",
+  marqueeBalanceLeft: "Balance: {value}% Left",
+  marqueeBalanceRight: "Balance: {value}% Right",
+  marqueeSeek: "Seek to: {time}/{duration} ({percent}%)",
+  marqueeDoubleSizeOn: "Enable doublesize mode",
+  marqueeDoubleSizeOff: "Disable doublesize mode",
+  presetLoad: "Load",
+  presetFromEqf: "From Eqf…",
+  presetSave: "Save",
+  fullscreen: "Fullscreen",
+  lockPreset: "Lock preset",
+  selectPreset: "Select preset",
+  quit: "Quit",
+  historyEmpty: "History is empty",
+  historyPlay: "Double-click to play",
+  historyCount: "{count} tracks",
+  lyricsNothingPlaying: "Nothing is playing",
+  lyricsLocalFile: "No lyrics for local files",
+  lyricsError: "Couldn't load the lyrics",
+  lyricsLoading: "Loading lyrics…",
+  lyricsNone: "No lyrics for this track",
+  lyricsSeek: "Seek here",
+  lyricsWriters: "Writers: {value}",
+  lyricsSource: "Source: {value}",
+  artistTracks: "Artist's tracks",
+  share: "Share",
+  noTrack: "Nothing is playing",
+  artist: "Artist",
+  album: "Album",
+  type: "Type",
+  genre: "Genre",
+  year: "Year",
+  release: "Released",
+  label: "Label",
+  duration: "Duration",
+  catalogOffline: "Can't reach the skin catalog",
+  catalogSearch: "Search skins",
+  catalogRandomTip: "Apply a random skin from the museum",
+  catalogRandom: "Random",
+  catalogApply: "Apply {name}",
+  catalogLoadFailed: "Couldn't load more",
+  catalogFooter: "Skins from the Winamp Skin Museum",
+  waveByTrack: "My Wave from this track",
+  similarTracks: "Similar tracks",
+  addToPlaylist: "Add to playlist",
+  newPlaylist: "New playlist… ⏎",
+  artistName: "Artist: {value}",
+  albumTitle: "Album: {value}",
+  copyLink: "Copy link",
+  noCustomSkins: "Yaamp has not been configured to support custom skins.",
+  skinParserFailed: "Failed to load the skin parser.",
+  skinParseFailed: "Failed to parse skin",
+  skinDownloadFailed: "Failed to download skin from {url}",
+  notSupported: "Not supported in Yaamp"
+};
+const MESSAGES = {
+  ru,
+  en
+};
+function systemLanguage() {
+  const locale = typeof navigator === "undefined" ? "" : navigator.language;
+  return /^ru\b/i.test(locale) ? "ru" : "en";
+}
+function resolveLanguage(setting) {
+  return setting === "auto" ? systemLanguage() : setting;
+}
+function translate(language, key, vars) {
+  const text = MESSAGES[language][key];
+  return vars ? text.replace(/\{(\w+)\}/g, (match, name) => name in vars ? String(vars[name]) : match) : text;
+}
+
+// Язык для кода вне компонентов; webampLazy держит его в ладу с хранилищем.
+let currentLanguage = systemLanguage();
+function setCurrentLanguage(language) {
+  currentLanguage = language;
+}
+
+// Локаль для дат и времени.
+function dateLocale() {
+  return currentLanguage === "ru" ? "ru-RU" : "en-US";
+}
+function i18n_t(key, vars) {
+  return translate(currentLanguage, key, vars);
+}
+
+// Для компонентов: перерисовывает их при смене языка.
+function useT() {
+  const language = useTypedSelector(state => state.display.language);
+  return (0,react.useCallback)((key, vars) => translate(language, key, vars), [language]);
+}
+;// CONCATENATED MODULE: ./presets/builtin.json
+const builtin_namespaceObject = JSON.parse('{"u":[{"name":"Classical","hz60":33,"hz170":33,"hz310":33,"hz600":33,"hz1000":33,"hz3000":33,"hz6000":20,"hz12000":20,"hz14000":20,"hz16000":16,"preamp":33},{"name":"Club","hz60":33,"hz170":33,"hz310":38,"hz600":42,"hz1000":42,"hz3000":42,"hz6000":38,"hz12000":33,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Dance","hz60":48,"hz170":44,"hz310":36,"hz600":32,"hz1000":32,"hz3000":22,"hz6000":20,"hz12000":20,"hz14000":32,"hz16000":32,"preamp":33},{"name":"Laptop speakers/headphones","hz60":40,"hz170":50,"hz310":41,"hz600":26,"hz1000":28,"hz3000":35,"hz6000":40,"hz12000":48,"hz14000":53,"hz16000":56,"preamp":33},{"name":"Large hall","hz60":49,"hz170":49,"hz310":42,"hz600":42,"hz1000":33,"hz3000":24,"hz6000":24,"hz12000":24,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Party","hz60":44,"hz170":44,"hz310":33,"hz600":33,"hz1000":33,"hz3000":33,"hz6000":33,"hz12000":33,"hz14000":44,"hz16000":44,"preamp":33},{"name":"Pop","hz60":29,"hz170":40,"hz310":44,"hz600":45,"hz1000":41,"hz3000":30,"hz6000":28,"hz12000":28,"hz14000":29,"hz16000":29,"preamp":33},{"name":"Reggae","hz60":33,"hz170":33,"hz310":31,"hz600":22,"hz1000":33,"hz3000":43,"hz6000":43,"hz12000":33,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Rock","hz60":45,"hz170":40,"hz310":23,"hz600":19,"hz1000":26,"hz3000":39,"hz6000":47,"hz12000":50,"hz14000":50,"hz16000":50,"preamp":33},{"name":"Soft","hz60":40,"hz170":35,"hz310":30,"hz600":28,"hz1000":30,"hz3000":39,"hz6000":46,"hz12000":48,"hz14000":50,"hz16000":52,"preamp":33},{"name":"Ska","hz60":28,"hz170":24,"hz310":25,"hz600":31,"hz1000":39,"hz3000":42,"hz6000":47,"hz12000":48,"hz14000":50,"hz16000":48,"preamp":33},{"name":"Full Bass","hz60":48,"hz170":48,"hz310":48,"hz600":42,"hz1000":35,"hz3000":25,"hz6000":18,"hz12000":15,"hz14000":14,"hz16000":14,"preamp":33},{"name":"Soft Rock","hz60":39,"hz170":39,"hz310":36,"hz600":31,"hz1000":25,"hz3000":23,"hz6000":26,"hz12000":31,"hz14000":37,"hz16000":47,"preamp":33},{"name":"Full Treble","hz60":16,"hz170":16,"hz310":16,"hz600":25,"hz1000":37,"hz3000":50,"hz6000":58,"hz12000":58,"hz14000":58,"hz16000":60,"preamp":33},{"name":"Full Bass & Treble","hz60":44,"hz170":42,"hz310":33,"hz600":20,"hz1000":24,"hz3000":35,"hz6000":46,"hz12000":50,"hz14000":52,"hz16000":52,"preamp":33},{"name":"Live","hz60":24,"hz170":33,"hz310":39,"hz600":41,"hz1000":42,"hz3000":42,"hz6000":39,"hz12000":37,"hz14000":37,"hz16000":36,"preamp":33},{"name":"Techno","hz60":45,"hz170":42,"hz310":33,"hz600":23,"hz1000":24,"hz3000":33,"hz6000":45,"hz12000":48,"hz14000":48,"hz16000":47,"preamp":33}]}');
+;// CONCATENATED MODULE: ./js/actionTypes.ts
+const ADD_TRACK_FROM_URL = "ADD_TRACK_FROM_URL";
+const CLOSE_WINAMP = "CLOSE_WINAMP";
+const OPEN_WINAMP = "OPEN_WINAMP";
+const MINIMIZE_WINAMP = "MINIMIZE_WINAMP";
+const IS_PLAYING = "IS_PLAYING";
+const IS_STOPPED = "IS_STOPPED";
+const PAUSE = "PAUSE";
+const PLAY = "PLAY";
+const SEEK_TO_PERCENT_COMPLETE = "SEEK_TO_PERCENT_COMPLETE";
+const SET_BALANCE = "SET_BALANCE";
+const SET_BAND_VALUE = "SET_BAND_VALUE";
+const SET_FOCUS = "SET_FOCUS";
+const SET_BAND_FOCUS = "SET_BAND_FOCUS";
+const SET_FOCUSED_WINDOW = "SET_FOCUSED_WINDOW";
+const SET_MEDIA = "SET_MEDIA";
+const SET_SCRUB_POSITION = "SET_SCRUB_POSITION";
+const SET_SKIN_DATA = "SET_SKIN_DATA";
+const SET_VOLUME = "SET_VOLUME";
+const START_WORKING = "START_WORKING";
+const STEP_MARQUEE = "STEP_MARQUEE";
+const STOP = "STOP";
+const STOP_WORKING = "STOP_WORKING";
+const TOGGLE_DOUBLESIZE_MODE = "TOGGLE_DOUBLESIZE_MODE";
+const SET_EQ_AUTO = "SET_EQ_AUTO";
+const SET_EQ_ON = "SET_EQ_ON";
+const SET_EQ_OFF = "SET_EQ_OFF";
+const actionTypes_TOGGLE_LLAMA_MODE = "TOGGLE_LLAMA_MODE";
+const TOGGLE_REPEAT = "TOGGLE_REPEAT";
+const TOGGLE_SHUFFLE = "TOGGLE_SHUFFLE";
+const TOGGLE_TIME_MODE = "TOGGLE_TIME_MODE";
+const TOGGLE_VISUALIZER_STYLE = "TOGGLE_VISUALIZER_STYLE";
+const UNSET_FOCUS = "UNSET_FOCUS";
+const UPDATE_TIME_ELAPSED = "UPDATE_TIME_ELAPSED";
+const SET_USER_MESSAGE = "SET_USER_MESSAGE";
+const UNSET_USER_MESSAGE = "UNSET_USER_MESSAGE";
+const SET_PLAYLIST_SCROLL_POSITION = "SET_PLAYLIST_SCROLL_POSITION";
+const CLICKED_TRACK = "CLICKED_TRACK";
+const CTRL_CLICKED_TRACK = "CTRL_CLICKED_TRACK";
+const SHIFT_CLICKED_TRACK = "SHIFT_CLICKED_TRACK";
+const actionTypes_SELECT_ALL = "SELECT_ALL";
+const SELECT_ZERO = "SELECT_ZERO";
+const actionTypes_INVERT_SELECTION = "INVERT_SELECTION";
+const REMOVE_ALL_TRACKS = "REMOVE_ALL_TRACKS";
+const CROP_TRACKS = "CROP_TRACKS";
+const FILE_INFO = "FILE_INFO";
+const REMOVE_TRACKS = "REMOVE_TRACKS";
+const SET_AVAILABLE_SKINS = "SET_AVAILABLE_SKINS";
+const REVERSE_LIST = "REVERSE_LIST";
+const RANDOMIZE_LIST = "RANDOMIZE_LIST";
+const SET_TRACK_ORDER = "SET_TRACK_ORDER";
+const SET_PLAYLIST_SOURCE = "SET_PLAYLIST_SOURCE";
+const SHUFFLE_TRACK_ORDER = "SHUFFLE_TRACK_ORDER";
+const SET_SKIN_SMOOTHING = "SET_SKIN_SMOOTHING";
+const SET_LYRICS_IN_MARQUEE = "SET_LYRICS_IN_MARQUEE";
+const SET_LANGUAGE = "SET_LANGUAGE";
+const SET_TRANSITION = "SET_TRANSITION";
+const UNSHUFFLE_TRACK_ORDER = "UNSHUFFLE_TRACK_ORDER";
+const PLAY_TRACK = "PLAY_TRACK";
+const BUFFER_TRACK = "BUFFER_TRACK";
+const DRAG_SELECTED = "DRAG_SELECTED";
+const SET_MEDIA_TAGS = "SET_MEDIA_TAGS";
+const SET_MEDIA_DURATION = "SET_MEDIA_DURATION";
+const TOGGLE_WINDOW = "TOGGLE_WINDOW";
+const CLOSE_WINDOW = "CLOSE_WINDOW";
+const MEDIA_TAG_REQUEST_INITIALIZED = "MEDIA_TAG_REQUEST_INITIALIZED";
+const MEDIA_TAG_REQUEST_FAILED = "MEDIA_TAG_REQUEST_FAILED";
+const NETWORK_CONNECTED = "NETWORK_CONNECTED";
+const NETWORK_DISCONNECTED = "NETWORK_DISCONNECTED";
+const UPDATE_WINDOW_POSITIONS = "UPDATE_WINDOW_POSITIONS";
+const WINDOW_SIZE_CHANGED = "WINDOW_SIZE_CHANGED";
+const TOGGLE_WINDOW_SHADE_MODE = "TOGGLE_WINDOW_SHADE_MODE";
+const LOADED = "LOADED";
+const SET_Z_INDEX = "SET_Z_INDEX";
+const DISABLE_MARQUEE = "DISABLE_MARQUEE";
+const SET_DUMMY_VIZ_DATA = "SET_DUMMY_VIZ_DATA";
+const SET_WINDOW_VISIBILITY = "SET_WINDOW_VISIBILITY";
+const LOADING = "LOADING";
+const CLOSE_REQUESTED = "CLOSE_REQUESTED";
+const LOAD_SERIALIZED_STATE = "LOAD_SERIALIZED_STATE";
+const RESET_WINDOW_SIZES = "RESET_WINDOW_SIZES";
+const BROWSER_WINDOW_SIZE_CHANGED = "BROWSER_WINDOW_SIZE_CHANGED";
+const LOAD_DEFAULT_SKIN = "LOAD_DEFAULT_SKIN";
+const ENABLE_MILKDROP = "ENABLE_MILKDROP";
+const SET_MILKDROP_DESKTOP = "SET_MILKDROP_DESKTOP";
+const SET_VISUALIZER_STYLE = "SET_VISUALIZER_STYLE";
+const GOT_BUTTERCHURN_PRESETS = "GOT_BUTTERCHURN_PRESETS";
+const GOT_BUTTERCHURN = "GOT_BUTTERCHURN";
+const RESOLVE_PRESET_AT_INDEX = "RESOLVE_PRESET_AT_INDEX";
+const SELECT_PRESET_AT_INDEX = "SELECT_PRESET_AT_INDEX";
+const TOGGLE_PRESET_OVERLAY = "TOGGLE_PRESET_OVERLAY";
+const PRESET_REQUESTED = "PRESET_REQUESTED";
+const TOGGLE_RANDOMIZE_PRESETS = "TOGGLE_RANDOMIZE_PRESETS";
+const TOGGLE_PRESET_CYCLING = "TOGGLE_PRESET_CYCLING";
+const SCHEDULE_MILKDROP_MESSAGE = "SCHEDULE_MILKDROP_MESSAGE";
+const SET_MILKDROP_FULLSCREEN = "SET_MILKDROP_FULLSCREEN";
+const SET_MILKDROP_LOCK = "SET_MILKDROP_LOCK";
+;// CONCATENATED MODULE: ./js/eqAuto.ts
+
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { (0,defineProperty/* default */.Z)(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+// Yaamp: кнопка AUTO в эквалайзере. Для каждого трека берётся жанр альбома
+// из Яндекс Музыки и подбирается один из встроенных пресетов Winamp.
+//
+// - При включении AUTO запоминаются собственные настройки пользователя;
+//   для жанров без пресета (и при выключении AUTO) они возвращаются.
+// - Ползунки доезжают до новых значений плавно.
+// - Если пользователь сам двигает ползунок или выбирает пресет, AUTO
+//   выключается, а его настройки остаются.
+
+
+
+
+const {
+  ipcRenderer
+} = window.require("electron");
+const ANIMATION_MS = 300;
+const MESSAGE_MS = 1500;
+
+// Порядок важен: dubstep должен попасть в Techno раньше, чем dub в Reggae.
+const GENRE_PRESETS = [[/techno|trance|industrial|dnb|drumandbass|dubstep|electronic|edm|breakbeat/, "Techno"], [/house|club/, "Club"], [/dance|disco|eurodance/, "Dance"], [/postrock|indie|shoegaze/, "Soft Rock"], [/metal|rock|punk|grunge|alternative|hardcore/, "Rock"], [/rap|hiphop|trap|phonk|grime/, "Full Bass"], [/rnb|soul|funk/, "Full Bass & Treble"], [/jazz|blues|swing/, "Live"], [/classical|opera|baroque|symphon/, "Classical"], [/reggae|dub/, "Reggae"], [/^ska$/, "Ska"], [/soundtrack|films|tvseries|videogame|musical|animated/, "Large hall"], [/lounge|relax|ambient|newage|chill|meditation|folk|country|bard|shanson|romance|acoustic/, "Soft"], [/pop|estrada|kpop|jpop/, "Pop"]];
+const SLIDERS = ["preamp", ...BANDS];
+function presetNameForGenre(genre) {
+  if (!genre) return null;
+  const normalized = genre.toLowerCase().replace(/[^a-z]/g, "");
+  const match = GENRE_PRESETS.find(([pattern]) => pattern.test(normalized));
+  return match ? match[1] : null;
+}
+function presetSliders(name) {
+  const preset = builtin_namespaceObject.u.find(p => p.name === name);
+  if (!preset) return null;
+  const sliders = {
+    preamp: normalizeEqBand(Number(preset.preamp))
+  };
+  for (const band of BANDS) {
+    sliders[band] = normalizeEqBand(Number(preset[`hz${band}`]));
+  }
+  return sliders;
+}
+function genreOfTrack(track) {
+  if (!track) return null;
+  const album = Array.isArray(track.albums) ? track.albums[0] : null;
+  return album && album.genre || track.genre || null;
+}
+function startEqAuto(store) {
+  let applying = false;
+  let offByUser = false;
+  let manual = null;
+  let animation = null;
+  let messageTimer = null;
+  let currentTrack = null;
+  let lastAuto = store.getState().equalizer.auto;
+  let lastSliders = store.getState().equalizer.sliders;
+  const setSliders = values => {
+    applying = true;
+    try {
+      for (const slider of SLIDERS) {
+        const value = values[slider];
+        if (value != null && store.getState().equalizer.sliders[slider] !== value) {
+          store.dispatch({
+            type: SET_BAND_VALUE,
+            band: slider,
+            value
+          });
+        }
+      }
+    } finally {
+      applying = false;
+      lastSliders = store.getState().equalizer.sliders;
+    }
+  };
+  const cancelAnimation = () => {
+    if (animation != null) {
+      cancelAnimationFrame(animation);
+      animation = null;
+    }
+  };
+  const animateTo = target => {
+    cancelAnimation();
+    // Свёрнутое окно не получает кадров анимации: ставим значения сразу.
+    if (document.visibilityState === "hidden") {
+      setSliders(target);
+      return;
+    }
+    const from = _objectSpread({}, store.getState().equalizer.sliders);
+    const start = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - start) / ANIMATION_MS);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const values = {};
+      for (const slider of SLIDERS) {
+        values[slider] = Math.round(from[slider] + (target[slider] - from[slider]) * eased);
+      }
+      setSliders(values);
+      animation = t < 1 ? requestAnimationFrame(step) : null;
+    };
+    animation = requestAnimationFrame(step);
+  };
+  const showMessage = message => {
+    store.dispatch({
+      type: SET_USER_MESSAGE,
+      message
+    });
+    if (messageTimer != null) window.clearTimeout(messageTimer);
+    messageTimer = window.setTimeout(() => {
+      messageTimer = null;
+      if (store.getState().userInput.userMessage === message) {
+        store.dispatch({
+          type: UNSET_USER_MESSAGE
+        });
+      }
+    }, MESSAGE_MS);
+  };
+  let lastPreset = null;
+  const applyForTrack = track => {
+    if (!store.getState().equalizer.auto || manual == null) return;
+    const name = presetNameForGenre(genreOfTrack(track));
+    const target = name && presetSliders(name) || manual;
+    if (!store.getState().equalizer.on) {
+      store.dispatch({
+        type: SET_EQ_ON
+      });
+    }
+    animateTo(target);
+    if (name && name !== lastPreset) {
+      showMessage(`EQ: ${name}`);
+    }
+    lastPreset = name;
+  };
+  ipcRenderer.on("trackMetadata", (_event, track) => {
+    currentTrack = track;
+    applyForTrack(track);
+  });
+  store.subscribe(() => {
+    const state = store.getState();
+    const {
+      auto,
+      sliders
+    } = state.equalizer;
+
+    // Пользователь сам поменял ползунки или выбрал пресет.
+    if (sliders !== lastSliders) {
+      lastSliders = sliders;
+      if (!applying && auto) {
+        cancelAnimation();
+        offByUser = true;
+        store.dispatch({
+          type: SET_EQ_AUTO,
+          value: false
+        });
+        return;
+      }
+    }
+    if (auto === lastAuto) return;
+    lastAuto = auto;
+    ipcRenderer.invoke("setEqAuto", {
+      enabled: auto
+    }).catch(() => {});
+    if (auto) {
+      manual = _objectSpread({}, sliders);
+      lastPreset = null;
+      if (currentTrack) {
+        applyForTrack(currentTrack);
+      } else {
+        ipcRenderer.invoke("getCurrentTrackMetadata").then(track => {
+          currentTrack = currentTrack || track;
+          applyForTrack(currentTrack);
+        }).catch(() => {});
+      }
+    } else {
+      if (!offByUser && manual) {
+        animateTo(manual);
+      }
+      offByUser = false;
+      manual = null;
+      lastPreset = null;
+    }
+  });
+}
 // EXTERNAL MODULE: ../../node_modules/redux/es/redux.js + 1 modules
 var redux = __webpack_require__(4081);
 ;// CONCATENATED MODULE: ../../node_modules/redux-thunk/es/index.js
@@ -2585,6 +3118,7 @@ function display_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { 
 
 
 
+
 const defaultSkinGenExColors = {
   itemBackground: "rgb(0,0,0)",
   itemForeground: "rgb(0,255,0)",
@@ -2627,6 +3161,8 @@ const defaultDisplayState = {
   dummyVizData: null,
   skinSmoothing: true,
   lyricsInMarquee: true,
+  language: systemLanguage(),
+  languageSetting: "auto",
   transition: "gapless",
   playlistScrollPosition: 0,
   skinGenLetterWidths: null,
@@ -2644,6 +3180,11 @@ const display = (state = defaultDisplayState, action) => {
     case SET_LYRICS_IN_MARQUEE:
       return display_objectSpread(display_objectSpread({}, state), {}, {
         lyricsInMarquee: action.enabled
+      });
+    case SET_LANGUAGE:
+      return display_objectSpread(display_objectSpread({}, state), {}, {
+        languageSetting: action.setting,
+        language: resolveLanguage(action.setting)
       });
     case SET_TRANSITION:
       return display_objectSpread(display_objectSpread({}, state), {}, {
@@ -3532,20 +4073,31 @@ const createPlaylistHTML = props => {
 const createPlaylistURL = props => getAsDataURI(createPlaylistHTML(props));
 ;// CONCATENATED MODULE: ./js/marqueeUtils.tsx
 
+
 const getBalanceText = balance => {
   if (balance === 0) {
-    return "Balance: Center";
+    return i18n_t("marqueeBalanceCenter");
   }
-  const direction = balance > 0 ? "Right" : "Left";
-  return `Balance: ${Math.abs(balance)}% ${direction}`;
+  const value = Math.abs(balance);
+  return balance > 0 ? i18n_t("marqueeBalanceRight", {
+    value
+  }) : i18n_t("marqueeBalanceLeft", {
+    value
+  });
 };
-const getVolumeText = volume => `Volume: ${volume}%`;
+const getVolumeText = volume => i18n_t("marqueeVolume", {
+  value: volume
+});
 const getPositionText = (duration, seekToPercent) => {
   const newElapsedStr = getTimeStr(duration * seekToPercent / 100, false);
   const durationStr = getTimeStr(duration, false);
-  return `Seek to: ${newElapsedStr}/${durationStr} (${seekToPercent}%)`;
+  return i18n_t("marqueeSeek", {
+    time: newElapsedStr,
+    duration: durationStr,
+    percent: seekToPercent
+  });
 };
-const getDoubleSizeModeText = enabled => `${enabled ? "Disable" : "Enable"} doublesize mode`;
+const getDoubleSizeModeText = enabled => enabled ? i18n_t("marqueeDoubleSizeOff") : i18n_t("marqueeDoubleSizeOn");
 const formatHz = hz => hz < 1000 ? `${hz}HZ` : `${hz / 1000}KHZ`;
 
 // Format a number as a string, ensuring it has a + or - sign
@@ -4120,6 +4672,9 @@ function getSkinSmoothing(state) {
 }
 function getLyricsInMarquee(state) {
   return state.display.lyricsInMarquee;
+}
+function getLanguageSetting(state) {
+  return state.display.languageSetting;
 }
 function getTransition(state) {
   return state.display.transition;
@@ -7094,6 +7649,7 @@ async function withGenFallback(images) {
 
 
 
+
 const {
   ipcRenderer: files_ipcRenderer
 } = window.require('electron');
@@ -7137,7 +7693,7 @@ function setSkinFromBlob(blob) {
     requireJSZip
   }) => {
     if (!requireJSZip) {
-      alert("Yaamp has not been configured to support custom skins.");
+      alert(i18n_t("noCustomSkins"));
       return;
     }
     dispatch({
@@ -7151,7 +7707,7 @@ function setSkinFromBlob(blob) {
       dispatch({
         type: LOADED
       });
-      alert("Failed to load the skin parser.");
+      alert(i18n_t("skinParserFailed"));
       return;
     }
     try {
@@ -7177,7 +7733,7 @@ function setSkinFromBlob(blob) {
       dispatch({
         type: LOADED
       });
-      alert(`Failed to parse skin`);
+      alert(i18n_t("skinParseFailed"));
     }
   };
 }
@@ -7186,7 +7742,7 @@ function setSkinFromClient(data) {
     requireJSZip
   }) => {
     if (!requireJSZip) {
-      alert("Yaamp has not been configured to support custom skins.");
+      alert(i18n_t("noCustomSkins"));
       return;
     }
     dispatch({
@@ -7200,7 +7756,7 @@ function setSkinFromClient(data) {
       dispatch({
         type: LOADED
       });
-      alert("Failed to load the skin parser.");
+      alert(i18n_t("skinParserFailed"));
       return;
     }
     try {
@@ -7223,7 +7779,7 @@ function setSkinFromClient(data) {
       dispatch({
         type: LOADED
       });
-      alert(`Failed to parse skin`);
+      alert(i18n_t("skinParseFailed"));
       files_ipcRenderer.invoke("deleteSkin").then(() => {});
     }
   };
@@ -7244,7 +7800,9 @@ function files_setSkinFromUrl(url) {
       dispatch({
         type: LOADED
       });
-      alert(`Failed to download skin from ${url}`);
+      alert(i18n_t("skinDownloadFailed", {
+        url
+      }));
     }
   };
 }
@@ -7528,7 +8086,7 @@ function addFilesAtIndex(nextIndex) {
 function addDirAtIndex(nextIndex) {
   return async dispatch => {
     if (!DIR_SUPPORT) {
-      alert("Not supported in your browser");
+      alert(t("notSupported"));
       return;
     }
     const fileReferences = await promptForFileReferences({
@@ -7548,7 +8106,7 @@ function addFilesFromUrl(atIndex = 0) {
         return;
       }
     } else {
-      alert("Not supported in Yaamp");
+      alert(t("notSupported"));
     }
   };
 }
@@ -7564,7 +8122,7 @@ function addFilesFromList() {
         return;
       }
     } else {
-      alert("Not supported in Yaamp");
+      alert(t("notSupported"));
     }
   };
 }
@@ -7575,7 +8133,7 @@ function saveFilesToList() {
     if (handleSaveListEvent) {
       handleSaveListEvent(getUserTracks(getState()));
     } else {
-      alert("Not supported in Yaamp");
+      alert(t("notSupported"));
     }
   };
 }
@@ -8218,152 +8776,6 @@ function FullScreen(props) {
   });
 }
 /* harmony default export */ const Fullscreen = (FullScreen);
-;// CONCATENATED MODULE: ./js/hooks.ts
-
-
-
-function useUnmountedRef() {
-  const unmountedRef = (0,react.useRef)(false);
-  (0,react.useEffect)(() => {
-    return () => {
-      unmountedRef.current = true;
-    };
-  }, []);
-  return unmountedRef;
-}
-function usePromiseValueOrNull(propValue) {
-  const [value, setValue] = (0,react.useState)(null);
-  (0,react.useEffect)(() => {
-    let disposed = false;
-    propValue.then(resolvedValue => {
-      if (disposed) {
-        return;
-      }
-      setValue(resolvedValue);
-    });
-    return () => {
-      disposed = true;
-    };
-  }, [propValue]);
-  return value;
-}
-function useScreenSize() {
-  const [size] = (0,react.useState)(getScreenSize());
-  // TODO: We could subscribe to screen size changes.
-  return size;
-}
-function useWindowSize() {
-  const [size, setSize] = (0,react.useState)(getWindowSize());
-  const handler = (0,react.useCallback)(throttle(() => {
-    setSize(getWindowSize());
-  }, 100), []);
-  (0,react.useEffect)(() => {
-    window.addEventListener("resize", handler);
-    return () => {
-      window.removeEventListener("resize", handler);
-    };
-  }, [handler]);
-  return size;
-}
-const cursorPositionRef = {
-  current: {
-    pageX: 0,
-    pageY: 0
-  }
-};
-window.document.addEventListener("mousemove", ({
-  pageX,
-  pageY
-}) => {
-  cursorPositionRef.current = {
-    pageX,
-    pageY
-  };
-});
-
-// We use a single global event listener because there is no way to get the
-// mouse position aside from an event. Ideally we could create/clean up the
-// event listener in the hook, but in the case where we want to check the cursor
-// position on mount, that we wouldn't have had time to capture an event.
-function useCursorPositionRef() {
-  return cursorPositionRef;
-}
-
-// CSS hover state is not respected if the cursor is already over the node when
-// it is added to the DOM. This hook allows your component to know its hover
-// state on mount without waiting for the mouse to move.
-// https://stackoverflow.com/a/13259049/1263117
-function useIsHovered() {
-  const cursorRef = useCursorPositionRef();
-  const [hover, setHover] = useState(false);
-  const [node, setNode] = useState(null);
-  useLayoutEffect(() => {
-    if (node == null) {
-      setHover(false);
-      return;
-    }
-    const domRect = node.getBoundingClientRect();
-    const {
-      pageX,
-      pageY
-    } = cursorRef.current;
-    setHover(pageX >= domRect.left && pageX <= domRect.right && pageY >= domRect.top && pageY <= domRect.bottom);
-    const enter = () => setHover(true);
-    const leave = () => setHover(false);
-    node.addEventListener("mouseenter", enter);
-    node.addEventListener("mouseleave", leave);
-    return () => {
-      node.removeEventListener("mouseenter", enter);
-      node.removeEventListener("mouseleave", leave);
-    };
-  }, [node, cursorRef]);
-  return {
-    ref: setNode,
-    hover
-  };
-}
-function useOnClickAway(ref, callback) {
-  useEffect(() => {
-    if (ref == null || callback == null) {
-      return;
-    }
-    const handleClickOut = ee => {
-      const clickOutTarget = ee.target;
-      if (!(clickOutTarget instanceof Element)) {
-        // TypeScript doesn't realize this will always be true
-        return;
-      }
-      if (ref.contains(clickOutTarget)) {
-        return;
-      }
-      // If the click is _not_ inside the menu.
-      callback();
-      window.document.removeEventListener("click", handleClickOut, {
-        capture: true
-      });
-    };
-    window.document.addEventListener("click", handleClickOut, {
-      capture: true
-    });
-    return () => {
-      window.document.removeEventListener("click", handleClickOut, {
-        capture: true
-      });
-    };
-  }, [ref, callback]);
-}
-
-// TODO: Return useSelector directly and apply the type without wrapping
-function useTypedSelector(selector) {
-  return useSelector(selector);
-}
-function useActionCreator(actionCreator) {
-  const dispatch = useDispatch();
-  return (0,react.useCallback)((...args) => dispatch(actionCreator(...args)), [dispatch, actionCreator]);
-}
-function useTypedDispatch() {
-  return useDispatch();
-}
 // EXTERNAL MODULE: ../../node_modules/classnames/index.js
 var classnames = __webpack_require__(2779);
 var classnames_default = /*#__PURE__*/__webpack_require__.n(classnames);
@@ -9362,7 +9774,9 @@ function ContextMenuWraper(_ref) {
 
 
 
+
 const MilkdropContextMenu = props => {
+  const t = useT();
   const desktop = useTypedSelector(getMilkdropDesktopEnabled);
   const currentPreset = useTypedSelector(getCurrentPreset);
   const currentLock = useTypedSelector(getMilkdropLockEnabled);
@@ -9379,14 +9793,14 @@ const MilkdropContextMenu = props => {
       return /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
         children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
           onClick: toggleFullscreen,
-          label: "Fullscreen",
+          label: t("fullscreen"),
           hotkey: "Alt+Enter"
         }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
           onClick: toggleLock,
-          label: "Lock preset",
+          label: t("lockPreset"),
           checked: currentLock
         }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-          label: "Select preset",
+          label: t("selectPreset"),
           children: presetKeys.map(presetKey => {
             return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
               onClick: () => selectPreset(presetKey),
@@ -9396,7 +9810,7 @@ const MilkdropContextMenu = props => {
           })
         }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
           onClick: () => closeWindow(WINDOWS.MILKDROP),
-          label: "Quit"
+          label: t("quit")
         })]
       });
     },
@@ -9560,11 +9974,13 @@ function Milkdrop({
 
 
 
+
 const {
   ipcRenderer: PlaybackContextMenu_ipcRenderer
 } = window.require("electron");
-const TRANSITIONS = [["gapless", "Без паузы"], ["fade3", "Плавно, 3 с"], ["fade6", "Плавно, 6 с"]];
+const TRANSITIONS = [["gapless", "transitionGapless"], ["fade3", "transitionFade3"], ["fade6", "transitionFade6"]];
 const PlaybackContextMenu = () => {
+  const t = useT();
   const previous = useActionCreator(media_previous);
   const play = useActionCreator(media_play);
   const pause = useActionCreator(media_pause);
@@ -9580,29 +9996,29 @@ const PlaybackContextMenu = () => {
   }));
   return /*#__PURE__*/(0,jsx_runtime.jsxs)(react.Fragment, {
     children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "Previous",
+      label: t("previous"),
       hotkey: "Z",
       onClick: previous
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "Play",
+      label: t("play"),
       hotkey: "X",
       onClick: play
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "Pause",
+      label: t("pause"),
       hotkey: "C",
       onClick: pause
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "Stop",
+      label: t("stop"),
       hotkey: "V",
       onClick: stop
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "Next",
+      label: t("next"),
       hotkey: "B",
       onClick: next
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u041F\u0435\u0440\u0435\u0445\u043E\u0434 \u043C\u0435\u0436\u0434\u0443 \u0442\u0440\u0435\u043A\u0430\u043C\u0438",
+      label: t("transition"),
       children: TRANSITIONS.map(([mode, label]) => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-        label: label,
+        label: t(label),
         checked: transition === mode,
         onClick: () => {
           setTransition(mode);
@@ -9612,19 +10028,19 @@ const PlaybackContextMenu = () => {
         }
       }, mode))
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "Back 5 seconds",
-      hotkey: "Left",
+      label: t("back5"),
+      hotkey: t("keyLeft"),
       onClick: () => seekBackward(5)
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "Fwd 5 seconds",
-      hotkey: "Right",
+      label: t("forward5"),
+      hotkey: t("keyRight"),
       onClick: () => seekForward(5)
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "10 tracks back",
+      label: t("back10Tracks"),
       hotkey: "Num. 1",
       onClick: () => nextN(-10)
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "10 tracks fwd",
+      label: t("forward10Tracks"),
       hotkey: "Num. 3",
       onClick: () => nextN(10)
     })]
@@ -9641,10 +10057,12 @@ const PlaybackContextMenu = () => {
 
 
 
+
 const {
   ipcRenderer: OptionsContextMenu_ipcRenderer
 } = window.require('electron');
 const OptionsContextMenu = () => {
+  const t = useT();
   const toggleTimeMode = useActionCreator(media_toggleTimeMode);
   const toggleDoubleSizeMode = useActionCreator(windows_toggleDoubleSizeMode);
   const toggleRepeat = useActionCreator(media_toggleRepeat);
@@ -9657,37 +10075,37 @@ const OptionsContextMenu = () => {
   const toggleCatalog = useActionCreator(() => toggleWindowAndSave(WINDOWS.SKINS));
   return /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
     children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "\u041A\u0430\u0442\u0430\u043B\u043E\u0433 \u0441\u043A\u0438\u043D\u043E\u0432\u2026",
+      label: t("skinCatalog"),
       hotkey: "Alt+K",
       onClick: toggleCatalog,
       checked: catalogOpen
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u043D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438",
+      label: t("resetSettings"),
       onClick: async () => {
         OptionsContextMenu_ipcRenderer.invoke("resetSettings").then(() => {});
       }
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "Time elapsed",
-      hotkey: "(Ctrl+T toggles)",
+      label: t("timeElapsed"),
+      hotkey: t("ctrlTToggles"),
       onClick: toggleTimeMode,
       checked: timeMode === TIME_MODE.ELAPSED
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "Time remaining",
-      hotkey: "(Ctrl+T toggles)",
+      label: t("timeRemaining"),
+      hotkey: t("ctrlTToggles"),
       onClick: toggleTimeMode,
       checked: timeMode === TIME_MODE.REMAINING
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "Double Size",
+      label: t("doubleSize"),
       hotkey: "Ctrl+D",
       onClick: toggleDoubleSizeMode,
       checked: doubled
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "Repeat",
+      label: t("repeat"),
       hotkey: "R",
       onClick: toggleRepeat,
       checked: repeat
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "Shuffle",
+      label: t("shuffle"),
       hotkey: "S",
       onClick: toggleShuffle,
       checked: shuffle
@@ -9704,7 +10122,9 @@ const OptionsContextMenu = () => {
 
 
 
+
 const SkinContextMenu = () => {
+  const t = useT();
   const loadDefaultSkin = useActionCreator(actionCreators_loadDefaultSkin);
   const openSkinFileDialog = useActionCreator(files_openSkinFileDialog);
   const setSkin = useActionCreator(files_setSkinFromUrl);
@@ -9712,18 +10132,18 @@ const SkinContextMenu = () => {
   const catalogOpen = useTypedSelector(state => selectors_getWindowOpen(state)(WINDOWS.SKINS));
   const toggleCatalog = useActionCreator(() => toggleWindowAndSave(WINDOWS.SKINS));
   return /*#__PURE__*/(0,jsx_runtime.jsxs)(Parent, {
-    label: "Skins",
+    label: t("skins"),
     children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: toggleCatalog,
-      label: "\u041A\u0430\u0442\u0430\u043B\u043E\u0433 \u0441\u043A\u0438\u043D\u043E\u0432\u2026",
+      label: t("skinCatalog"),
       checked: catalogOpen,
       hotkey: "Alt+K"
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: openSkinFileDialog,
-      label: "Load Skin..."
+      label: t("loadSkin")
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: loadDefaultSkin,
-      label: "<Base Skin>"
+      label: t("baseSkin")
     }), availableSkins.map(skin => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: () => setSkin(skin.url),
       label: skin.name
@@ -9734,6 +10154,7 @@ const SkinContextMenu = () => {
 ;// CONCATENATED MODULE: ./js/components/YandexMenus.tsx
 // Yaamp: пункты меню с музыкой Яндекса. Одни и те же пункты показываются
 // в главном меню, в кнопках внизу плейлиста и по клику на название плейлиста.
+
 
 
 
@@ -9757,15 +10178,19 @@ function useInvoke(channel, fallback) {
   }, [channel]);
   return [value, setValue];
 }
+function LoadingNode() {
+  const t = useT();
+  return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+    label: t("loading")
+  });
+}
 const play = (channel, data) => {
   YandexMenus_ipcRenderer.invoke(channel, data).catch(() => {});
 };
 function PlaylistItems() {
   const [playlists] = useInvoke("getUserPlaylists", []);
   if (playlists.length === 0) {
-    return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430\u2026"
-    });
+    return /*#__PURE__*/(0,jsx_runtime.jsx)(LoadingNode, {});
   }
   return /*#__PURE__*/(0,jsx_runtime.jsx)(jsx_runtime.Fragment, {
     children: playlists.map(playlist => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
@@ -9830,9 +10255,7 @@ function LandingItems() {
 }
 function NewReleaseItems() {
   const [albums] = useInvoke("getNewReleases", []);
-  if (albums.length === 0) return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-    label: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430\u2026"
-  });
+  if (albums.length === 0) return /*#__PURE__*/(0,jsx_runtime.jsx)(LoadingNode, {});
   return /*#__PURE__*/(0,jsx_runtime.jsx)(jsx_runtime.Fragment, {
     children: albums.map(album => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       label: album.title,
@@ -9844,9 +10267,7 @@ function NewReleaseItems() {
 }
 function NewPlaylistItems() {
   const [playlists] = useInvoke("getNewPlaylists", []);
-  if (playlists.length === 0) return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-    label: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430\u2026"
-  });
+  if (playlists.length === 0) return /*#__PURE__*/(0,jsx_runtime.jsx)(LoadingNode, {});
   return /*#__PURE__*/(0,jsx_runtime.jsx)(jsx_runtime.Fragment, {
     children: playlists.map(playlist => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       label: playlist.title,
@@ -9863,13 +10284,12 @@ function NewPlaylistItems() {
 function NonMusicItems({
   kind
 }) {
+  const t = useT();
   const [catalog] = useInvoke("getNonMusic", null);
-  if (catalog == null) return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-    label: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430\u2026"
-  });
+  if (catalog == null) return /*#__PURE__*/(0,jsx_runtime.jsx)(LoadingNode, {});
   const sections = catalog[kind];
   if (sections.length === 0) return /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-    label: "\u041D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u043D\u0430\u0448\u043B\u043E\u0441\u044C"
+    label: t("nothingFound")
   });
   return /*#__PURE__*/(0,jsx_runtime.jsx)(jsx_runtime.Fragment, {
     children: sections.map(section => /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
@@ -9886,44 +10306,45 @@ function NonMusicItems({
 
 // Выбор, что играть: кнопка ADD, клик по названию плейлиста, главное меню.
 function SourceMenuItems() {
+  const t = useT();
   return /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
     children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "\u041C\u043E\u044F \u0432\u043E\u043B\u043D\u0430",
+      label: t("myWave"),
       onClick: () => play("setMywave")
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "\u041C\u043D\u0435 \u043D\u0440\u0430\u0432\u0438\u0442\u0441\u044F",
+      label: t("liked"),
       onClick: () => play("setMyloved")
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u041C\u043E\u0438 \u043F\u043B\u0435\u0439\u043B\u0438\u0441\u0442\u044B",
+      label: t("myPlaylists"),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistItems, {})
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u0410\u043B\u044C\u0431\u043E\u043C\u044B",
+      label: t("albums"),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(AlbumItems, {})
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u0418\u0441\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u0438",
+      label: t("artists"),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(ArtistItems, {})
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u0421\u0442\u0430\u043D\u0446\u0438\u0438",
+      label: t("stations"),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(StationItems, {})
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u041F\u043E\u0434\u0431\u043E\u0440\u043A\u0438",
+      label: t("collections"),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(LandingItems, {})
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "\u0427\u0430\u0440\u0442",
+      label: t("chart"),
       onClick: () => play("setChart")
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u041D\u043E\u0432\u044B\u0435 \u0440\u0435\u043B\u0438\u0437\u044B",
+      label: t("newReleases"),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(NewReleaseItems, {})
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u041D\u043E\u0432\u044B\u0435 \u043F\u043B\u0435\u0439\u043B\u0438\u0441\u0442\u044B",
+      label: t("newPlaylists"),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(NewPlaylistItems, {})
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u041F\u043E\u0434\u043A\u0430\u0441\u0442\u044B",
+      label: t("podcasts"),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(NonMusicItems, {
         kind: "podcasts"
       })
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u0410\u0443\u0434\u0438\u043E\u043A\u043D\u0438\u0433\u0438",
+      label: t("audiobooks"),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(NonMusicItems, {
         kind: "books"
       })
@@ -9933,6 +10354,7 @@ function SourceMenuItems() {
 
 // Поиск исполнителей и альбомов: поле ввода прямо в меню.
 function SearchItems() {
+  const t = useT();
   const [results, setResults] = (0,react.useState)([]);
   const inputRef = (0,react.useRef)(null);
   // Меню сначала появляется скрытым и только потом встаёт на место,
@@ -9962,7 +10384,7 @@ function SearchItems() {
         className: "searchField",
         type: "text",
         id: "notClose",
-        placeholder: "\u0418\u0441\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C \u0438\u043B\u0438 \u0430\u043B\u044C\u0431\u043E\u043C",
+        placeholder: t("searchPlaceholder"),
         ref: inputRef,
         onChange: handleChange
       })
@@ -9982,10 +10404,11 @@ function SearchItems() {
 
 // «Колесо» — настройки Моей волны: занятие, характер, настроение.
 function WheelItems() {
+  const t = useT();
   const [waves, setWaves] = useInvoke("getWheelWaves", []);
   return /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
     children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C \u043A\u043E\u043B\u0435\u0441\u043E",
+      label: t("resetWheel"),
       onClick: () => {
         YandexMenus_ipcRenderer.invoke("resetWheel").then(rs => setWaves(rs || []));
       }
@@ -9998,31 +10421,32 @@ function WheelItems() {
 
 // Кнопка MISC: настройки волны, рекомендации, порядок треков.
 function WaveMenuItems() {
+  const t = useT();
   const [current] = useInvoke("nowPlaylist", {});
   const reverseList = useActionCreator(playlist_reverseList);
   const randomizeList = useActionCreator(playlist_randomizeList);
   const sortListByTitle = useActionCreator(playlist_sortListByTitle);
   return /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
     children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u041A\u043E\u043B\u0435\u0441\u043E",
+      label: t("wheel"),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(WheelItems, {})
     }), current && current.uid && /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "\u0420\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0438 \u043F\u043E \u043F\u043B\u0435\u0439\u043B\u0438\u0441\u0442\u0443",
+      label: t("playlistRecommendations"),
       onClick: () => play("setPlaylistRecomendation", {
         uid: current.uid,
         kind: current.kind,
         title: current.title
       })
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsxs)(Parent, {
-      label: "\u041F\u043E\u0440\u044F\u0434\u043E\u043A \u0442\u0440\u0435\u043A\u043E\u0432",
+      label: t("trackOrder"),
       children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-        label: "\u041F\u043E \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044E",
+        label: t("orderByTitle"),
         onClick: sortListByTitle
       }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-        label: "\u0412 \u043E\u0431\u0440\u0430\u0442\u043D\u043E\u043C \u043F\u043E\u0440\u044F\u0434\u043A\u0435",
+        label: t("orderReverse"),
         onClick: reverseList
       }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-        label: "\u041F\u0435\u0440\u0435\u043C\u0435\u0448\u0430\u0442\u044C",
+        label: t("orderShuffle"),
         onClick: randomizeList
       })]
     })]
@@ -10031,18 +10455,19 @@ function WaveMenuItems() {
 
 // Кнопка REM.
 function RemoveMenuItems() {
+  const t = useT();
   const removeSelected = useActionCreator(removeSelectedTracks);
   const crop = useActionCreator(cropPlaylist);
   const removeAll = useActionCreator(playlist_removeAllTracks);
   return /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
     children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "\u0423\u0431\u0440\u0430\u0442\u044C \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0435",
+      label: t("removeSelected"),
       onClick: removeSelected
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "\u041E\u0441\u0442\u0430\u0432\u0438\u0442\u044C \u0442\u043E\u043B\u044C\u043A\u043E \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0435",
+      label: t("keepSelected"),
       onClick: crop
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C \u043F\u043B\u0435\u0439\u043B\u0438\u0441\u0442",
+      label: t("clearPlaylist"),
       onClick: removeAll
     })]
   });
@@ -10066,12 +10491,14 @@ const {
 
 
 
+
 const IS_MAC = window.navigator.platform.startsWith("Mac");
-const HOTKEYS_HINT = IS_MAC ? "⌃⌥⌘ + ← → пробел ↑ ↓ L" : "Ctrl+Alt + ← → пробел ↑ ↓ L";
+const HOTKEYS_MODIFIER = IS_MAC ? "⌃⌥⌘" : "Ctrl+Alt";
 const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
   filePickers
 }) => {
   var _userSettings$api2, _userSettings$api3;
+  const t = useT();
   const networkConnected = useTypedSelector(getNetworkConnected);
   const genWindows = useTypedSelector(getGenWindows);
   const skinSmoothing = useTypedSelector(getSkinSmoothing);
@@ -10079,6 +10506,17 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
     type: "SET_SKIN_SMOOTHING",
     enabled
   }));
+  const languageSetting = useTypedSelector(getLanguageSetting);
+  const setLanguage = useActionCreator(setting => ({
+    type: "SET_LANGUAGE",
+    setting
+  }));
+  const chooseLanguage = setting => {
+    setLanguage(setting);
+    MainContextMenu_ipcRenderer.invoke("setLanguage", {
+      language: setting
+    }).catch(() => {});
+  };
   const lyricsInMarquee = useTypedSelector(getLyricsInMarquee);
   const setLyricsInMarquee = useActionCreator(enabled => ({
     type: "SET_LYRICS_IN_MARQUEE",
@@ -10152,7 +10590,7 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
             title: data.title
           }).then(() => {});
         },
-        label: "\u0420\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u0430\u0446\u0438\u0438 \u043F\u043E \u043F\u043B\u0435\u0439\u043B\u0438\u0441\u0442\u0443"
+        label: t("playlistRecommendations")
       })]
     }) : /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: async () => {
@@ -10162,33 +10600,33 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
       },
       label: "Yaamp"
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(SourceMenuItems, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u041A\u043E\u043B\u0435\u0441\u043E",
+      label: t("wheel"),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(WheelItems, {})
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "\u041F\u043E\u0438\u0441\u043A...",
+      label: t("searchMenu"),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(SearchItems, {})
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: async () => {
         MainContextMenu_ipcRenderer.invoke("openPlayNow").then(() => {});
       },
-      label: "\u0421\u0435\u0439\u0447\u0430\u0441 \u0438\u0433\u0440\u0430\u0435\u0442..."
+      label: t("nowPlaying")
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: async () => {
         MainContextMenu_ipcRenderer.invoke("setLike").then(() => {});
       },
-      label: "\u041B\u0430\u0439\u043A"
+      label: t("like")
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: async () => {
         MainContextMenu_ipcRenderer.invoke("setDislike").then(() => {});
       },
-      label: "\u0414\u0438\u0437\u043B\u0430\u0439\u043A"
+      label: t("dislike")
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), Object.keys(genWindows).map(i => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: genWindows[i].title,
+      label: t(`window.${i}`),
       checked: genWindows[i].open,
       onClick: () => toggleWindow(i),
       hotkey: genWindows[i].hotkey
     }, i)), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-      label: "\u0422\u0435\u043A\u0441\u0442 \u0432 \u0431\u0435\u0433\u0443\u0449\u0435\u0439 \u0441\u0442\u0440\u043E\u043A\u0435",
+      label: t("lyricsInMarquee"),
       checked: lyricsInMarquee,
       onClick: () => {
         setLyricsInMarquee(!lyricsInMarquee);
@@ -10197,7 +10635,7 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
         }).catch(() => {});
       }
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(SkinsContextMenu, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsxs)(Parent, {
-      label: "\u0423\u0432\u0435\u043B\u0438\u0447\u0435\u043D\u0438\u0435",
+      label: t("zoom"),
       children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
         onClick: async () => {
           MainContextMenu_ipcRenderer.invoke("setRatio", {
@@ -10245,19 +10683,19 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
             enabled: !skinSmoothing
           }).then(() => {});
         },
-        label: "\u0421\u0433\u043B\u0430\u0436\u0438\u0432\u0430\u0442\u044C \u0441\u043A\u0438\u043D",
+        label: t("smoothSkin"),
         checked: skinSmoothing
       })]
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "Options",
+      label: t("options"),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(components_OptionsContextMenu, {})
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Parent, {
-      label: "Playback",
+      label: t("playback"),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(components_PlaybackContextMenu, {})
     }), /*#__PURE__*/(0,jsx_runtime.jsxs)(Parent, {
-      label: "\u0423\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435",
+      label: t("controls"),
       children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-        label: "\u0413\u043B\u043E\u0431\u0430\u043B\u044C\u043D\u044B\u0435 \u0433\u043E\u0440\u044F\u0447\u0438\u0435 \u043A\u043B\u0430\u0432\u0438\u0448\u0438",
+        label: t("globalHotkeys"),
         checked: userSettings.globalHotkeys !== false,
         onClick: () => {
           const enabled = userSettings.globalHotkeys === false;
@@ -10269,10 +10707,12 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
           }).catch(() => {});
         }
       }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-        label: HOTKEYS_HINT
+        label: t("hotkeysHint", {
+          mod: HOTKEYS_MODIFIER
+        })
       }), IS_MAC && /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
         children: [/*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
-          label: "\u041D\u0430\u0437\u0432\u0430\u043D\u0438\u0435 \u0442\u0440\u0435\u043A\u0430 \u0432 \u0441\u0442\u0440\u043E\u043A\u0435 \u043C\u0435\u043D\u044E",
+          label: t("trayTitle"),
           checked: userSettings.trayTitle === true,
           onClick: () => {
             const enabled = userSettings.trayTitle !== true;
@@ -10285,11 +10725,26 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
           }
         })]
       })]
+    }), /*#__PURE__*/(0,jsx_runtime.jsxs)(Parent, {
+      label: t("language"),
+      children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+        label: t("languageAuto"),
+        checked: languageSetting === "auto",
+        onClick: () => chooseLanguage("auto")
+      }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+        label: "\u0420\u0443\u0441\u0441\u043A\u0438\u0439",
+        checked: languageSetting === "ru",
+        onClick: () => chooseLanguage("ru")
+      }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
+        label: "English",
+        checked: languageSetting === "en",
+        onClick: () => chooseLanguage("en")
+      })]
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsxs)(Parent, {
       label: "API",
       children: [/*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
         onClick: handleApiToggle,
-        label: (_userSettings$api2 = userSettings.api) !== null && _userSettings$api2 !== void 0 && _userSettings$api2.enabled ? "Выключить API" : "Включить API",
+        label: (_userSettings$api2 = userSettings.api) !== null && _userSettings$api2 !== void 0 && _userSettings$api2.enabled ? t("disableApi") : t("enableApi"),
         checked: ((_userSettings$api3 = userSettings.api) === null || _userSettings$api3 === void 0 ? void 0 : _userSettings$api3.enabled) || false
       }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)("li", {
         className: "input",
@@ -10298,7 +10753,7 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
           className: "searchField",
           type: "number",
           id: "notClose",
-          placeholder: "\u041F\u043E\u0440\u0442 (8080)",
+          placeholder: t("apiPort"),
           value: apiPort,
           onChange: handleApiPortChange,
           onBlur: handleApiPortSave,
@@ -10307,7 +10762,7 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
         })
       }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
         onClick: handleApiPortSave,
-        label: "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u043F\u043E\u0440\u0442"
+        label: t("savePort")
       })]
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: async () => {
@@ -10315,15 +10770,15 @@ const MainContextMenu = /*#__PURE__*/(0,react.memo)(({
           link: "https://yaamp.ru/donate.php"
         }).then(() => {});
       },
-      label: "\u041F\u043E\u0434\u0434\u0435\u0440\u0436\u0430\u0442\u044C \u0430\u0432\u0442\u043E\u0440\u0430 Yaamp"
+      label: t("donate")
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: async () => {
         MainContextMenu_ipcRenderer.invoke("logout").then(() => {});
       },
-      label: "\u0412\u044B\u0439\u0442\u0438 \u0438\u0437 \u0430\u043A\u043A\u0430\u0443\u043D\u0442\u0430"
+      label: t("logout")
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: close,
-      label: "Exit"
+      label: t("exit")
     })]
   });
 });
@@ -11066,7 +11521,9 @@ function Visualizer_Visualizer({
 
 
 
+
 const ActionButtons = /*#__PURE__*/(0,react.memo)(() => {
+  const t = useT();
   const previous = useActionCreator(media_previous);
   const play = useActionCreator(media_play);
   const pause = useActionCreator(media_pause);
@@ -11077,23 +11534,23 @@ const ActionButtons = /*#__PURE__*/(0,react.memo)(() => {
     children: [/*#__PURE__*/(0,jsx_runtime.jsx)("div", {
       id: "previous",
       onClick: previous,
-      title: "Previous Track"
+      title: t("tipPrevious")
     }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
       id: "play",
       onClick: play,
-      title: "Play"
+      title: t("play")
     }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
       id: "pause",
       onClick: pause,
-      title: "Pause"
+      title: t("pause")
     }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
       id: "stop",
       onClick: stop,
-      title: "Stop"
+      title: t("stop")
     }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
       id: "next",
       onClick: next,
-      title: "Next Track"
+      title: t("tipNext")
     })]
   });
 });
@@ -11104,11 +11561,13 @@ const ActionButtons = /*#__PURE__*/(0,react.memo)(() => {
 
 
 
+
 function Balance({
   style,
   className,
   id
 }) {
+  const t = useT();
   const balance = useTypedSelector(getBalance);
   const setBalance = useActionCreator(media_setBalance);
   const setFocus = useActionCreator(actionCreators_setFocus);
@@ -11125,7 +11584,7 @@ function Balance({
     onChange: e => setBalance(Number(e.target.value)),
     onMouseDown: () => setFocus("balance"),
     onMouseUp: unsetFocus,
-    title: "Balance"
+    title: t("tipBalance")
   });
 }
 ;// CONCATENATED MODULE: ./js/components/MainWindow/MainBalance.tsx
@@ -11156,12 +11615,14 @@ const MainBalance = /*#__PURE__*/(0,react.memo)(() => {
 
 
 
+
 const Close = /*#__PURE__*/(0,react.memo)(() => {
+  const t = useT();
   const close = useActionCreator(actionCreators_close);
   return /*#__PURE__*/(0,jsx_runtime.jsx)(components_ClickedDiv, {
     id: "close",
     onClick: close,
-    title: "Close"
+    title: t("tipClose")
   });
 });
 /* harmony default export */ const MainWindow_Close = (Close);
@@ -11326,6 +11787,7 @@ function SkinIcon({
 
 
 
+
 const {
   ipcRenderer: ClutterBar_ipcRenderer
 } = window.require("electron");
@@ -11401,6 +11863,7 @@ function useLiked(trackId) {
 }
 const ClutterBar = /*#__PURE__*/(0,react.memo)(() => {
   var _genWindows$WINDOWS$L, _genWindows$WINDOWS$M;
+  const t = useT();
   const genWindows = useTypedSelector(getGenWindows);
   const toggleWindow = useActionCreator(toggleWindowAndSave);
   const next = useActionCreator(media_next);
@@ -11431,7 +11894,7 @@ const ClutterBar = /*#__PURE__*/(0,react.memo)(() => {
       renderMenu: () => /*#__PURE__*/(0,jsx_runtime.jsx)(components_OptionsContextMenu, {}),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
         id: "button-o",
-        title: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438",
+        title: t("options"),
         children: /*#__PURE__*/(0,jsx_runtime.jsx)(SkinIcon, {
           icon: "menu",
           sprite: SPRITE,
@@ -11440,7 +11903,7 @@ const ClutterBar = /*#__PURE__*/(0,react.memo)(() => {
       })
     }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
       id: "button-a",
-      title: liked ? "Убрать из «Мне нравится»" : "Мне нравится",
+      title: liked ? t("unlike") : t("liked"),
       onClick: toggleLike,
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(SkinIcon, {
         icon: "heart",
@@ -11450,7 +11913,7 @@ const ClutterBar = /*#__PURE__*/(0,react.memo)(() => {
       })
     }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
       id: "button-i",
-      title: "\u0422\u0435\u043A\u0441\u0442 \u043F\u0435\u0441\u043D\u0438",
+      title: t("tipLyrics"),
       onClick: () => toggleWindow(WINDOWS.LYRICS),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(SkinIcon, {
         icon: "lyrics",
@@ -11460,7 +11923,7 @@ const ClutterBar = /*#__PURE__*/(0,react.memo)(() => {
       })
     }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
       id: "button-d",
-      title: "\u041D\u0435 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u043E\u0432\u0430\u0442\u044C \u0438 \u043F\u0440\u043E\u043F\u0443\u0441\u0442\u0438\u0442\u044C",
+      title: t("tipDislikeSkip"),
       onClick: dislike,
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(SkinIcon, {
         icon: "thumbDown",
@@ -11469,7 +11932,7 @@ const ClutterBar = /*#__PURE__*/(0,react.memo)(() => {
       })
     }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
       id: "button-v",
-      title: "\u0412\u0438\u0437\u0443\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044F",
+      title: t("tipVisualization"),
       onClick: () => toggleWindow(WINDOWS.MILKDROP),
       children: /*#__PURE__*/(0,jsx_runtime.jsx)(SkinIcon, {
         icon: "visualizer",
@@ -11488,6 +11951,7 @@ const ClutterBar = /*#__PURE__*/(0,react.memo)(() => {
 
 
 
+
 const {
   ipcRenderer: Eject_ipcRenderer
 } = window.require("electron");
@@ -11496,6 +11960,7 @@ const {
 // нажатой кнопки из скина), пока она играет. Если волна уже играет, клик
 // ставит её на паузу или продолжает. Shift+клик открывает файлы, как раньше.
 const Eject = /*#__PURE__*/(0,react.memo)(() => {
+  const t = useT();
   const openMediaFileDialog = useActionCreator(files_openMediaFileDialog);
   const pause = useActionCreator(media_pause);
   const myWave = useTypedSelector(getMyWaveActive);
@@ -11514,7 +11979,7 @@ const Eject = /*#__PURE__*/(0,react.memo)(() => {
       "wave-active": myWave
     }),
     onClick: handleClick,
-    title: "\u041C\u043E\u044F \u0432\u043E\u043B\u043D\u0430 (Shift+\u043A\u043B\u0438\u043A \u2014 \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0444\u0430\u0439\u043B\u044B)"
+    title: t("tipEject")
   });
 });
 /* harmony default export */ const MainWindow_Eject = (Eject);
@@ -11525,10 +11990,12 @@ const Eject = /*#__PURE__*/(0,react.memo)(() => {
 
 
 
+
 function toggleEqualizer() {
   return toggleWindowAndSave("equalizer");
 }
 const EqToggleButton = /*#__PURE__*/(0,react.memo)(() => {
+  const t = useT();
   const handleClick = useActionCreator(toggleEqualizer);
   const windowOpen = useTypedSelector(selectors_getWindowOpen)("equalizer");
   return /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
@@ -11537,7 +12004,7 @@ const EqToggleButton = /*#__PURE__*/(0,react.memo)(() => {
       selected: windowOpen
     }),
     onClick: handleClick,
-    title: "Toggle Graphical Equalizer"
+    title: t("tipEqualizer")
   });
 });
 /* harmony default export */ const MainWindow_EqToggleButton = (EqToggleButton);
@@ -11548,10 +12015,12 @@ const EqToggleButton = /*#__PURE__*/(0,react.memo)(() => {
 
 
 
+
 function togglePlaylist() {
   return toggleWindowAndSave("playlist");
 }
 const PlaylistToggleButton = /*#__PURE__*/(0,react.memo)(() => {
+  const t = useT();
   const selected = useTypedSelector(selectors_getWindowOpen)("playlist");
   const handleClick = useActionCreator(togglePlaylist);
   return /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
@@ -11560,7 +12029,7 @@ const PlaylistToggleButton = /*#__PURE__*/(0,react.memo)(() => {
       selected
     }),
     onClick: handleClick,
-    title: "Toggle Playlist Editor"
+    title: t("tipPlaylist")
   });
 });
 /* harmony default export */ const MainWindow_PlaylistToggleButton = (PlaylistToggleButton);
@@ -11842,6 +12311,7 @@ function LyricsMarquee({
 
 
 
+
 const {
   ipcRenderer: Marquee_ipcRenderer
 } = window.require("electron");
@@ -11951,6 +12421,7 @@ function useLyricsForMarquee() {
 function LyricsMode({
   lyrics
 }) {
+  const t = useT();
   const elapsed = useTypedSelector(getTimeElapsed);
   const playing = useTypedSelector(getMediaIsPlaying);
   const track = useTypedSelector(getCurrentTrack);
@@ -11959,7 +12430,7 @@ function LyricsMode({
     id: "marquee",
     className: "text",
     onDoubleClick: () => Marquee_ipcRenderer.invoke("openPlayNow"),
-    title: "\u0414\u0432\u043E\u0439\u043D\u043E\u0439 \u043A\u043B\u0438\u043A \u2014 \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0432 \u042F\u043D\u0434\u0435\u043A\u0441 \u041C\u0443\u0437\u044B\u043A\u0435",
+    title: t("tipOpenInYandex"),
     children: /*#__PURE__*/(0,jsx_runtime.jsx)(LyricsMarquee, {
       lyrics: lyrics,
       title: name,
@@ -11978,6 +12449,7 @@ const Marquee = /*#__PURE__*/react.memo(() => {
   return /*#__PURE__*/(0,jsx_runtime.jsx)(TitleMarquee, {});
 });
 const TitleMarquee = () => {
+  const t = useT();
   const text = useTypedSelector(getMarqueeText);
   const doubled = useTypedSelector(getDoubled);
   const marqueeStep = useTypedSelector(getMarqueeStep);
@@ -11998,7 +12470,7 @@ const TitleMarquee = () => {
     className: "text",
     onMouseDown: handleMouseDown,
     onDoubleClick: () => Marquee_ipcRenderer.invoke("openPlayNow"),
-    title: "\u0414\u0432\u043E\u0439\u043D\u043E\u0439 \u043A\u043B\u0438\u043A \u2014 \u043E\u0442\u043A\u0440\u044B\u0442\u044C \u0432 \u042F\u043D\u0434\u0435\u043A\u0441 \u041C\u0443\u0437\u044B\u043A\u0435",
+    title: t("tipOpenInYandex"),
     children: /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
       style: {
         whiteSpace: "nowrap",
@@ -12048,6 +12520,7 @@ const MonoStereo = /*#__PURE__*/(0,react.memo)(() => {
 
 
 
+
 function usePosition() {
   const duration = useTypedSelector(getDuration);
   const timeElapsed = useTypedSelector(getTimeElapsed);
@@ -12058,6 +12531,7 @@ function usePosition() {
   return [position, displayedPosition];
 }
 const Position = /*#__PURE__*/(0,react.memo)(() => {
+  const t = useT();
   const [position, displayedPosition] = usePosition();
   const dispatch = useTypedDispatch();
   const seekToPercentComplete = (0,react.useCallback)(e => {
@@ -12101,7 +12575,7 @@ const Position = /*#__PURE__*/(0,react.memo)(() => {
 
     onMouseUp: seekToPercentComplete,
     onMouseDown: setPosition,
-    title: "Seeking Bar"
+    title: t("tipSeek")
   });
 });
 /* harmony default export */ const MainWindow_Position = (Position);
@@ -12114,13 +12588,15 @@ const Position = /*#__PURE__*/(0,react.memo)(() => {
 
 
 
+
 const Repeat = /*#__PURE__*/(0,react.memo)(() => {
+  const t = useT();
   const repeat = useTypedSelector(getRepeat);
   const handleClick = useActionCreator(media_toggleRepeat);
   return /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenuWraper, {
     renderContents: () => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       checked: repeat,
-      label: "Repeat",
+      label: t("repeat"),
       onClick: handleClick,
       hotkey: "(R)"
     }),
@@ -12130,7 +12606,7 @@ const Repeat = /*#__PURE__*/(0,react.memo)(() => {
         selected: repeat
       }),
       onClick: handleClick,
-      title: "Toggle Repeat"
+      title: t("tipRepeat")
     })
   });
 });
@@ -12141,13 +12617,15 @@ const Repeat = /*#__PURE__*/(0,react.memo)(() => {
 
 
 
+
 const Shade = /*#__PURE__*/(0,react.memo)(() => {
+  const t = useT();
   const handleClick = useActionCreator(windows_toggleMainWindowShadeMode);
   return /*#__PURE__*/(0,jsx_runtime.jsx)(components_ClickedDiv, {
     id: "shade",
     onMouseDown: handleClick,
     onDoubleClick: e => e.stopPropagation(),
-    title: "Toggle Windowshade Mode"
+    title: t("tipShade")
   });
 });
 /* harmony default export */ const MainWindow_Shade = (Shade);
@@ -12157,11 +12635,13 @@ const Shade = /*#__PURE__*/(0,react.memo)(() => {
 
 
 
+
 const Minimize = /*#__PURE__*/(0,react.memo)(() => {
+  const t = useT();
   const minimize = useActionCreator(actionCreators_minimize);
   return /*#__PURE__*/(0,jsx_runtime.jsx)(components_ClickedDiv, {
     id: "minimize",
-    title: "Minimize",
+    title: t("tipMinimize"),
     onClick: minimize
   });
 });
@@ -12175,13 +12655,15 @@ const Minimize = /*#__PURE__*/(0,react.memo)(() => {
 
 
 
+
 const Shuffle = /*#__PURE__*/(0,react.memo)(() => {
+  const t = useT();
   const shuffle = useTypedSelector(getShuffle);
   const handleClick = useActionCreator(media_toggleShuffle);
   return /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenuWraper, {
     renderContents: () => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       checked: shuffle,
-      label: "Shuffle",
+      label: t("shuffle"),
       onClick: handleClick,
       hotkey: "(S)"
     }),
@@ -12191,7 +12673,7 @@ const Shuffle = /*#__PURE__*/(0,react.memo)(() => {
         selected: shuffle
       }),
       onClick: handleClick,
-      title: "Toggle Shuffle"
+      title: t("tipShuffle")
     })
   });
 });
@@ -12240,11 +12722,13 @@ const Time = /*#__PURE__*/(0,react.memo)(() => {
 
 
 
+
 function Volume({
   id,
   style,
   className
 }) {
+  const t = useT();
   const volume = useTypedSelector(getVolume);
   const setFocus = useActionCreator(actionCreators_setFocus);
   const unsetFocus = useActionCreator(actionCreators_unsetFocus);
@@ -12261,7 +12745,7 @@ function Volume({
     onChange: e => setVolume(Number(e.target.value)),
     onMouseDown: () => setFocus("volume"),
     onMouseUp: unsetFocus,
-    title: "Volume Bar"
+    title: t("tipVolume")
   });
 }
 ;// CONCATENATED MODULE: ./js/components/MainWindow/MainVolume.tsx
@@ -12322,6 +12806,7 @@ var main_window = __webpack_require__(6289);
 
 
 
+
 const {
   ipcRenderer: MainWindow_ipcRenderer
 } = window.require('electron');
@@ -12332,6 +12817,7 @@ const MainWindow = /*#__PURE__*/react.memo(({
   analyser,
   filePickers
 }) => {
+  const t = useT();
   const mainShade = useTypedSelector(selectors_getWindowShade)("main");
   const status = useTypedSelector(getMediaStatus);
   const focused = useTypedSelector(getFocusedWindow);
@@ -12373,7 +12859,7 @@ const MainWindow = /*#__PURE__*/react.memo(({
           }),
           children: /*#__PURE__*/(0,jsx_runtime.jsx)(components_ClickedDiv, {
             id: "option",
-            title: "Winamp Menu"
+            title: t("tipMenu")
           })
         }), mainShade && /*#__PURE__*/(0,jsx_runtime.jsx)(components_MiniTime, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(MainWindow_Minimize, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(MainWindow_Shade, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(MainWindow_Close, {})]
       }), /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
@@ -12519,6 +13005,7 @@ function PlaylistShade() {
 
 
 
+
 function PlaylistButton({
   id,
   title,
@@ -12555,31 +13042,32 @@ const rectAt = x => ({
   height: 18
 });
 function PlaylistLeftButtons() {
+  const t = useT();
   return /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
     children: [/*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistButton, {
       id: "playlist-add-menu",
-      title: "\u0427\u0442\u043E \u0438\u0433\u0440\u0430\u0442\u044C",
+      title: t("tipWhatToPlay"),
       icon: "music",
       sprite: LEFT,
       rect: rectAt(14),
       renderMenu: () => /*#__PURE__*/(0,jsx_runtime.jsx)(SourceMenuItems, {})
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistButton, {
       id: "playlist-remove-menu",
-      title: "\u0423\u0431\u0440\u0430\u0442\u044C \u0442\u0440\u0435\u043A\u0438",
+      title: t("tipRemoveTracks"),
       icon: "trash",
       sprite: LEFT,
       rect: rectAt(43),
       renderMenu: () => /*#__PURE__*/(0,jsx_runtime.jsx)(RemoveMenuItems, {})
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistButton, {
       id: "playlist-selection-menu",
-      title: "\u041F\u043E\u0438\u0441\u043A",
+      title: t("search"),
       icon: "search",
       sprite: LEFT,
       rect: rectAt(72),
       renderMenu: () => /*#__PURE__*/(0,jsx_runtime.jsx)(SearchItems, {})
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistButton, {
       id: "playlist-misc-menu",
-      title: "\u041D\u0430\u0441\u0442\u0440\u043E\u0439\u043A\u0438 \u0432\u043E\u043B\u043D\u044B \u0438 \u043F\u043E\u0440\u044F\u0434\u043E\u043A \u0442\u0440\u0435\u043A\u043E\u0432",
+      title: t("tipWaveSettings"),
       icon: "sliders",
       sprite: LEFT,
       rect: rectAt(101),
@@ -12588,10 +13076,11 @@ function PlaylistLeftButtons() {
   });
 }
 function PlaylistListButton() {
+  const t = useT();
   // Кнопка LIST OPTS: правый угол шириной 150, кнопка в 22 пикселях от края.
   return /*#__PURE__*/(0,jsx_runtime.jsx)(PlaylistButton, {
     id: "playlist-list-menu",
-    title: "\u041C\u043E\u0438 \u043F\u043B\u0435\u0439\u043B\u0438\u0441\u0442\u044B",
+    title: t("myPlaylists"),
     icon: "playlist",
     sprite: RIGHT,
     rect: rectAt(150 - 22 - 22),
@@ -12768,6 +13257,7 @@ const TrackTitle = ({
 
 
 
+
 const {
   ipcRenderer: TrackContextMenu_ipcRenderer,
   clipboard
@@ -12785,6 +13275,7 @@ function TrackContextMenu({
   trackId
 }) {
   var _ref, _info$title, _info$playlists, _info$artists, _info$albums;
+  const t = useT();
   const track = useTypedSelector(getTracks)[trackId];
   const currentTrackId = useTypedSelector(getCurrentTrackId);
   const playTrackNow = useActionCreator(media_playTrackNow);
@@ -12808,7 +13299,7 @@ function TrackContextMenu({
   }
   const play = /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
     onClick: () => playTrackNow(trackId),
-    label: "\u0418\u0433\u0440\u0430\u0442\u044C"
+    label: t("play")
   });
   if (!yandex) {
     return play;
@@ -12837,23 +13328,23 @@ function TrackContextMenu({
         trackId: url,
         like: !(info !== null && info !== void 0 && info.liked)
       }),
-      label: info !== null && info !== void 0 && info.liked ? "Убрать из «Мне нравится»" : "Мне нравится"
+      label: info !== null && info !== void 0 && info.liked ? t("unlike") : t("liked")
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: dislike,
-      label: "\u041D\u0435 \u0440\u0435\u043A\u043E\u043C\u0435\u043D\u0434\u043E\u0432\u0430\u0442\u044C"
+      label: t("dontRecommend")
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: () => invoke("trackWave", {
         trackId: url,
         title
       }),
-      label: "\u041C\u043E\u044F \u0432\u043E\u043B\u043D\u0430 \u043F\u043E \u0442\u0440\u0435\u043A\u0443"
+      label: t("waveByTrack")
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: () => invoke("similarTracks", {
         trackId: url
       }),
-      label: "\u041F\u043E\u0445\u043E\u0436\u0438\u0435 \u0442\u0440\u0435\u043A\u0438"
+      label: t("similarTracks")
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsxs)(Parent, {
-      label: "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0432 \u043F\u043B\u0435\u0439\u043B\u0438\u0441\u0442",
+      label: t("addToPlaylist"),
       children: [((_info$playlists = info === null || info === void 0 ? void 0 : info.playlists) !== null && _info$playlists !== void 0 ? _info$playlists : []).map(playlist => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
         onClick: () => invoke("addToPlaylist", {
           trackId: url,
@@ -12867,7 +13358,7 @@ function TrackContextMenu({
           className: "searchField",
           id: "notClose",
           type: "text",
-          placeholder: "\u041D\u043E\u0432\u044B\u0439 \u043F\u043B\u0435\u0439\u043B\u0438\u0441\u0442\u2026 \u23CE",
+          placeholder: t("newPlaylist"),
           value: newPlaylist,
           onChange: e => setNewPlaylist(e.target.value),
           onKeyDown: e => {
@@ -12880,15 +13371,19 @@ function TrackContextMenu({
         id: artist.id,
         title: artist.name
       }),
-      label: `Исполнитель: ${artist.name}`
+      label: t("artistName", {
+        value: artist.name
+      })
     }, artist.id)), ((_info$albums = info === null || info === void 0 ? void 0 : info.albums) !== null && _info$albums !== void 0 ? _info$albums : []).map(album => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: () => invoke("setAlbum", {
         id: album.id
       }),
-      label: `Альбом: ${album.title}`
+      label: t("albumTitle", {
+        value: album.title
+      })
     }, album.id)), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
       onClick: () => clipboard.writeText(`https://music.yandex.ru/track/${url.split(":")[0]}`),
-      label: "\u041A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0441\u0441\u044B\u043B\u043A\u0443"
+      label: t("copyLink")
     })]
   });
 }
@@ -13019,12 +13514,14 @@ function TrackList() {
 
 
 
+
 // Yaamp: строка над треками с названием источника плейлиста
 // («Моя волна», «Мне нравится», имя плейлиста или альбома).
 // Клик по ней открывает выбор, что играть.
 
 
 function PlaylistSourceHeader() {
+  const t = useT();
   const source = useTypedSelector(getPlaylistSource);
   const style = useTypedSelector(getSkinPlaylistStyle);
   if (!source) {
@@ -13033,7 +13530,9 @@ function PlaylistSourceHeader() {
   return /*#__PURE__*/(0,jsx_runtime.jsxs)(ContextMenuWraper, {
     openOnClick: true,
     className: "playlist-source",
-    title: `${source} — нажмите, чтобы выбрать, что играть`,
+    title: t("tipSourceHeader", {
+      source
+    }),
     style: {
       color: style.current
     },
@@ -13610,7 +14109,9 @@ function drawEqLine({
 
 
 
+
 const PresetsContextMenu = () => {
+  const t = useT();
   const openEqfFileDialog = useActionCreator(files_openEqfFileDialog);
   const downloadPreset = useActionCreator(files_downloadPreset);
   const setEqFromObject = useActionCreator(files_setEqFromObject);
@@ -13619,17 +14120,17 @@ const PresetsContextMenu = () => {
     id: "presets-context",
     renderMenu: () => /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
       children: [/*#__PURE__*/(0,jsx_runtime.jsxs)(Parent, {
-        label: "Load",
+        label: t("presetLoad"),
         children: [builtin_namespaceObject.u.map(preset => /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
           onClick: () => setEqFromObject(preset),
           label: preset.name
         }, preset.name)), /*#__PURE__*/(0,jsx_runtime.jsx)(ContextMenu_Hr, {}), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
           onClick: openEqfFileDialog,
-          label: "From Eqf..."
+          label: t("presetFromEqf")
         })]
       }), /*#__PURE__*/(0,jsx_runtime.jsx)(Node, {
         onClick: downloadPreset,
-        label: "Save"
+        label: t("presetSave")
       })]
     }),
     children: /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
@@ -13778,6 +14279,7 @@ var now_playing_window = __webpack_require__(5718);
 
 
 
+
 const {
   ipcRenderer: NowPlayingWindow_ipcRenderer
 } = window.require("electron");
@@ -13829,7 +14331,7 @@ function formatDuration(ms) {
 function formatDate(dateStr) {
   if (!dateStr) return "—";
   try {
-    return new Date(dateStr).toLocaleDateString("ru-RU");
+    return new Date(dateStr).toLocaleDateString(dateLocale());
   } catch {
     return dateStr;
   }
@@ -13864,12 +14366,13 @@ function TrackActions({
   theme
 }) {
   var _track$artists, _track$artists$;
+  const t = useT();
   const artistId = track === null || track === void 0 ? void 0 : (_track$artists = track.artists) === null || _track$artists === void 0 ? void 0 : (_track$artists$ = _track$artists[0]) === null || _track$artists$ === void 0 ? void 0 : _track$artists$.id;
   const disabled = track == null;
   return /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
     className: "now-playing-actions",
     children: [/*#__PURE__*/(0,jsx_runtime.jsx)(ActionIcon, {
-      label: "\u041B\u0430\u0439\u043A",
+      label: t("like"),
       color: theme.accent,
       disabled: disabled,
       onClick: () => {
@@ -13884,7 +14387,7 @@ function TrackActions({
         })
       })
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ActionIcon, {
-      label: "\u0414\u0438\u0437\u043B\u0430\u0439\u043A",
+      label: t("dislike"),
       color: theme.accent,
       disabled: disabled,
       onClick: () => {
@@ -13899,7 +14402,7 @@ function TrackActions({
         })
       })
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ActionIcon, {
-      label: "\u0422\u0440\u0435\u043A\u0438 \u0438\u0441\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044F",
+      label: t("artistTracks"),
       color: theme.accent,
       disabled: disabled || artistId == null,
       onClick: () => {
@@ -13918,7 +14421,7 @@ function TrackActions({
         })
       })
     }), /*#__PURE__*/(0,jsx_runtime.jsx)(ActionIcon, {
-      label: "\u041F\u043E\u0434\u0435\u043B\u0438\u0442\u044C\u0441\u044F",
+      label: t("share"),
       color: theme.accent,
       disabled: disabled,
       onClick: () => {
@@ -13940,6 +14443,7 @@ function TrackInfoContent({
   theme
 }) {
   var _track$artists2, _track$albums2, _album$labels;
+  const t = useT();
   if (!track) {
     return /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
       className: "now-playing-empty",
@@ -13947,7 +14451,7 @@ function TrackInfoContent({
         backgroundColor: theme.background,
         color: theme.label
       },
-      children: "\u041D\u0435\u0442 \u0430\u043A\u0442\u0438\u0432\u043D\u043E\u0433\u043E \u0442\u0440\u0435\u043A\u0430"
+      children: t("noTrack")
     });
   }
   const artists = ((_track$artists2 = track.artists) === null || _track$artists2 === void 0 ? void 0 : _track$artists2.map(a => a.name).join(", ")) || "—";
@@ -13982,7 +14486,7 @@ function TrackInfoContent({
           style: {
             color: theme.label
           },
-          children: "\u0418\u0441\u043F\u043E\u043B\u043D\u0438\u0442\u0435\u043B\u044C"
+          children: t("artist")
         }), /*#__PURE__*/(0,jsx_runtime.jsx)("span", {
           className: "now-playing-value",
           children: artists
@@ -13995,7 +14499,7 @@ function TrackInfoContent({
             style: {
               color: theme.label
             },
-            children: "\u0410\u043B\u044C\u0431\u043E\u043C"
+            children: t("album")
           }), /*#__PURE__*/(0,jsx_runtime.jsx)("span", {
             className: "now-playing-value",
             children: album.title
@@ -14007,7 +14511,7 @@ function TrackInfoContent({
             style: {
               color: theme.label
             },
-            children: "\u0422\u0438\u043F"
+            children: t("type")
           }), /*#__PURE__*/(0,jsx_runtime.jsx)("span", {
             className: "now-playing-value",
             children: album.type || "—"
@@ -14019,7 +14523,7 @@ function TrackInfoContent({
             style: {
               color: theme.label
             },
-            children: "\u0416\u0430\u043D\u0440"
+            children: t("genre")
           }), /*#__PURE__*/(0,jsx_runtime.jsx)("span", {
             className: "now-playing-value",
             children: album.genre || track.genre || "—"
@@ -14031,7 +14535,7 @@ function TrackInfoContent({
             style: {
               color: theme.label
             },
-            children: "\u0413\u043E\u0434"
+            children: t("year")
           }), /*#__PURE__*/(0,jsx_runtime.jsx)("span", {
             className: "now-playing-value",
             children: album.year || "—"
@@ -14043,7 +14547,7 @@ function TrackInfoContent({
             style: {
               color: theme.label
             },
-            children: "\u0420\u0435\u043B\u0438\u0437"
+            children: t("release")
           }), /*#__PURE__*/(0,jsx_runtime.jsx)("span", {
             className: "now-playing-value",
             children: formatDate(album.releaseDate)
@@ -14055,7 +14559,7 @@ function TrackInfoContent({
             style: {
               color: theme.label
             },
-            children: "\u041B\u0435\u0439\u0431\u043B"
+            children: t("label")
           }), /*#__PURE__*/(0,jsx_runtime.jsx)("span", {
             className: "now-playing-value",
             children: album.labels.map(l => l.name).join(", ")
@@ -14068,7 +14572,7 @@ function TrackInfoContent({
           style: {
             color: theme.label
           },
-          children: "\u0414\u043B\u0438\u0442\u0435\u043B\u044C\u043D\u043E\u0441\u0442\u044C"
+          children: t("duration")
         }), /*#__PURE__*/(0,jsx_runtime.jsx)("span", {
           className: "now-playing-value",
           children: formatDuration(track.durationMs)
@@ -14121,6 +14625,7 @@ var history_window = __webpack_require__(8426);
 
 
 
+
 const {
   ipcRenderer: HistoryWindow_ipcRenderer
 } = window.require("electron");
@@ -14133,14 +14638,14 @@ function HistoryWindow_formatDuration(ms) {
 }
 function formatPlayedAt(timestamp) {
   const date = new Date(timestamp);
-  const time = date.toLocaleTimeString("ru-RU", {
+  const time = date.toLocaleTimeString(dateLocale(), {
     hour: "2-digit",
     minute: "2-digit"
   });
   if (date.toDateString() === new Date().toDateString()) {
     return time;
   }
-  return `${date.toLocaleDateString("ru-RU", {
+  return `${date.toLocaleDateString(dateLocale(), {
     day: "2-digit",
     month: "2-digit"
   })} ${time}`;
@@ -14150,6 +14655,7 @@ function HistoryWindow_coverUrl(uri) {
   return `https://${uri.replace("%%", "50x50")}`;
 }
 function HistoryWindow() {
+  const t = useT();
   const [entries, setEntries] = (0,react.useState)([]);
   const [selected, setSelected] = (0,react.useState)(null);
   const loadMediaFile = useActionCreator(files_loadMediaFile);
@@ -14188,14 +14694,14 @@ function HistoryWindow() {
       className: "history-content",
       children: [entries.length === 0 ? /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
         className: "history-empty",
-        children: "\u0418\u0441\u0442\u043E\u0440\u0438\u044F \u043F\u0443\u0441\u0442\u0430"
+        children: t("historyEmpty")
       }) : /*#__PURE__*/(0,jsx_runtime.jsx)("ul", {
         className: "history-list",
         children: entries.map((entry, i) => {
           const cover = HistoryWindow_coverUrl(entry.coverUri);
           return /*#__PURE__*/(0,jsx_runtime.jsxs)("li", {
             className: i === selected ? "history-item selected" : "history-item",
-            title: "\u0414\u0432\u043E\u0439\u043D\u043E\u0439 \u043A\u043B\u0438\u043A \u2014 \u0432\u043E\u0441\u043F\u0440\u043E\u0438\u0437\u0432\u0435\u0441\u0442\u0438",
+            title: t("historyPlay"),
             onClick: () => setSelected(i),
             onDoubleClick: () => playEntry(entry),
             children: [cover ? /*#__PURE__*/(0,jsx_runtime.jsx)("img", {
@@ -14226,8 +14732,10 @@ function HistoryWindow() {
         })
       }), /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
         className: "history-footer",
-        children: [/*#__PURE__*/(0,jsx_runtime.jsxs)("span", {
-          children: [entries.length, " \u0442\u0440."]
+        children: [/*#__PURE__*/(0,jsx_runtime.jsx)("span", {
+          children: t("historyCount", {
+            count: entries.length
+          })
         }), /*#__PURE__*/(0,jsx_runtime.jsx)("button", {
           type: "button",
           className: "history-clear-btn",
@@ -14235,7 +14743,7 @@ function HistoryWindow() {
           onClick: () => {
             HistoryWindow_ipcRenderer.invoke("clearHistory");
           },
-          children: "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C"
+          children: t("clear")
         })]
       })]
     })
@@ -14244,6 +14752,7 @@ function HistoryWindow() {
 // EXTERNAL MODULE: ./css/lyrics-window.css
 var lyrics_window = __webpack_require__(3714);
 ;// CONCATENATED MODULE: ./js/components/LyricsWindow/index.tsx
+
 
 
 
@@ -14279,6 +14788,7 @@ function activeLineIndex(lines, elapsed) {
 }
 function LyricsContent() {
   var _tracks$currentTrackI, _tracks$currentTrackI2;
+  const t = useT();
   const currentTrackId = useTypedSelector(getCurrentTrackId);
   const tracks = useTypedSelector(getTracks);
   const elapsed = useTypedSelector(getTimeElapsed);
@@ -14343,7 +14853,7 @@ function LyricsContent() {
     fontFamily: `${style.font}, Arial, sans-serif`
   };
   let message = null;
-  if (!url) message = "Ничего не играет";else if (!LyricsWindow_isYandexTrackId(url)) message = "Для локальных файлов текста нет";else if (state.status === "error") message = "Не удалось загрузить текст";else if (!lyrics) message = "Загрузка текста…";else if (lyrics.lines.length === 0) message = "Текста для этого трека нет";
+  if (!url) message = t("lyricsNothingPlaying");else if (!LyricsWindow_isYandexTrackId(url)) message = t("lyricsLocalFile");else if (state.status === "error") message = t("lyricsError");else if (!lyrics) message = t("lyricsLoading");else if (lyrics.lines.length === 0) message = t("lyricsNone");
   return /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
     className: "lyrics-content",
     style: colors,
@@ -14364,17 +14874,21 @@ function LyricsContent() {
         style: i === active ? {
           color: style.current
         } : undefined,
-        title: line.time != null ? "Перемотать сюда" : undefined,
+        title: line.time != null ? t("lyricsSeek") : undefined,
         onClick: () => {
           if (line.time != null) seekToTime(line.time);
         },
         children: line.text || " "
       }, i)), (lyrics.writers.length > 0 || lyrics.provider) && /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
         className: "lyrics-credits",
-        children: [lyrics.writers.length > 0 && /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
-          children: ["\u0410\u0432\u0442\u043E\u0440\u044B: ", lyrics.writers.join(", ")]
-        }), lyrics.provider && /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
-          children: ["\u0418\u0441\u0442\u043E\u0447\u043D\u0438\u043A: ", lyrics.provider]
+        children: [lyrics.writers.length > 0 && /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+          children: t("lyricsWriters", {
+            value: lyrics.writers.join(", ")
+          })
+        }), lyrics.provider && /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
+          children: t("lyricsSource", {
+            value: lyrics.provider
+          })
         })]
       })]
     })
@@ -14392,6 +14906,7 @@ function LyricsWindow() {
 // EXTERNAL MODULE: ./css/skin-catalog-window.css
 var skin_catalog_window = __webpack_require__(5575);
 ;// CONCATENATED MODULE: ./js/components/SkinCatalogWindow/index.tsx
+
 
 
 
@@ -14459,6 +14974,7 @@ function skinName(filename) {
   return filename.replace(/\.(wsz|zip|wal)$/i, "").replace(/[_]+/g, " ");
 }
 function SkinCatalog() {
+  const t = useT();
   const style = useTypedSelector(getSkinPlaylistStyle);
   const setSkinFromUrl = useActionCreator(files_setSkinFromUrl);
   const [query, setQuery] = (0,react.useState)("");
@@ -14562,21 +15078,21 @@ function SkinCatalog() {
   if (status === "error" && skins.length === 0) {
     message = /*#__PURE__*/(0,jsx_runtime.jsxs)(jsx_runtime.Fragment, {
       children: [/*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-        children: "\u041D\u0435\u0442 \u0441\u0432\u044F\u0437\u0438 \u0441 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u043E\u043C \u0441\u043A\u0438\u043D\u043E\u0432"
+        children: t("catalogOffline")
       }), /*#__PURE__*/(0,jsx_runtime.jsx)("button", {
         className: "skin-catalog-button",
         style: inputColors,
         onClick: retry,
-        children: "\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C"
+        children: t("retry")
       })]
     });
   } else if (status === "done" && skins.length === 0) {
     message = /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      children: "\u041D\u0438\u0447\u0435\u0433\u043E \u043D\u0435 \u043D\u0430\u0448\u043B\u043E\u0441\u044C"
+      children: t("nothingFound")
     });
   } else if (skins.length === 0) {
     message = /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
-      children: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430\u2026"
+      children: t("loading")
     });
   }
   return /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
@@ -14588,7 +15104,7 @@ function SkinCatalog() {
         className: "skin-catalog-search",
         style: inputColors,
         type: "search",
-        placeholder: "\u041F\u043E\u0438\u0441\u043A \u0441\u043A\u0438\u043D\u043E\u0432",
+        placeholder: t("catalogSearch"),
         value: query,
         onChange: e => setQuery(e.target.value),
         onKeyDown: e => e.stopPropagation()
@@ -14597,8 +15113,8 @@ function SkinCatalog() {
         style: inputColors,
         onClick: applyRandom,
         disabled: randomBusy,
-        title: "\u041F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u044C \u0441\u043B\u0443\u0447\u0430\u0439\u043D\u044B\u0439 \u0441\u043A\u0438\u043D \u0438\u0437 \u043C\u0443\u0437\u0435\u044F",
-        children: "\u0421\u043B\u0443\u0447\u0430\u0439\u043D\u044B\u0439"
+        title: t("catalogRandomTip"),
+        children: t("catalogRandom")
       })]
     }), /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
       className: "skin-catalog-list",
@@ -14616,7 +15132,9 @@ function SkinCatalog() {
           style: skin.md5 === applied ? {
             outlineColor: style.current
           } : undefined,
-          title: `${skinName(skin.filename)} — применить`,
+          title: t("catalogApply", {
+            name: skinName(skin.filename)
+          }),
           onClick: () => apply(skin),
           children: [/*#__PURE__*/(0,jsx_runtime.jsx)("img", {
             src: skin.screenshot_url,
@@ -14630,19 +15148,19 @@ function SkinCatalog() {
         }, skin.md5))
       }), skins.length > 0 && status === "loading" && /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
         className: "skin-catalog-more",
-        children: "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430\u2026"
+        children: t("loading")
       }), skins.length > 0 && status === "error" && /*#__PURE__*/(0,jsx_runtime.jsxs)("div", {
         className: "skin-catalog-more",
-        children: ["\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C", " ", /*#__PURE__*/(0,jsx_runtime.jsx)("button", {
+        children: [t("catalogLoadFailed"), " ", /*#__PURE__*/(0,jsx_runtime.jsx)("button", {
           className: "skin-catalog-button",
           style: inputColors,
           onClick: retry,
-          children: "\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C"
+          children: t("retry")
         })]
       })]
     }), /*#__PURE__*/(0,jsx_runtime.jsx)("div", {
       className: "skin-catalog-footer",
-      children: "\u0421\u043A\u0438\u043D\u044B \u0438\u0437 Winamp Skin Museum"
+      children: t("catalogFooter")
     })]
   });
 }
@@ -16941,6 +17459,7 @@ class Disposable {
 
 
 
+
 // Return a promise that resolves when the store matches a predicate.
 // TODO #leak
 const storeHas = (store, predicate) => new Promise(resolve => {
@@ -17027,6 +17546,10 @@ class Winamp {
       handleSaveListEvent
     });
     startEqAuto(this.store);
+
+    // Строки вне компонентов (бегущая строка, сообщения) берут язык отсюда.
+    setCurrentLanguage(this.store.getState().display.language);
+    this.store.subscribe(() => setCurrentLanguage(this.store.getState().display.language));
     if (navigator.onLine) {
       this.store.dispatch({
         type: NETWORK_CONNECTED
@@ -54520,8 +55043,8 @@ async function parseFile(filePath, options = {}) {
     throw new Error('To load Web API File objects use parseBlob instead. For loading files, you need to import with the "node" condition is set.');
 }
 //# sourceMappingURL=core.js.map
-// EXTERNAL MODULE: ./js/webampLazy.tsx + 155 modules
-var webampLazy = __webpack_require__(4946);
+// EXTERNAL MODULE: ./js/webampLazy.tsx + 156 modules
+var webampLazy = __webpack_require__(9886);
 ;// CONCATENATED MODULE: ./js/webamp.js
 
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }

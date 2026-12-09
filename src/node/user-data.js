@@ -13,6 +13,8 @@ const DEFAULT_SETTINGS = {
   globalHotkeys: true,
   transition: 'gapless',
   trayTitle: false,
+  // Язык интерфейса: auto (как в системе), ru или en.
+  language: 'auto',
   api: { enabled: false, port: 8080 },
   wheelSeeds: ['user:onyourwave'],
 };

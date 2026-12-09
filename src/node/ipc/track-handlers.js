@@ -3,6 +3,7 @@
 
 const playbackState = require('../playback-state');
 const controls = require('../player-controls');
+const { t } = require('../i18n');
 
 function registerTrackHandlers({ client, handle, sendToRenderer, sources, playSource }) {
   const { accountData } = playbackState;
@@ -25,7 +26,7 @@ function registerTrackHandlers({ client, handle, sendToRenderer, sources, playSo
 
   const getTrack = async (trackId) => {
     const { result } = await client.tracks.getTracks({ 'track-ids': [trackId] });
-    if (!result[0]) throw new Error(`Трек ${trackId} не найден`);
+    if (!result[0]) throw new Error(t('trackNotFound', { id: trackId }));
     return result[0];
   };
 
@@ -41,7 +42,7 @@ function registerTrackHandlers({ client, handle, sendToRenderer, sources, playSo
     sources.sendFeedback(like ? 'like' : 'unlike', id);
     sendToRenderer('likeChanged', { trackId: id, liked: like });
     controls.likeChanged(id, like);
-    sendToRenderer('showMessage', like ? 'Добавлено в «Мне нравится»' : 'Убрано из «Мне нравится»');
+    sendToRenderer('showMessage', like ? t('addedToLiked') : t('removedFromLiked'));
   };
 
   const dislike = async (trackId) => {
@@ -51,7 +52,7 @@ function registerTrackHandlers({ client, handle, sendToRenderer, sources, playSo
     sources.sendFeedback('dislike', id);
     sendToRenderer('likeChanged', { trackId: id, liked: false });
     controls.likeChanged(id, false);
-    sendToRenderer('showMessage', 'Больше не будем рекомендовать');
+    sendToRenderer('showMessage', t('wontRecommend'));
   };
 
   // Собственные плейлисты пользователя, в которые можно добавлять треки.
@@ -96,7 +97,7 @@ function registerTrackHandlers({ client, handle, sendToRenderer, sources, playSo
     await playSource({
       type: 'wave',
       seeds: [`track:${trackId}`],
-      title: title ? `Волна по треку «${title}»` : 'Волна по треку',
+      title: title ? t('sourceTrackWaveFor', { title }) : t('sourceTrackWave'),
     });
     return true;
   });
@@ -112,7 +113,7 @@ function registerTrackHandlers({ client, handle, sendToRenderer, sources, playSo
       client.playlists.getPlaylistById(uid(), kind),
     ]);
     await insertTrack(kind, playlist.revision, playlist.trackCount, track);
-    sendToRenderer('showMessage', `Добавлено в «${playlist.title}»`);
+    sendToRenderer('showMessage', t('addedToPlaylist', { title: playlist.title }));
     return true;
   });
 
@@ -124,7 +125,7 @@ function registerTrackHandlers({ client, handle, sendToRenderer, sources, playSo
       client.playlists.createPlaylist(uid(), { title: name, visibility: 'private' }),
     ]);
     await insertTrack(playlist.kind, playlist.revision, 0, track);
-    sendToRenderer('showMessage', `Создан плейлист «${name}»`);
+    sendToRenderer('showMessage', t('playlistCreated', { title: name }));
     return true;
   });
 

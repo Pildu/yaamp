@@ -8,6 +8,7 @@ import { useTypedSelector, useActionCreator } from "../../hooks";
 import LyricsMarquee, { useSyncedLyrics } from "./LyricsMarquee";
 import { MEDIA_STATUS } from "../../constants";
 
+import { useT } from "../../i18n";
 const { ipcRenderer } = window.require("electron");
 
 const SEPARATOR = "  ***  ";
@@ -135,6 +136,7 @@ function useLyricsForMarquee() {
 }
 
 function LyricsMode({ lyrics }: { lyrics: NonNullable<ReturnType<typeof useLyricsForMarquee>> }) {
+  const t = useT();
   const elapsed = useTypedSelector(Selectors.getTimeElapsed);
   const playing = useTypedSelector(Selectors.getMediaIsPlaying);
   const track = useTypedSelector(Selectors.getCurrentTrack);
@@ -146,7 +148,7 @@ function LyricsMode({ lyrics }: { lyrics: NonNullable<ReturnType<typeof useLyric
       id="marquee"
       className="text"
       onDoubleClick={() => ipcRenderer.invoke("openPlayNow")}
-      title="Двойной клик — открыть в Яндекс Музыке"
+      title={t("tipOpenInYandex")}
     >
       <LyricsMarquee lyrics={lyrics} title={name} elapsed={elapsed} playing={playing} />
     </div>
@@ -162,6 +164,7 @@ const Marquee = React.memo(() => {
 });
 
 const TitleMarquee = () => {
+  const t = useT();
   const text = useTypedSelector(Selectors.getMarqueeText);
   const doubled = useTypedSelector(Selectors.getDoubled);
   const marqueeStep = useTypedSelector(Selectors.getMarqueeStep);
@@ -178,7 +181,7 @@ const TitleMarquee = () => {
       className="text"
       onMouseDown={handleMouseDown}
       onDoubleClick={() => ipcRenderer.invoke("openPlayNow")}
-      title="Двойной клик — открыть в Яндекс Музыке"
+      title={t("tipOpenInYandex")}
     >
       <div
         style={{

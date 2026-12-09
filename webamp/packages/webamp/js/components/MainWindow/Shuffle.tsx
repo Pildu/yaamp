@@ -5,8 +5,10 @@ import * as Selectors from "../../selectors";
 import ContextMenuWraper from "../ContextMenuWrapper";
 import { Node } from "../ContextMenu";
 import { useTypedSelector, useActionCreator } from "../../hooks";
+import { useT } from "../../i18n";
 
 const Shuffle = memo(() => {
+  const t = useT();
   const shuffle = useTypedSelector(Selectors.getShuffle);
   const handleClick = useActionCreator(Actions.toggleShuffle);
   return (
@@ -14,7 +16,7 @@ const Shuffle = memo(() => {
       renderContents={() => (
         <Node
           checked={shuffle}
-          label="Shuffle"
+          label={t("shuffle")}
           onClick={handleClick}
           hotkey="(S)"
         />
@@ -24,7 +26,7 @@ const Shuffle = memo(() => {
         id="shuffle"
         className={classnames({ selected: shuffle })}
         onClick={handleClick}
-        title="Toggle Shuffle"
+        title={t("tipShuffle")}
       />
     </ContextMenuWraper>
   );

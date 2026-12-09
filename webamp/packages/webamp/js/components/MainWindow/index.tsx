@@ -34,6 +34,7 @@ import "../../../css/main-window.css";
 import { FilePicker } from "../../types";
 import FocusTarget from "../FocusTarget";
 import { useActionCreator, useTypedSelector } from "../../hooks";
+import { useT } from "../../i18n";
 
 const { ipcRenderer } = window.require('electron');
 
@@ -47,6 +48,7 @@ function loadMediaAndPlay(e: React.DragEvent<HTMLDivElement>) {
 }
 
 const MainWindow = React.memo(({ analyser, filePickers }: Props) => {
+  const t = useT();
   const mainShade = useTypedSelector(Selectors.getWindowShade)("main");
   const status = useTypedSelector(Selectors.getMediaStatus);
   const focused = useTypedSelector(Selectors.getFocusedWindow);
@@ -92,7 +94,7 @@ const MainWindow = React.memo(({ analyser, filePickers }: Props) => {
             bottom
             renderMenu={() => <MainContextMenu filePickers={filePickers} />}
           >
-            <ClickedDiv id="option" title="Winamp Menu" />
+            <ClickedDiv id="option" title={t("tipMenu")} />
           </ContextMenuTarget>
           {mainShade && <MiniTime />}
           <Minimize />

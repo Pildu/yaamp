@@ -11,6 +11,7 @@ import {
   RemoveMenuItems,
   PlaylistItems,
 } from "../YandexMenus";
+import { useT } from "../../i18n";
 
 interface ButtonProps {
   id: string;
@@ -38,11 +39,12 @@ const RIGHT = "PLAYLIST_BOTTOM_RIGHT_CORNER";
 const rectAt = (x: number): SpriteRect => ({ x, y: 8, width: 22, height: 18 });
 
 export function PlaylistLeftButtons() {
+  const t = useT();
   return (
     <>
       <PlaylistButton
         id="playlist-add-menu"
-        title="Что играть"
+        title={t("tipWhatToPlay")}
         icon="music"
         sprite={LEFT}
         rect={rectAt(14)}
@@ -50,7 +52,7 @@ export function PlaylistLeftButtons() {
       />
       <PlaylistButton
         id="playlist-remove-menu"
-        title="Убрать треки"
+        title={t("tipRemoveTracks")}
         icon="trash"
         sprite={LEFT}
         rect={rectAt(43)}
@@ -58,7 +60,7 @@ export function PlaylistLeftButtons() {
       />
       <PlaylistButton
         id="playlist-selection-menu"
-        title="Поиск"
+        title={t("search")}
         icon="search"
         sprite={LEFT}
         rect={rectAt(72)}
@@ -66,7 +68,7 @@ export function PlaylistLeftButtons() {
       />
       <PlaylistButton
         id="playlist-misc-menu"
-        title="Настройки волны и порядок треков"
+        title={t("tipWaveSettings")}
         icon="sliders"
         sprite={LEFT}
         rect={rectAt(101)}
@@ -77,11 +79,12 @@ export function PlaylistLeftButtons() {
 }
 
 export function PlaylistListButton() {
+  const t = useT();
   // Кнопка LIST OPTS: правый угол шириной 150, кнопка в 22 пикселях от края.
   return (
     <PlaylistButton
       id="playlist-list-menu"
-      title="Мои плейлисты"
+      title={t("myPlaylists")}
       icon="playlist"
       sprite={RIGHT}
       rect={rectAt(150 - 22 - 22)}

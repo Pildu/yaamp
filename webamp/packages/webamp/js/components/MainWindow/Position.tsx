@@ -8,6 +8,7 @@ import {
 } from "../../actionTypes";
 import * as Selectors from "../../selectors";
 import { useTypedSelector, useTypedDispatch } from "../../hooks";
+import { useT } from "../../i18n";
 
 function usePosition() {
   const duration = useTypedSelector(Selectors.getDuration);
@@ -23,6 +24,7 @@ function usePosition() {
 }
 
 const Position = memo(() => {
+  const t = useT();
   const [position, displayedPosition] = usePosition();
   const dispatch = useTypedDispatch();
 
@@ -72,7 +74,7 @@ const Position = memo(() => {
       }
       onMouseUp={seekToPercentComplete}
       onMouseDown={setPosition}
-      title="Seeking Bar"
+      title={t("tipSeek")}
     />
   );
 });

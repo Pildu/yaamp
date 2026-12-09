@@ -5,8 +5,10 @@ import * as Selectors from "../../selectors";
 import ContextMenuWraper from "../ContextMenuWrapper";
 import { Node } from "../ContextMenu";
 import { useTypedSelector, useActionCreator } from "../../hooks";
+import { useT } from "../../i18n";
 
 const Repeat = memo(() => {
+  const t = useT();
   const repeat = useTypedSelector(Selectors.getRepeat);
   const handleClick = useActionCreator(Actions.toggleRepeat);
   return (
@@ -14,7 +16,7 @@ const Repeat = memo(() => {
       renderContents={() => (
         <Node
           checked={repeat}
-          label="Repeat"
+          label={t("repeat")}
           onClick={handleClick}
           hotkey="(R)"
         />
@@ -24,7 +26,7 @@ const Repeat = memo(() => {
         id="repeat"
         className={classnames({ selected: repeat })}
         onClick={handleClick}
-        title="Toggle Repeat"
+        title={t("tipRepeat")}
       />
     </ContextMenuWraper>
   );

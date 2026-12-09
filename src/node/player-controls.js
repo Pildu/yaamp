@@ -4,6 +4,7 @@
 // лайкнут ли трек.
 
 const mainWindow = require('./main-window');
+const { t } = require('./i18n');
 
 const state = { title: '', playing: false, liked: false, trackId: null };
 const listeners = new Set();
@@ -52,7 +53,7 @@ async function toggleLike() {
     await likeApi.setLiked(state.trackId, !state.liked);
   } catch (error) {
     console.error('[player-controls] toggle like', error);
-    send('showMessage', 'Не удалось поставить лайк');
+    send('showMessage', t('likeFailed'));
   }
 }
 

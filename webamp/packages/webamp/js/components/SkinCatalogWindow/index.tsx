@@ -8,6 +8,7 @@ import * as Selectors from "../../selectors";
 import { useActionCreator, useTypedSelector } from "../../hooks";
 
 import "../../../css/skin-catalog-window.css";
+import { useT } from "../../i18n";
 
 // Yaamp: каталог скинов Winamp Skin Museum (skins.webamp.org).
 // - Без запроса показывается подборка музея, с запросом — поиск по
@@ -76,6 +77,7 @@ function skinName(filename: string) {
 type Status = "idle" | "loading" | "error" | "done";
 
 function SkinCatalog() {
+  const t = useT();
   const style = useTypedSelector(Selectors.getSkinPlaylistStyle);
   const setSkinFromUrl = useActionCreator(Actions.setSkinFromUrl);
 
@@ -184,16 +186,16 @@ function SkinCatalog() {
   if (status === "error" && skins.length === 0) {
     message = (
       <>
-        <div>Нет связи с каталогом скинов</div>
+        <div>{t("catalogOffline")}</div>
         <button className="skin-catalog-button" style={inputColors} onClick={retry}>
-          Повторить
+          {t("retry")}
         </button>
       </>
     );
   } else if (status === "done" && skins.length === 0) {
-    message = <div>Ничего не нашлось</div>;
+    message = <div>{t("nothingFound")}</div>;
   } else if (skins.length === 0) {
-    message = <div>Загрузка…</div>;
+    message = <div>{t("loading")}</div>;
   }
 
   return (
@@ -203,7 +205,7 @@ function SkinCatalog() {
           className="skin-catalog-search"
           style={inputColors}
           type="search"
-          placeholder="Поиск скинов"
+          placeholder={t("catalogSearch")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => e.stopPropagation()}
@@ -213,9 +215,9 @@ function SkinCatalog() {
           style={inputColors}
           onClick={applyRandom}
           disabled={randomBusy}
-          title="Применить случайный скин из музея"
+          title={t("catalogRandomTip")}
         >
-          Случайный
+          {t("catalogRandom")}
         </button>
       </div>
       <div className="skin-catalog-list" ref={listRef} onScroll={handleScroll}>
@@ -228,7 +230,7 @@ function SkinCatalog() {
                 key={skin.md5}
                 className={classnames("skin-catalog-item", { applied: skin.md5 === applied })}
                 style={skin.md5 === applied ? { outlineColor: style.current } : undefined}
-                title={`${skinName(skin.filename)} — применить`}
+                title={t("catalogApply", { name: skinName(skin.filename) })}
                 onClick={() => apply(skin)}
               >
                 <img src={skin.screenshot_url} alt="" loading="lazy" draggable={false} />
@@ -238,18 +240,18 @@ function SkinCatalog() {
           </div>
         )}
         {skins.length > 0 && status === "loading" && (
-          <div className="skin-catalog-more">Загрузка…</div>
+          <div className="skin-catalog-more">{t("loading")}</div>
         )}
         {skins.length > 0 && status === "error" && (
           <div className="skin-catalog-more">
-            Не удалось загрузить{" "}
+            {t("catalogLoadFailed")}{" "}
             <button className="skin-catalog-button" style={inputColors} onClick={retry}>
-              Повторить
+              {t("retry")}
             </button>
           </div>
         )}
       </div>
-      <div className="skin-catalog-footer">Скины из Winamp Skin Museum</div>
+      <div className="skin-catalog-footer">{t("catalogFooter")}</div>
     </div>
   );
 }

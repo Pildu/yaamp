@@ -1,3 +1,4 @@
+import { Language, LanguageSetting, resolveLanguage, systemLanguage } from "../i18n";
 import {
   Action,
   SkinImages,
@@ -31,6 +32,7 @@ import {
   LOAD_DEFAULT_SKIN,
   SET_SKIN_SMOOTHING,
   SET_LYRICS_IN_MARQUEE,
+  SET_LANGUAGE,
   SET_TRANSITION,
 } from "../actionTypes";
 import { DEFAULT_SKIN, VISUALIZER_ORDER } from "../constants";
@@ -58,6 +60,8 @@ export interface DisplayState {
   // Yaamp: сглаживать спрайты скина при увеличении (см. skinUpscale.ts).
   skinSmoothing: boolean;
   lyricsInMarquee: boolean;
+  language: Language;
+  languageSetting: LanguageSetting;
   transition: "gapless" | "fade3" | "fade6";
 }
 
@@ -103,6 +107,8 @@ const defaultDisplayState = {
   dummyVizData: null,
   skinSmoothing: true,
   lyricsInMarquee: true,
+  language: systemLanguage(),
+  languageSetting: "auto" as LanguageSetting,
   transition: "gapless" as const,
   playlistScrollPosition: 0,
   skinGenLetterWidths: null, // TODO: Get the default value for this?
@@ -120,6 +126,12 @@ const display = (
       return { ...state, skinSmoothing: action.enabled };
     case SET_LYRICS_IN_MARQUEE:
       return { ...state, lyricsInMarquee: action.enabled };
+    case SET_LANGUAGE:
+      return {
+        ...state,
+        languageSetting: action.setting,
+        language: resolveLanguage(action.setting),
+      };
     case SET_TRANSITION:
       return { ...state, transition: action.mode };
     case LOAD_DEFAULT_SKIN: {

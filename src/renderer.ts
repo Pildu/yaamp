@@ -62,6 +62,9 @@ async function restoreSavedLayout() {
     const settings = JSON.parse(settingsRaw);
     webamp.store.dispatch({ type: 'SET_SKIN_SMOOTHING', enabled: settings.skinSmoothing !== false });
     webamp.store.dispatch({ type: 'SET_LYRICS_IN_MARQUEE', enabled: settings.lyricsInMarquee !== false });
+    if (['ru', 'en'].includes(settings.language)) {
+      webamp.store.dispatch({ type: 'SET_LANGUAGE', setting: settings.language });
+    }
     if (['gapless', 'fade3', 'fade6'].includes(settings.transition)) {
       webamp.store.dispatch({ type: 'SET_TRANSITION', mode: settings.transition });
     }
@@ -265,6 +268,14 @@ function syncTrackTitle() {
   ipcRenderer.invoke('currentTrackTitle', title);
 }
 webamp.store.subscribe(syncTrackTitle);
+
+// <html lang> — язык интерфейса; по нему подписаны кнопки на панели задач Windows.
+function syncDocumentLanguage() {
+  const language = webamp.store.getState().display.language;
+  if (document.documentElement.lang !== language) document.documentElement.lang = language;
+}
+syncDocumentLanguage();
+webamp.store.subscribe(syncDocumentLanguage);
 syncTrackTitle();
 
 ipcRenderer.on("prevTrack", (event:any) => {
@@ -284,7 +295,9 @@ let volumeMessageTimer: number | undefined;
 ipcRenderer.on("volumeStep", (event:any, delta: number) => {
   const volume = Math.max(0, Math.min(100, webamp.store.getState().media.volume + delta));
   window.webampSetVolume(volume);
-  const message = `Громкость: ${volume}%`;
+  const message = webamp.store.getState().display.language === 'ru'
+    ? `Громкость: ${volume}%`
+    : `Volume: ${volume}%`;
   webamp.store.dispatch({ type: 'SET_USER_MESSAGE', message });
   window.clearTimeout(volumeMessageTimer);
   volumeMessageTimer = window.setTimeout(() => {

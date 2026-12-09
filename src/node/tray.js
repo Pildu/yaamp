@@ -8,6 +8,7 @@ const { app, Menu, Tray, nativeImage } = require('electron');
 const mainWindow = require('./main-window');
 const userData = require('./user-data');
 const controls = require('./player-controls');
+const { t } = require('./i18n');
 
 const IS_MAC = process.platform === 'darwin';
 const MAX_LABEL = 60;
@@ -46,22 +47,22 @@ function toggleWindow() {
 function buildMenu(state) {
   const hasTrack = !!state.trackId;
   return Menu.buildFromTemplate([
-    { label: shorten(state.title || 'Ничего не играет', MAX_LABEL), enabled: false },
+    { label: shorten(state.title || t('nothingPlaying'), MAX_LABEL), enabled: false },
     { type: 'separator' },
-    { label: state.playing ? 'Пауза' : 'Играть', click: controls.playPause },
-    { label: 'Следующий трек', click: controls.next },
-    { label: 'Предыдущий трек', click: controls.prev },
+    { label: state.playing ? t('pause') : t('play'), click: controls.playPause },
+    { label: t('nextTrack'), click: controls.next },
+    { label: t('previousTrack'), click: controls.prev },
     { type: 'separator' },
     {
-      label: 'Мне нравится',
+      label: t('liked'),
       type: 'checkbox',
       checked: state.liked,
       enabled: hasTrack,
       click: controls.toggleLike,
     },
     { type: 'separator' },
-    { label: 'Показать Yaamp', click: showWindow },
-    { label: 'Выйти', role: 'quit' },
+    { label: t('showYaamp'), click: showWindow },
+    { label: t('quit'), role: 'quit' },
   ]);
 }
 
@@ -99,4 +100,4 @@ function setTrayTitleEnabled(enabled) {
   refresh();
 }
 
-module.exports = { createTray, setTrayTitleEnabled };
+module.exports = { createTray, setTrayTitleEnabled, refreshTray: refresh };

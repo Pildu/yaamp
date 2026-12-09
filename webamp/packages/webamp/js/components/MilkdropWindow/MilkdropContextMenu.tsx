@@ -8,12 +8,14 @@ import { useTypedSelector, useActionCreator } from "../../hooks";
 // @ts-ignore
 import butterchurnPresets from 'butterchurn-presets';
 import _ from "lodash";
+import { useT } from "../../i18n";
 
 interface Props {
   children: ReactNode;
 }
 
 const MilkdropContextMenu = (props: Props) => {
+  const t = useT();
   const desktop = useTypedSelector(Selectors.getMilkdropDesktopEnabled);
   const currentPreset = useTypedSelector(Selectors.getCurrentPreset);
   const currentLock = useTypedSelector(Selectors.getMilkdropLockEnabled);
@@ -35,11 +37,11 @@ const MilkdropContextMenu = (props: Props) => {
           <>
             <Node
               onClick={toggleFullscreen}
-              label="Fullscreen"
+              label={t("fullscreen")}
               hotkey="Alt+Enter"
             />
-            <Node onClick={toggleLock} label="Lock preset" checked={currentLock} />
-            <Parent label="Select preset">
+            <Node onClick={toggleLock} label={t("lockPreset")} checked={currentLock} />
+            <Parent label={t("selectPreset")}>
                 {presetKeys.map((presetKey: any) => {
                   return (
                     <Node onClick={() => selectPreset(presetKey)} label={presetKey} checked={presetKey == currentPreset} />
@@ -53,7 +55,7 @@ const MilkdropContextMenu = (props: Props) => {
               hotkey="Alt+D"
             /> */}
             <Hr />
-            <Node onClick={() => closeWindow(WINDOWS.MILKDROP)} label="Quit" />
+            <Node onClick={() => closeWindow(WINDOWS.MILKDROP)} label={t("quit")} />
           </>
         );
       }}

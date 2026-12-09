@@ -1,3 +1,4 @@
+import type { LanguageSetting } from "./i18n";
 import { PlaylistState } from "./reducers/playlist";
 import { SettingsState } from "./reducers/settings";
 import { UserInputState } from "./reducers/userInput";
@@ -500,6 +501,10 @@ export type Action =
   | {
       type: "SET_LYRICS_IN_MARQUEE";
       enabled: boolean;
+    }
+  | {
+      type: "SET_LANGUAGE";
+      setting: LanguageSetting;
     }
   | {
       type: "SET_TRANSITION";

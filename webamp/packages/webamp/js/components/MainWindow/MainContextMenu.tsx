@@ -9,17 +9,17 @@ import SkinsContextMenu from "../SkinsContextMenu";
 import { SourceMenuItems, SearchItems, WheelItems } from "../YandexMenus";
 import { FilePicker } from "../../types";
 import { useTypedSelector, useActionCreator } from "../../hooks";
+import { LanguageSetting, MessageKey, useT } from "../../i18n";
 
 interface Props {
   filePickers: FilePicker[];
 }
 
 const IS_MAC = window.navigator.platform.startsWith("Mac");
-const HOTKEYS_HINT = IS_MAC
-  ? "⌃⌥⌘ + ← → пробел ↑ ↓ L"
-  : "Ctrl+Alt + ← → пробел ↑ ↓ L";
+const HOTKEYS_MODIFIER = IS_MAC ? "⌃⌥⌘" : "Ctrl+Alt";
 
 const MainContextMenu = memo(({ filePickers }: Props) => {
+  const t = useT();
   const networkConnected = useTypedSelector(Selectors.getNetworkConnected);
   const genWindows = useTypedSelector(Selectors.getGenWindows);
   const skinSmoothing = useTypedSelector(Selectors.getSkinSmoothing);
@@ -27,6 +27,15 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
     type: "SET_SKIN_SMOOTHING" as const,
     enabled,
   }));
+  const languageSetting = useTypedSelector(Selectors.getLanguageSetting);
+  const setLanguage = useActionCreator((setting: LanguageSetting) => ({
+    type: "SET_LANGUAGE" as const,
+    setting,
+  }));
+  const chooseLanguage = (setting: LanguageSetting) => {
+    setLanguage(setting);
+    ipcRenderer.invoke("setLanguage", { language: setting }).catch(() => {});
+  };
   const lyricsInMarquee = useTypedSelector(Selectors.getLyricsInMarquee);
   const setLyricsInMarquee = useActionCreator((enabled: boolean) => ({
     type: "SET_LYRICS_IN_MARQUEE" as const,
@@ -94,7 +103,7 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
           } } label={data.title} />
           <Node onClick={async () => {
             ipcRenderer.invoke("setPlaylistRecomendation", { uid: data.uid, kind: data.kind, title: data.title }).then(() => { });
-          } } label="Рекомендации по плейлисту" />
+          } } label={t("playlistRecommendations")} />
         </>
         ) : (
           <Node onClick={async () => {
@@ -104,34 +113,34 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
       }
       <Hr />
       <SourceMenuItems />
-      <Parent label="Колесо">
+      <Parent label={t("wheel")}>
         <WheelItems />
       </Parent>
-      <Parent label="Поиск...">
+      <Parent label={t("searchMenu")}>
         <SearchItems />
       </Parent>
       <Hr />
       <Node onClick={async () => {
         ipcRenderer.invoke("openPlayNow").then(() => {})
-      }} label="Сейчас играет..." />
+      }} label={t("nowPlaying")} />
       <Node onClick={async () => {
         ipcRenderer.invoke("setLike").then(() => {})
-      }} label="Лайк" />
+      }} label={t("like")} />
       <Node onClick={async () => {
         ipcRenderer.invoke("setDislike").then(() => {})
-      }} label="Дизлайк" />
+      }} label={t("dislike")} />
       <Hr />
       {Object.keys(genWindows).map((i) => (
         <Node
           key={i}
-          label={genWindows[i].title}
+          label={t(`window.${i}` as MessageKey)}
           checked={genWindows[i].open}
           onClick={() => toggleWindow(i)}
           hotkey={genWindows[i].hotkey}
         />
       ))}
       <Node
-        label="Текст в бегущей строке"
+        label={t("lyricsInMarquee")}
         checked={lyricsInMarquee}
         onClick={() => {
           setLyricsInMarquee(!lyricsInMarquee);
@@ -141,7 +150,7 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
       <Hr />
       <SkinsContextMenu />
       <Hr />
-      <Parent label="Увеличение">
+      <Parent label={t("zoom")}>
         <Node onClick={async () => {
           ipcRenderer.invoke("setRatio", {value: 1}).then(() => {})
         }}
@@ -177,19 +186,19 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
           setSkinSmoothing(!skinSmoothing);
           ipcRenderer.invoke("setSkinSmoothing", { enabled: !skinSmoothing }).then(() => {})
         }}
-          label="Сглаживать скин"
+          label={t("smoothSkin")}
           checked={skinSmoothing}
         />
       </Parent>
-      <Parent label="Options">
+      <Parent label={t("options")}>
         <OptionsContextMenu />
       </Parent>
-      <Parent label="Playback">
+      <Parent label={t("playback")}>
         <PlaybackContextMenu />
       </Parent>
-      <Parent label="Управление">
+      <Parent label={t("controls")}>
         <Node
-          label="Глобальные горячие клавиши"
+          label={t("globalHotkeys")}
           checked={userSettings.globalHotkeys !== false}
           onClick={() => {
             const enabled = userSettings.globalHotkeys === false;
@@ -197,12 +206,12 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
             ipcRenderer.invoke("setGlobalHotkeys", { enabled }).catch(() => {});
           }}
         />
-        <Node label={HOTKEYS_HINT} />
+        <Node label={t("hotkeysHint", { mod: HOTKEYS_MODIFIER })} />
         {IS_MAC && (
           <>
             <Hr />
             <Node
-              label="Название трека в строке меню"
+              label={t("trayTitle")}
               checked={userSettings.trayTitle === true}
               onClick={() => {
                 const enabled = userSettings.trayTitle !== true;
@@ -213,11 +222,29 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
           </>
         )}
       </Parent>
+      <Parent label={t("language")}>
+        <Node
+          label={t("languageAuto")}
+          checked={languageSetting === "auto"}
+          onClick={() => chooseLanguage("auto")}
+        />
+        <Hr />
+        <Node
+          label="Русский"
+          checked={languageSetting === "ru"}
+          onClick={() => chooseLanguage("ru")}
+        />
+        <Node
+          label="English"
+          checked={languageSetting === "en"}
+          onClick={() => chooseLanguage("en")}
+        />
+      </Parent>
       <Hr />
       <Parent label="API">
         <Node 
           onClick={handleApiToggle}
-          label={userSettings.api?.enabled ? "Выключить API" : "Включить API"}
+          label={userSettings.api?.enabled ? t("disableApi") : t("enableApi")}
           checked={userSettings.api?.enabled || false}
         />
         <Hr />
@@ -226,7 +253,7 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
             className="searchField" 
             type="number" 
             id="notClose" 
-            placeholder="Порт (8080)" 
+            placeholder={t("apiPort")} 
             value={apiPort}
             onChange={handleApiPortChange}
             onBlur={handleApiPortSave}
@@ -237,18 +264,18 @@ const MainContextMenu = memo(({ filePickers }: Props) => {
         <Hr />
         <Node 
           onClick={handleApiPortSave}
-          label="Сохранить порт"
+          label={t("savePort")}
         />
       </Parent>
       <Hr />
       <Node onClick={async () => {
         ipcRenderer.invoke("openLink", {link: "https://yaamp.ru/donate.php"}).then(() => {})
-      }} label="Поддержать автора Yaamp" />
+      }} label={t("donate")} />
       <Hr />
       <Node onClick={async () => {
         ipcRenderer.invoke("logout").then(() => {})
-      }} label="Выйти из аккаунта" />
-      <Node onClick={close} label="Exit" />
+      }} label={t("logout")} />
+      <Node onClick={close} label={t("exit")} />
     </Fragment>
   );
 });

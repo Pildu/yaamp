@@ -43,6 +43,7 @@ import {
   SkinData,
   WindowId,
 } from "../types";
+import { t } from "../i18n";
 
 const { ipcRenderer } = window.require('electron');
 
@@ -93,7 +94,7 @@ export function loadFilesFromReferences(
 export function setSkinFromBlob(blob: Blob | Promise<Blob>): Thunk {
   return async (dispatch, getState, { requireJSZip }) => {
     if (!requireJSZip) {
-      alert("Yaamp has not been configured to support custom skins.");
+      alert(t("noCustomSkins"));
       return;
     }
     dispatch({ type: LOADING });
@@ -103,7 +104,7 @@ export function setSkinFromBlob(blob: Blob | Promise<Blob>): Thunk {
     } catch (e) {
       console.error(e);
       dispatch({ type: LOADED });
-      alert("Failed to load the skin parser.");
+      alert(t("skinParserFailed"));
       return;
     }
     try {
@@ -127,7 +128,7 @@ export function setSkinFromBlob(blob: Blob | Promise<Blob>): Thunk {
     } catch (e) {
       console.error(e);
       dispatch({ type: LOADED });
-      alert(`Failed to parse skin`);
+      alert(t("skinParseFailed"));
     }
   };
 }
@@ -135,7 +136,7 @@ export function setSkinFromBlob(blob: Blob | Promise<Blob>): Thunk {
 export function setSkinFromClient(data: string): Thunk {
   return async (dispatch, getState, { requireJSZip }) => {
     if (!requireJSZip) {
-      alert("Yaamp has not been configured to support custom skins.");
+      alert(t("noCustomSkins"));
       return;
     }
     dispatch({ type: LOADING });
@@ -145,7 +146,7 @@ export function setSkinFromClient(data: string): Thunk {
     } catch (e) {
       console.error(e);
       dispatch({ type: LOADED });
-      alert("Failed to load the skin parser.");
+      alert(t("skinParserFailed"));
       return;
     }
     try {
@@ -167,7 +168,7 @@ export function setSkinFromClient(data: string): Thunk {
     } catch (e) {
       console.error(e);
       dispatch({ type: LOADED });
-      alert(`Failed to parse skin`);
+      alert(t("skinParseFailed"));
       ipcRenderer.invoke("deleteSkin").then(() => {})
     }
   };
@@ -185,7 +186,7 @@ export function setSkinFromUrl(url: string): Thunk {
     } catch (e) {
       console.error(e);
       dispatch({ type: LOADED });
-      alert(`Failed to download skin from ${url}`);
+      alert(t("skinDownloadFailed", { url }));
     }
   };
 }
@@ -467,7 +468,7 @@ export function addFilesAtIndex(nextIndex: number): Thunk {
 export function addDirAtIndex(nextIndex: number): Thunk {
   return async (dispatch) => {
     if (!DIR_SUPPORT) {
-      alert("Not supported in your browser");
+      alert(t("notSupported"));
       return;
     }
     const fileReferences = await promptForFileReferences({ directory: true });
@@ -487,7 +488,7 @@ export function addFilesFromUrl(atIndex = 0): Thunk {
         return;
       }
     } else {
-      alert("Not supported in Yaamp");
+      alert(t("notSupported"));
     }
   };
 }
@@ -504,7 +505,7 @@ export function addFilesFromList(): Thunk {
         return;
       }
     } else {
-      alert("Not supported in Yaamp");
+      alert(t("notSupported"));
     }
   };
 }
@@ -514,7 +515,7 @@ export function saveFilesToList(): Thunk {
     if (handleSaveListEvent) {
       handleSaveListEvent(getUserTracks(getState()));
     } else {
-      alert("Not supported in Yaamp");
+      alert(t("notSupported"));
     }
   };
 }

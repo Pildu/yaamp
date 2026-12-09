@@ -4,6 +4,7 @@ import classnames from "classnames";
 import * as Actions from "../../actionCreators";
 import * as Selectors from "../../selectors";
 import { useActionCreator, useTypedSelector } from "../../hooks";
+import { useT } from "../../i18n";
 
 const { ipcRenderer } = window.require("electron");
 
@@ -11,6 +12,7 @@ const { ipcRenderer } = window.require("electron");
 // нажатой кнопки из скина), пока она играет. Если волна уже играет, клик
 // ставит её на паузу или продолжает. Shift+клик открывает файлы, как раньше.
 const Eject = memo(() => {
+  const t = useT();
   const openMediaFileDialog = useActionCreator(Actions.openMediaFileDialog);
   const pause = useActionCreator(Actions.pause);
   const myWave = useTypedSelector(Selectors.getMyWaveActive);
@@ -30,7 +32,7 @@ const Eject = memo(() => {
       id="eject"
       className={classnames({ "wave-active": myWave })}
       onClick={handleClick}
-      title="Моя волна (Shift+клик — открыть файлы)"
+      title={t("tipEject")}
     />
   );
 });

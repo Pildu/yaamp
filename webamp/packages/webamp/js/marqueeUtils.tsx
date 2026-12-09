@@ -1,16 +1,20 @@
 import { Slider } from "./types";
 
 import * as Utils from "./utils";
+import { t } from "./i18n";
 
 export const getBalanceText = (balance: number): string => {
   if (balance === 0) {
-    return "Balance: Center";
+    return t("marqueeBalanceCenter");
   }
-  const direction = balance > 0 ? "Right" : "Left";
-  return `Balance: ${Math.abs(balance)}% ${direction}`;
+  const value = Math.abs(balance);
+  return balance > 0
+    ? t("marqueeBalanceRight", { value })
+    : t("marqueeBalanceLeft", { value });
 };
 
-export const getVolumeText = (volume: number): string => `Volume: ${volume}%`;
+export const getVolumeText = (volume: number): string =>
+  t("marqueeVolume", { value: volume });
 
 export const getPositionText = (
   duration: number,
@@ -21,11 +25,15 @@ export const getPositionText = (
     false
   );
   const durationStr = Utils.getTimeStr(duration, false);
-  return `Seek to: ${newElapsedStr}/${durationStr} (${seekToPercent}%)`;
+  return t("marqueeSeek", {
+    time: newElapsedStr,
+    duration: durationStr,
+    percent: seekToPercent,
+  });
 };
 
 export const getDoubleSizeModeText = (enabled: boolean): string =>
-  `${enabled ? "Disable" : "Enable"} doublesize mode`;
+  enabled ? t("marqueeDoubleSizeOff") : t("marqueeDoubleSizeOn");
 
 const formatHz = (hz: number): string =>
   hz < 1000 ? `${hz}HZ` : `${hz / 1000}KHZ`;

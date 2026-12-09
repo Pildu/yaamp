@@ -13,7 +13,8 @@ const { createApiServer, stopApiServer } = require('../api-server');
 const { play, trackinfo } = require('../touch-bar');
 const controls = require('../player-controls');
 const { setHotkeysEnabled } = require('../hotkeys');
-const { setTrayTitleEnabled } = require('../tray');
+const { setTrayTitleEnabled, refreshTray } = require('../tray');
+const { t } = require('../i18n');
 
 function sendToRenderer(channel, ...args) {
   mainWindow.get()?.webContents.send(channel, ...args);
@@ -136,6 +137,14 @@ function registerAppHandlers() {
     return true;
   });
 
+  ipcMain.handle('setLanguage', async (event, data) => {
+    const languages = ['auto', 'ru', 'en'];
+    userData.settingsData.language = languages.includes(data.language) ? data.language : 'auto';
+    userData.saveSettings();
+    refreshTray();
+    return true;
+  });
+
   ipcMain.handle('setTrayTitle', async (event, data) => {
     setTrayTitleEnabled(!!data.enabled);
     return true;
@@ -208,7 +217,7 @@ function registerAppHandlers() {
       if (settingsData.api.enabled) {
         createApiServer(settingsData.api.port || 8080, win);
       } else if (wasEnabled) {
-        sendToRenderer('showMessage', 'API сервер остановлен');
+        sendToRenderer('showMessage', t('apiStopped'));
       }
     }
 
@@ -231,7 +240,7 @@ function registerAppHandlers() {
   ipcMain.handle('setEQ', async (event, data) => {
     fs.writeFile(userData.eqPath, data.link, () => {});
     console.log(data.link);
-    sendToRenderer('showMessage', 'EQ сохранён');
+    sendToRenderer('showMessage', t('eqSaved'));
     return true;
   });
 

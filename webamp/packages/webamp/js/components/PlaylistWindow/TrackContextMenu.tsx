@@ -4,6 +4,7 @@ import * as Actions from "../../actionCreators";
 import * as Selectors from "../../selectors";
 import { useActionCreator, useTypedSelector } from "../../hooks";
 import { Hr, Node, Parent } from "../ContextMenu";
+import { useT } from "../../i18n";
 
 const { ipcRenderer, clipboard } = window.require("electron");
 
@@ -32,6 +33,7 @@ interface Props {
 }
 
 export default function TrackContextMenu({ trackId }: Props) {
+  const t = useT();
   const track = useTypedSelector(Selectors.getTracks)[trackId];
   const currentTrackId = useTypedSelector(Selectors.getCurrentTrackId);
   const playTrackNow = useActionCreator(Actions.playTrackNow);
@@ -60,7 +62,7 @@ export default function TrackContextMenu({ trackId }: Props) {
     return null;
   }
 
-  const play = <Node onClick={() => playTrackNow(trackId)} label="Играть" />;
+  const play = <Node onClick={() => playTrackNow(trackId)} label={t("play")} />;
   if (!yandex) {
     return play;
   }
@@ -87,20 +89,20 @@ export default function TrackContextMenu({ trackId }: Props) {
       <Node
         checked={info?.liked}
         onClick={() => invoke("likeTrack", { trackId: url, like: !info?.liked })}
-        label={info?.liked ? "Убрать из «Мне нравится»" : "Мне нравится"}
+        label={info?.liked ? t("unlike") : t("liked")}
       />
-      <Node onClick={dislike} label="Не рекомендовать" />
+      <Node onClick={dislike} label={t("dontRecommend")} />
       <Hr />
       <Node
         onClick={() => invoke("trackWave", { trackId: url, title })}
-        label="Моя волна по треку"
+        label={t("waveByTrack")}
       />
       <Node
         onClick={() => invoke("similarTracks", { trackId: url })}
-        label="Похожие треки"
+        label={t("similarTracks")}
       />
       <Hr />
-      <Parent label="Добавить в плейлист">
+      <Parent label={t("addToPlaylist")}>
         {(info?.playlists ?? []).map((playlist) => (
           <Node
             key={playlist.kind}
@@ -116,7 +118,7 @@ export default function TrackContextMenu({ trackId }: Props) {
             className="searchField"
             id="notClose"
             type="text"
-            placeholder="Новый плейлист… ⏎"
+            placeholder={t("newPlaylist")}
             value={newPlaylist}
             onChange={(e) => setNewPlaylist(e.target.value)}
             onKeyDown={(e) => {
@@ -130,21 +132,21 @@ export default function TrackContextMenu({ trackId }: Props) {
         <Node
           key={artist.id}
           onClick={() => invoke("setArtist", { id: artist.id, title: artist.name })}
-          label={`Исполнитель: ${artist.name}`}
+          label={t("artistName", { value: artist.name })}
         />
       ))}
       {(info?.albums ?? []).map((album) => (
         <Node
           key={album.id}
           onClick={() => invoke("setAlbum", { id: album.id })}
-          label={`Альбом: ${album.title}`}
+          label={t("albumTitle", { value: album.title })}
         />
       ))}
       <Node
         onClick={() =>
           clipboard.writeText(`https://music.yandex.ru/track/${url.split(":")[0]}`)
         }
-        label="Копировать ссылку"
+        label={t("copyLink")}
       />
     </>
   );

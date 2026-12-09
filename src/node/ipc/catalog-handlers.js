@@ -2,6 +2,8 @@
 // новые плейлисты, подкасты и аудиокниги. Списки кешируются на полчаса:
 // меню открывается часто, а каталог меняется редко.
 
+const { t } = require('../i18n');
+
 const CACHE_MS = 30 * 60 * 1000;
 const MENU_LIMIT = 40;
 
@@ -82,7 +84,7 @@ function registerCatalogHandlers({ client, handle, playSource }) {
     const popularItems = popular
       .filter((album) => album.type === 'podcast')
       .map((album) => ({ id: album.id, title: albumTitle(album) }));
-    if (popularItems.length > 0) podcasts.push({ title: 'Популярные', items: popularItems });
+    if (popularItems.length > 0) podcasts.push({ title: t('sectionPopular'), items: popularItems });
 
     return { podcasts, books };
   }), null);

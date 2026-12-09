@@ -2,6 +2,7 @@ import * as React from "react";
 import * as Actions from "../actionCreators";
 import * as Selectors from "../selectors";
 import { useTypedSelector, useActionCreator } from "../hooks";
+import { useT } from "../i18n";
 
 interface Props {
   id?: string;
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export default function Volume({ id, style, className }: Props) {
+  const t = useT();
   const volume = useTypedSelector(Selectors.getVolume);
   const setFocus = useActionCreator(Actions.setFocus);
   const unsetFocus = useActionCreator(Actions.unsetFocus);
@@ -28,7 +30,7 @@ export default function Volume({ id, style, className }: Props) {
       onChange={(e) => setVolume(Number(e.target.value))}
       onMouseDown={() => setFocus("volume")}
       onMouseUp={unsetFocus}
-      title="Volume Bar"
+      title={t("tipVolume")}
     />
   );
 }

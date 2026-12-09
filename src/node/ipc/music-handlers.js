@@ -11,6 +11,7 @@ const { registerLyricsHandlers } = require('./lyrics-handlers');
 const { registerCatalogHandlers } = require('./catalog-handlers');
 const controls = require('../player-controls');
 const { normalizeRotorSeeds } = require('yandex-music-client/rotorSession');
+const { t } = require('../i18n');
 
 const DEFAULT_WHEEL_SEEDS = ['user:onyourwave'];
 const RADIO_FROM = 'web-main-rup-radio-main';
@@ -19,7 +20,7 @@ function sendToRenderer(channel, ...args) {
   mainWindow.get()?.webContents.send(channel, ...args);
 }
 
-const API_ERROR_MESSAGE = 'Не удалось получить данные из Яндекс Музыки';
+const API_ERROR_MESSAGE = () => t('apiError');
 
 // Регистрирует IPC-обработчик, который при ошибке API убирает лоадер и
 // показывает сообщение, а затем пробрасывает ошибку вызывающему коду.
@@ -32,7 +33,7 @@ function handle(channel, fn, errorMessage = API_ERROR_MESSAGE) {
       // errorMessage === null: вызывающий код сам показывает ошибку.
       if (errorMessage !== null) {
         sendToRenderer('hideLoader');
-        sendToRenderer('showMessage', errorMessage);
+        sendToRenderer('showMessage', typeof errorMessage === 'function' ? errorMessage() : errorMessage);
       }
       throw error;
     }
@@ -138,7 +139,7 @@ function registerMusicHandlers(client) {
     const data = await getTrackUrl(client, trackid);
     trackStarted(trackid);
     return data;
-  }, 'Не удалось загрузить трек');
+  }, () => t('trackLoadFailed'));
 
   // Ссылка на следующий трек заранее, для перехода без паузы: без
   // побочных эффектов, трек ещё не играет. Ошибку покажет обычная загрузка.
@@ -267,7 +268,7 @@ function registerMusicHandlers(client) {
   });
 
   handle('setMywave', async () => {
-    await playSource({ type: 'wave', seeds: ['user:onyourwave'], title: 'Моя волна' });
+    await playSource({ type: 'wave', seeds: ['user:onyourwave'], title: t('sourceMyWave') });
     return true;
   });
 
@@ -325,7 +326,7 @@ function registerMusicHandlers(client) {
   });
 
   handle('setPlaylistRecomendation', async (event, data) => {
-    await playSource({ type: 'recommendations', uid: data.uid, kind: data.kind, title: data.title && `Рекомендации: ${data.title}` });
+    await playSource({ type: 'recommendations', uid: data.uid, kind: data.kind, title: data.title && t('sourceRecommendationsFor', { title: data.title }) });
     return true;
   });
 }

@@ -1,3 +1,4 @@
+import { setCurrentLanguage } from "./i18n";
 import * as React from "react";
 import { startEqAuto } from "./eqAuto";
 import ReactDOM from "react-dom";
@@ -230,6 +231,12 @@ class Winamp {
     ) as Store;
 
     startEqAuto(this.store);
+
+    // Строки вне компонентов (бегущая строка, сообщения) берут язык отсюда.
+    setCurrentLanguage(this.store.getState().display.language);
+    this.store.subscribe(() =>
+      setCurrentLanguage(this.store.getState().display.language)
+    );
 
     if (navigator.onLine) {
       this.store.dispatch({ type: NETWORK_CONNECTED });

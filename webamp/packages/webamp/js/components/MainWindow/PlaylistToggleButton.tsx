@@ -4,12 +4,14 @@ import classnames from "classnames";
 import * as Selectors from "../../selectors";
 import { useTypedSelector, useActionCreator } from "../../hooks";
 import { toggleWindowAndSave } from "../../yaampPersistence";
+import { useT } from "../../i18n";
 
 function togglePlaylist() {
   return toggleWindowAndSave("playlist");
 }
 
 const PlaylistToggleButton = memo(() => {
+  const t = useT();
   const selected = useTypedSelector(Selectors.getWindowOpen)("playlist");
   const handleClick = useActionCreator(togglePlaylist);
   return (
@@ -17,7 +19,7 @@ const PlaylistToggleButton = memo(() => {
       id="playlist-button"
       className={classnames({ selected })}
       onClick={handleClick}
-      title="Toggle Playlist Editor"
+      title={t("tipPlaylist")}
     />
   );
 });

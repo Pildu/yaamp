@@ -4,9 +4,11 @@ import * as Selectors from "../selectors";
 import { TIME_MODE, WINDOWS } from "../constants";
 import { toggleWindowAndSave } from "../yaampPersistence";
 import { useActionCreator, useTypedSelector } from "../hooks";
+import { useT } from "../i18n";
 const { ipcRenderer } = window.require('electron');
 
 const OptionsContextMenu = () => {
+  const t = useT();
   const toggleTimeMode = useActionCreator(Actions.toggleTimeMode);
   const toggleDoubleSizeMode = useActionCreator(Actions.toggleDoubleSizeMode);
   const toggleRepeat = useActionCreator(Actions.toggleRepeat);
@@ -20,10 +22,10 @@ const OptionsContextMenu = () => {
   const toggleCatalog = useActionCreator(() => toggleWindowAndSave(WINDOWS.SKINS));
   return (
     <>
-      <Node label="Каталог скинов…" hotkey="Alt+K" onClick={toggleCatalog} checked={catalogOpen} />
+      <Node label={t("skinCatalog")} hotkey="Alt+K" onClick={toggleCatalog} checked={catalogOpen} />
       <Hr />
       <Node
-        label="Сбросить настройки"
+        label={t("resetSettings")}
         onClick={
           async () => {
             ipcRenderer.invoke("resetSettings").then(() => {})
@@ -32,29 +34,29 @@ const OptionsContextMenu = () => {
       />
       <Hr />
       <Node
-        label="Time elapsed"
-        hotkey="(Ctrl+T toggles)"
+        label={t("timeElapsed")}
+        hotkey={t("ctrlTToggles")}
         onClick={toggleTimeMode}
         checked={timeMode === TIME_MODE.ELAPSED}
       />
       <Node
-        label="Time remaining"
-        hotkey="(Ctrl+T toggles)"
+        label={t("timeRemaining")}
+        hotkey={t("ctrlTToggles")}
         onClick={toggleTimeMode}
         checked={timeMode === TIME_MODE.REMAINING}
       />
       {/* <Node label="Always On Top" hotkey="Ctrl+A" /> */}
       <Node
-        label="Double Size"
+        label={t("doubleSize")}
         hotkey="Ctrl+D"
         onClick={toggleDoubleSizeMode}
         checked={doubled}
       />
       {/* <Node label="EasyMove" hotkey="Ctrl+E" /> */}
       <Hr />
-      <Node label="Repeat" hotkey="R" onClick={toggleRepeat} checked={repeat} />
+      <Node label={t("repeat")} hotkey="R" onClick={toggleRepeat} checked={repeat} />
       <Node
-        label="Shuffle"
+        label={t("shuffle")}
         hotkey="S"
         onClick={toggleShuffle}
         checked={shuffle}

@@ -6,6 +6,8 @@
 // ротора: треки догружаются по мере прослушивания, а пропуски, дослушивания
 // и лайки отправляются обратно, чтобы волна подстраивалась.
 
+const { t } = require('./i18n');
+
 const WAVE_FROM = 'desktop_win-home-playlist_of_the_day-playlist-default';
 
 function trackIdsOf(items) {
@@ -53,7 +55,7 @@ function createPlaySources({ client, accountData, userData, sendToRenderer, acco
   const loaders = {
     async liked() {
       const { result } = await client.tracks.getLikedTracksIds(await getUid());
-      return { tracks: await getTracks(trackIdsOf(result.library.tracks)), title: 'Мне нравится' };
+      return { tracks: await getTracks(trackIdsOf(result.library.tracks)), title: t('liked') };
     },
 
     async playlist(source) {
@@ -74,18 +76,18 @@ function createPlaySources({ client, accountData, userData, sendToRenderer, acco
       const artist = tracks
         .flatMap((track) => track.artists || [])
         .find((a) => String(a.id) === String(source.id));
-      return { tracks, title: source.title || (artist && artist.name) || 'Исполнитель' };
+      return { tracks, title: source.title || (artist && artist.name) || t('sourceArtist') };
     },
 
     async chart() {
       const { result } = await client.landing.getChart('russia');
       const tracks = (result.chart.tracks || []).map((item) => item.track).filter(Boolean);
-      return { tracks, title: 'Чарт Яндекс Музыки' };
+      return { tracks, title: t('sourceChart') };
     },
 
     async similar(source) {
       const { result } = await client.tracks.getSimilarTracks(source.trackId);
-      const title = result.track ? `Похожие на «${result.track.title}»` : 'Похожие треки';
+      const title = result.track ? t('sourceSimilarTo', { title: result.track.title }) : t('sourceSimilar');
       return { tracks: result.similarTracks || [], title };
     },
 
@@ -101,12 +103,12 @@ function createPlaySources({ client, accountData, userData, sendToRenderer, acco
           ids.push(...trackIdsOf(result.tracks));
         }
       }
-      return { tracks: await getTracks([...new Set(ids)]), title: source.title || 'Рекомендации' };
+      return { tracks: await getTracks([...new Set(ids)]), title: source.title || t('sourceRecommendations') };
     },
 
     async wave(source) {
       const { tracks, waveName } = await startWave(source.seeds);
-      return { tracks, title: source.title || waveName || 'Моя волна' };
+      return { tracks, title: source.title || waveName || t('sourceMyWave') };
     },
   };
 
@@ -115,7 +117,7 @@ function createPlaySources({ client, accountData, userData, sendToRenderer, acco
   // persist: запомнить как источник для следующего запуска.
   async function play(source, { autoplay = true, persist = true } = {}) {
     const loader = loaders[source && source.type];
-    if (!loader) throw new Error(`Неизвестный источник: ${source && source.type}`);
+    if (!loader) throw new Error(t('unknownSource', { type: source && source.type }));
 
     const myGeneration = ++generation;
     wave = null;

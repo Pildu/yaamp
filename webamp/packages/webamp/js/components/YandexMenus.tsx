@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Hr, Node, Parent } from "./ContextMenu";
 import * as Actions from "../actionCreators";
 import { useActionCreator } from "../hooks";
+import { useT } from "../i18n";
 
 const { ipcRenderer } = window.require("electron");
 
@@ -23,6 +24,11 @@ function useInvoke<T>(channel: string, fallback: T): [T, (value: T) => void] {
   return [value, setValue];
 }
 
+function LoadingNode() {
+  const t = useT();
+  return <Node label={t("loading")} />;
+}
+
 const play = (channel: string, data?: unknown) => {
   ipcRenderer.invoke(channel, data).catch(() => {});
 };
@@ -30,7 +36,7 @@ const play = (channel: string, data?: unknown) => {
 export function PlaylistItems() {
   const [playlists] = useInvoke<any[]>("getUserPlaylists", []);
   if (playlists.length === 0) {
-    return <Node label="Загрузка…" />;
+    return <LoadingNode />;
   }
   return (
     <>
@@ -108,7 +114,7 @@ function LandingItems() {
 
 function NewReleaseItems() {
   const [albums] = useInvoke<any[]>("getNewReleases", []);
-  if (albums.length === 0) return <Node label="Загрузка…" />;
+  if (albums.length === 0) return <LoadingNode />;
   return (
     <>
       {albums.map((album) => (
@@ -120,7 +126,7 @@ function NewReleaseItems() {
 
 function NewPlaylistItems() {
   const [playlists] = useInvoke<any[]>("getNewPlaylists", []);
-  if (playlists.length === 0) return <Node label="Загрузка…" />;
+  if (playlists.length === 0) return <LoadingNode />;
   return (
     <>
       {playlists.map((playlist) => (
@@ -141,13 +147,14 @@ type NonMusicSection = { title: string; items: { id: number; title: string }[] }
 // Подкасты и аудиокниги: разделы каталога, внутри — альбомы. Выпуски
 // подкаста и главы книги играют как треки альбома.
 function NonMusicItems({ kind }: { kind: "podcasts" | "books" }) {
+  const t = useT();
   const [catalog] = useInvoke<{ podcasts: NonMusicSection[]; books: NonMusicSection[] } | null>(
     "getNonMusic",
     null
   );
-  if (catalog == null) return <Node label="Загрузка…" />;
+  if (catalog == null) return <LoadingNode />;
   const sections = catalog[kind];
-  if (sections.length === 0) return <Node label="Ничего не нашлось" />;
+  if (sections.length === 0) return <Node label={t("nothingFound")} />;
   return (
     <>
       {sections.map((section) => (
@@ -163,38 +170,39 @@ function NonMusicItems({ kind }: { kind: "podcasts" | "books" }) {
 
 // Выбор, что играть: кнопка ADD, клик по названию плейлиста, главное меню.
 export function SourceMenuItems() {
+  const t = useT();
   return (
     <>
-      <Node label="Моя волна" onClick={() => play("setMywave")} />
-      <Node label="Мне нравится" onClick={() => play("setMyloved")} />
+      <Node label={t("myWave")} onClick={() => play("setMywave")} />
+      <Node label={t("liked")} onClick={() => play("setMyloved")} />
       <Hr />
-      <Parent label="Мои плейлисты">
+      <Parent label={t("myPlaylists")}>
         <PlaylistItems />
       </Parent>
-      <Parent label="Альбомы">
+      <Parent label={t("albums")}>
         <AlbumItems />
       </Parent>
-      <Parent label="Исполнители">
+      <Parent label={t("artists")}>
         <ArtistItems />
       </Parent>
-      <Parent label="Станции">
+      <Parent label={t("stations")}>
         <StationItems />
       </Parent>
-      <Parent label="Подборки">
+      <Parent label={t("collections")}>
         <LandingItems />
       </Parent>
       <Hr />
-      <Node label="Чарт" onClick={() => play("setChart")} />
-      <Parent label="Новые релизы">
+      <Node label={t("chart")} onClick={() => play("setChart")} />
+      <Parent label={t("newReleases")}>
         <NewReleaseItems />
       </Parent>
-      <Parent label="Новые плейлисты">
+      <Parent label={t("newPlaylists")}>
         <NewPlaylistItems />
       </Parent>
-      <Parent label="Подкасты">
+      <Parent label={t("podcasts")}>
         <NonMusicItems kind="podcasts" />
       </Parent>
-      <Parent label="Аудиокниги">
+      <Parent label={t("audiobooks")}>
         <NonMusicItems kind="books" />
       </Parent>
     </>
@@ -203,6 +211,7 @@ export function SourceMenuItems() {
 
 // Поиск исполнителей и альбомов: поле ввода прямо в меню.
 export function SearchItems() {
+  const t = useT();
   const [results, setResults] = useState<any[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   // Меню сначала появляется скрытым и только потом встаёт на место,
@@ -232,7 +241,7 @@ export function SearchItems() {
           className="searchField"
           type="text"
           id="notClose"
-          placeholder="Исполнитель или альбом"
+          placeholder={t("searchPlaceholder")}
           ref={inputRef}
           onChange={handleChange}
         />
@@ -254,11 +263,12 @@ export function SearchItems() {
 
 // «Колесо» — настройки Моей волны: занятие, характер, настроение.
 export function WheelItems() {
+  const t = useT();
   const [waves, setWaves] = useInvoke<any[]>("getWheelWaves", []);
   return (
     <>
       <Node
-        label="Сбросить колесо"
+        label={t("resetWheel")}
         onClick={() => {
           ipcRenderer.invoke("resetWheel").then((rs: any[]) => setWaves(rs || []));
         }}
@@ -273,28 +283,29 @@ export function WheelItems() {
 
 // Кнопка MISC: настройки волны, рекомендации, порядок треков.
 export function WaveMenuItems() {
+  const t = useT();
   const [current] = useInvoke<any>("nowPlaylist", {});
   const reverseList = useActionCreator(Actions.reverseList);
   const randomizeList = useActionCreator(Actions.randomizeList);
   const sortListByTitle = useActionCreator(Actions.sortListByTitle);
   return (
     <>
-      <Parent label="Колесо">
+      <Parent label={t("wheel")}>
         <WheelItems />
       </Parent>
       {current && current.uid && (
         <Node
-          label="Рекомендации по плейлисту"
+          label={t("playlistRecommendations")}
           onClick={() =>
             play("setPlaylistRecomendation", { uid: current.uid, kind: current.kind, title: current.title })
           }
         />
       )}
       <Hr />
-      <Parent label="Порядок треков">
-        <Node label="По названию" onClick={sortListByTitle} />
-        <Node label="В обратном порядке" onClick={reverseList} />
-        <Node label="Перемешать" onClick={randomizeList} />
+      <Parent label={t("trackOrder")}>
+        <Node label={t("orderByTitle")} onClick={sortListByTitle} />
+        <Node label={t("orderReverse")} onClick={reverseList} />
+        <Node label={t("orderShuffle")} onClick={randomizeList} />
       </Parent>
     </>
   );
@@ -302,15 +313,16 @@ export function WaveMenuItems() {
 
 // Кнопка REM.
 export function RemoveMenuItems() {
+  const t = useT();
   const removeSelected = useActionCreator(Actions.removeSelectedTracks);
   const crop = useActionCreator(Actions.cropPlaylist);
   const removeAll = useActionCreator(Actions.removeAllTracks);
   return (
     <>
-      <Node label="Убрать выбранные" onClick={removeSelected} />
-      <Node label="Оставить только выбранные" onClick={crop} />
+      <Node label={t("removeSelected")} onClick={removeSelected} />
+      <Node label={t("keepSelected")} onClick={crop} />
       <Hr />
-      <Node label="Очистить плейлист" onClick={removeAll} />
+      <Node label={t("clearPlaylist")} onClick={removeAll} />
     </>
   );
 }

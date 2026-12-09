@@ -8,6 +8,7 @@ import * as Selectors from "../../selectors";
 import { useActionCreator, useTypedSelector } from "../../hooks";
 
 import "../../../css/lyrics-window.css";
+import { useT } from "../../i18n";
 
 const { ipcRenderer } = window.require("electron");
 
@@ -47,6 +48,7 @@ function activeLineIndex(lines: LyricsLine[], elapsed: number): number {
 }
 
 function LyricsContent() {
+  const t = useT();
   const currentTrackId = useTypedSelector(Selectors.getCurrentTrackId);
   const tracks = useTypedSelector(Selectors.getTracks);
   const elapsed = useTypedSelector(Selectors.getTimeElapsed);
@@ -108,11 +110,11 @@ function LyricsContent() {
   };
 
   let message: string | null = null;
-  if (!url) message = "Ничего не играет";
-  else if (!isYandexTrackId(url)) message = "Для локальных файлов текста нет";
-  else if (state.status === "error") message = "Не удалось загрузить текст";
-  else if (!lyrics) message = "Загрузка текста…";
-  else if (lyrics.lines.length === 0) message = "Текста для этого трека нет";
+  if (!url) message = t("lyricsNothingPlaying");
+  else if (!isYandexTrackId(url)) message = t("lyricsLocalFile");
+  else if (state.status === "error") message = t("lyricsError");
+  else if (!lyrics) message = t("lyricsLoading");
+  else if (lyrics.lines.length === 0) message = t("lyricsNone");
 
   return (
     <div className="lyrics-content" style={colors}>
@@ -131,7 +133,7 @@ function LyricsContent() {
                 empty: !line.text,
               })}
               style={i === active ? { color: style.current } : undefined}
-              title={line.time != null ? "Перемотать сюда" : undefined}
+              title={line.time != null ? t("lyricsSeek") : undefined}
               onClick={() => {
                 if (line.time != null) seekToTime(line.time);
               }}
@@ -141,8 +143,8 @@ function LyricsContent() {
           ))}
           {(lyrics.writers.length > 0 || lyrics.provider) && (
             <div className="lyrics-credits">
-              {lyrics.writers.length > 0 && <div>Авторы: {lyrics.writers.join(", ")}</div>}
-              {lyrics.provider && <div>Источник: {lyrics.provider}</div>}
+              {lyrics.writers.length > 0 && <div>{t("lyricsWriters", { value: lyrics.writers.join(", ") })}</div>}
+              {lyrics.provider && <div>{t("lyricsSource", { value: lyrics.provider })}</div>}
             </div>
           )}
         </div>

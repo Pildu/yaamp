@@ -7,6 +7,7 @@ import SkinIcon, { SpriteRect } from "../SkinIcon";
 import { useActionCreator, useTypedSelector } from "../../hooks";
 import * as Selectors from "../../selectors";
 import { WINDOWS } from "../../constants";
+import { useT } from "../../i18n";
 
 const { ipcRenderer } = window.require("electron");
 
@@ -56,6 +57,7 @@ function useLiked(trackId: string | null): [boolean, (liked: boolean) => void] {
 }
 
 const ClutterBar = memo(() => {
+  const t = useT();
   const genWindows = useTypedSelector(Selectors.getGenWindows);
   const toggleWindow = useActionCreator(Actions.toggleWindowAndSave);
   const next = useActionCreator(Actions.next);
@@ -81,30 +83,30 @@ const ClutterBar = memo(() => {
   return (
     <div id="clutter-bar">
       <ContextMenuTarget bottom renderMenu={() => <OptionsContextMenu />}>
-        <div id="button-o" title="Настройки">
+        <div id="button-o" title={t("options")}>
           <SkinIcon icon="menu" sprite={SPRITE} rect={SLOTS.o} />
         </div>
       </ContextMenuTarget>
       <div
         id="button-a"
-        title={liked ? "Убрать из «Мне нравится»" : "Мне нравится"}
+        title={liked ? t("unlike") : t("liked")}
         onClick={toggleLike}
       >
         <SkinIcon icon="heart" sprite={SPRITE} rect={SLOTS.a} liked={liked} />
       </div>
       <div
         id="button-i"
-        title="Текст песни"
+        title={t("tipLyrics")}
         onClick={() => toggleWindow(WINDOWS.LYRICS)}
       >
         <SkinIcon icon="lyrics" sprite={SPRITE} rect={SLOTS.i} active={lyricsOpen} />
       </div>
-      <div id="button-d" title="Не рекомендовать и пропустить" onClick={dislike}>
+      <div id="button-d" title={t("tipDislikeSkip")} onClick={dislike}>
         <SkinIcon icon="thumbDown" sprite={SPRITE} rect={SLOTS.d} />
       </div>
       <div
         id="button-v"
-        title="Визуализация"
+        title={t("tipVisualization")}
         onClick={() => toggleWindow(WINDOWS.MILKDROP)}
       >
         <SkinIcon icon="visualizer" sprite={SPRITE} rect={SLOTS.v} active={milkdropOpen} />

@@ -6,6 +6,7 @@ import * as Selectors from "../../selectors";
 import { useActionCreator, useTypedSelector } from "../../hooks";
 
 import "../../../css/history-window.css";
+import { dateLocale, useT } from "../../i18n";
 
 const { ipcRenderer } = window.require("electron");
 
@@ -28,14 +29,14 @@ function formatDuration(ms?: number): string {
 
 function formatPlayedAt(timestamp: number): string {
   const date = new Date(timestamp);
-  const time = date.toLocaleTimeString("ru-RU", {
+  const time = date.toLocaleTimeString(dateLocale(), {
     hour: "2-digit",
     minute: "2-digit",
   });
   if (date.toDateString() === new Date().toDateString()) {
     return time;
   }
-  return `${date.toLocaleDateString("ru-RU", {
+  return `${date.toLocaleDateString(dateLocale(), {
     day: "2-digit",
     month: "2-digit",
   })} ${time}`;
@@ -47,6 +48,7 @@ function coverUrl(uri?: string): string | null {
 }
 
 export default function HistoryWindow() {
+  const t = useT();
   const [entries, setEntries] = useState<HistoryEntry[]>([]);
   const [selected, setSelected] = useState<number | null>(null);
   const loadMediaFile = useActionCreator(Actions.loadMediaFile);
@@ -91,7 +93,7 @@ export default function HistoryWindow() {
       {() => (
         <div className="history-content">
           {entries.length === 0 ? (
-            <div className="history-empty">История пуста</div>
+            <div className="history-empty">{t("historyEmpty")}</div>
           ) : (
             <ul className="history-list">
               {entries.map((entry, i) => {
@@ -100,7 +102,7 @@ export default function HistoryWindow() {
                   <li
                     key={`${entry.id}-${entry.playedAt}`}
                     className={i === selected ? "history-item selected" : "history-item"}
-                    title="Двойной клик — воспроизвести"
+                    title={t("historyPlay")}
                     onClick={() => setSelected(i)}
                     onDoubleClick={() => playEntry(entry)}
                   >
@@ -123,7 +125,7 @@ export default function HistoryWindow() {
             </ul>
           )}
           <div className="history-footer">
-            <span>{entries.length} тр.</span>
+            <span>{t("historyCount", { count: entries.length })}</span>
             <button
               type="button"
               className="history-clear-btn"
@@ -132,7 +134,7 @@ export default function HistoryWindow() {
                 ipcRenderer.invoke("clearHistory");
               }}
             >
-              Очистить
+              {t("clear")}
             </button>
           </div>
         </div>

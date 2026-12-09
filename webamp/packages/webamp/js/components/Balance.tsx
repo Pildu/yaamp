@@ -3,6 +3,7 @@ import * as React from "react";
 import * as Actions from "../actionCreators";
 import * as Selectors from "../selectors";
 import { useTypedSelector, useActionCreator } from "../hooks";
+import { useT } from "../i18n";
 
 interface Props {
   id?: string;
@@ -11,6 +12,7 @@ interface Props {
 }
 
 export default function Balance({ style, className, id }: Props) {
+  const t = useT();
   const balance = useTypedSelector(Selectors.getBalance);
   const setBalance = useActionCreator(Actions.setBalance);
   const setFocus = useActionCreator(Actions.setFocus);
@@ -28,7 +30,7 @@ export default function Balance({ style, className, id }: Props) {
       onChange={(e) => setBalance(Number(e.target.value))}
       onMouseDown={() => setFocus("balance")}
       onMouseUp={unsetFocus}
-      title="Balance"
+      title={t("tipBalance")}
     />
   );
 }

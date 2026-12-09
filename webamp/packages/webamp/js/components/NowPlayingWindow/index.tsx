@@ -3,6 +3,7 @@ import GenWindow from "../GenWindow";
 import { WINDOWS } from "../../constants";
 
 import "../../../css/now-playing-window.css";
+import { dateLocale, useT } from "../../i18n";
 
 const { ipcRenderer } = window.require("electron");
 
@@ -110,7 +111,7 @@ function formatDuration(ms?: number): string {
 function formatDate(dateStr?: string): string {
   if (!dateStr) return "—";
   try {
-    return new Date(dateStr).toLocaleDateString("ru-RU");
+    return new Date(dateStr).toLocaleDateString(dateLocale());
   } catch {
     return dateStr;
   }
@@ -156,13 +157,14 @@ function TrackActions({
   track: TrackMetadata | null;
   theme: ReturnType<typeof getTrackTheme>;
 }) {
+  const t = useT();
   const artistId = track?.artists?.[0]?.id;
   const disabled = track == null;
 
   return (
     <div className="now-playing-actions">
       <ActionIcon
-        label="Лайк"
+        label={t("like")}
         color={theme.accent}
         disabled={disabled}
         onClick={() => {
@@ -177,7 +179,7 @@ function TrackActions({
         </svg>
       </ActionIcon>
       <ActionIcon
-        label="Дизлайк"
+        label={t("dislike")}
         color={theme.accent}
         disabled={disabled}
         onClick={() => {
@@ -192,7 +194,7 @@ function TrackActions({
         </svg>
       </ActionIcon>
       <ActionIcon
-        label="Треки исполнителя"
+        label={t("artistTracks")}
         color={theme.accent}
         disabled={disabled || artistId == null}
         onClick={() => {
@@ -209,7 +211,7 @@ function TrackActions({
         </svg>
       </ActionIcon>
       <ActionIcon
-        label="Поделиться"
+        label={t("share")}
         color={theme.accent}
         disabled={disabled}
         onClick={() => {
@@ -234,13 +236,14 @@ function TrackInfoContent({
   track: TrackMetadata | null;
   theme: ReturnType<typeof getTrackTheme>;
 }) {
+  const t = useT();
   if (!track) {
     return (
       <div
         className="now-playing-empty"
         style={{ backgroundColor: theme.background, color: theme.label }}
       >
-        Нет активного трека
+        {t("noTrack")}
       </div>
     );
   }
@@ -271,7 +274,7 @@ function TrackInfoContent({
         <div className="now-playing-title">{track.title}</div>
         <div className="now-playing-row">
           <span className="now-playing-label" style={{ color: theme.label }}>
-            Исполнитель
+            {t("artist")}
           </span>
           <span className="now-playing-value">{artists}</span>
         </div>
@@ -279,38 +282,38 @@ function TrackInfoContent({
           <>
             <div className="now-playing-row">
               <span className="now-playing-label" style={{ color: theme.label }}>
-                Альбом
+                {t("album")}
               </span>
               <span className="now-playing-value">{album.title}</span>
             </div>
             <div className="now-playing-row">
               <span className="now-playing-label" style={{ color: theme.label }}>
-                Тип
+                {t("type")}
               </span>
               <span className="now-playing-value">{album.type || "—"}</span>
             </div>
             <div className="now-playing-row">
               <span className="now-playing-label" style={{ color: theme.label }}>
-                Жанр
+                {t("genre")}
               </span>
               <span className="now-playing-value">{album.genre || track.genre || "—"}</span>
             </div>
             <div className="now-playing-row">
               <span className="now-playing-label" style={{ color: theme.label }}>
-                Год
+                {t("year")}
               </span>
               <span className="now-playing-value">{album.year || "—"}</span>
             </div>
             <div className="now-playing-row">
               <span className="now-playing-label" style={{ color: theme.label }}>
-                Релиз
+                {t("release")}
               </span>
               <span className="now-playing-value">{formatDate(album.releaseDate)}</span>
             </div>
             {album.labels?.length ? (
               <div className="now-playing-row">
                 <span className="now-playing-label" style={{ color: theme.label }}>
-                  Лейбл
+                  {t("label")}
                 </span>
                 <span className="now-playing-value">
                   {album.labels.map((l) => l.name).join(", ")}
@@ -321,7 +324,7 @@ function TrackInfoContent({
         )}
         <div className="now-playing-row">
           <span className="now-playing-label" style={{ color: theme.label }}>
-            Длительность
+            {t("duration")}
           </span>
           <span className="now-playing-value">{formatDuration(track.durationMs)}</span>
         </div>
