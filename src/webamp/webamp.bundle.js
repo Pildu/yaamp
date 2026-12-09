@@ -9100,11 +9100,21 @@ const ContextMenu_Hr = () => /*#__PURE__*/(0,jsx_runtime.jsx)("li", {
   className: "hr",
   children: /*#__PURE__*/(0,jsx_runtime.jsx)("hr", {})
 });
+// Yaamp: длинное подменю прокручивается, но прокрутка обрезала бы
+// вложенные в него подменю. Поэтому у подменю, где есть свои подменю,
+// прокрутка отключается; проверяем при наведении, когда пункты уже загружены.
+function allowNestedSubmenus(e) {
+  const list = e.currentTarget.querySelector(":scope > ul");
+  if (list) {
+    list.classList.toggle("with-submenus", list.querySelector(":scope > li.parent") != null);
+  }
+}
 const Parent = ({
   children,
   label
 }) => /*#__PURE__*/(0,jsx_runtime.jsxs)("li", {
   className: "parent",
+  onMouseEnter: allowNestedSubmenus,
   children: [/*#__PURE__*/(0,jsx_runtime.jsx)("ul", {
     children: children
   }), label]
@@ -25318,7 +25328,7 @@ exports = module.exports = __webpack_require__(3965)(false);
 
 
 // module
-exports.push([module.id, "#webamp-context-menu .context-menu{left:0;-webkit-user-select:none;-moz-user-select:none;user-select:none;cursor:default}#webamp-context-menu .context-menu.bottom{top:12px}#webamp-context-menu .context-menu.top{top:0}#webamp-context-menu .context-menu,#webamp-context-menu .context-menu ul{z-index:50;background-color:#fff;position:absolute;list-style:none;padding:0;margin:0;border:1px solid #a7a394;box-shadow:2px 2px 4px rgba(0,0,0,.5)}#webamp-context-menu .context-menu li{position:relative;font-family:Tahoma;font-size:11px;color:#000;white-space:nowrap;margin:2px;padding:1px 18px 3px;display:block}#webamp-context-menu .context-menu li.input{padding:0}#webamp-context-menu .context-menu li.checked:before{float:left;content:\"\\2713\";margin-left:-12px}#webamp-context-menu .context-menu li.parent:after{float:right;content:\"\\25B8\";margin-right:-12px}#webamp-context-menu .context-menu li a{text-decoration:none;color:#000;cursor:default}#webamp-context-menu .context-menu li:hover,#webamp-context-menu .context-menu li:hover a{background-color:#224eb7;color:#fff}#webamp-context-menu .context-menu li.hr{padding:2px 0}#webamp-context-menu .context-menu li.hr:hover{background-color:#fff}#webamp-context-menu .context-menu li.hr hr{border:none;height:1px;background-color:#a7a394;margin:0;padding:0}#webamp-context-menu .context-menu ul{display:none;left:100%;margin-left:-3px;max-height:300px;overflow-y:auto}#webamp-context-menu .context-menu li:hover>ul{display:block}#webamp-context-menu .context-menu li.parent.submenu-left>ul{left:auto;right:100%;margin-left:0;margin-right:-3px}.searchField{width:120px;height:20px;border:0;padding:1px 18px 3px;font-family:Tahoma;font-size:11px}", ""]);
+exports.push([module.id, "#webamp-context-menu .context-menu{left:0;-webkit-user-select:none;-moz-user-select:none;user-select:none;cursor:default}#webamp-context-menu .context-menu.bottom{top:12px}#webamp-context-menu .context-menu.top{top:0}#webamp-context-menu .context-menu,#webamp-context-menu .context-menu ul{z-index:50;background-color:#fff;position:absolute;list-style:none;padding:0;margin:0;border:1px solid #a7a394;box-shadow:2px 2px 4px rgba(0,0,0,.5)}#webamp-context-menu .context-menu li{position:relative;font-family:Tahoma;font-size:11px;color:#000;white-space:nowrap;margin:2px;padding:1px 18px 3px;display:block}#webamp-context-menu .context-menu li.input{padding:0}#webamp-context-menu .context-menu li.checked:before{float:left;content:\"\\2713\";margin-left:-12px}#webamp-context-menu .context-menu li.parent:after{float:right;content:\"\\25B8\";margin-right:-12px}#webamp-context-menu .context-menu li a{text-decoration:none;color:#000;cursor:default}#webamp-context-menu .context-menu li:hover,#webamp-context-menu .context-menu li:hover a{background-color:#224eb7;color:#fff}#webamp-context-menu .context-menu li.hr{padding:2px 0}#webamp-context-menu .context-menu li.hr:hover{background-color:#fff}#webamp-context-menu .context-menu li.hr hr{border:none;height:1px;background-color:#a7a394;margin:0;padding:0}#webamp-context-menu .context-menu ul{display:none;left:100%;margin-left:-3px;max-height:300px;overflow-y:auto}#webamp-context-menu .context-menu ul.with-submenus{max-height:none;overflow:visible}#webamp-context-menu .context-menu li:hover>ul{display:block}#webamp-context-menu .context-menu li.parent.submenu-left>ul{left:auto;right:100%;margin-left:0;margin-right:-3px}.searchField{width:120px;height:20px;border:0;padding:1px 18px 3px;font-family:Tahoma;font-size:11px}", ""]);
 
 // exports
 

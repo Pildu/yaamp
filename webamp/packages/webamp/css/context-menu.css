@@ -89,6 +89,12 @@
   overflow-y: auto;
 }
 
+/* Yaamp: подменю со вложенными подменю не прокручивается, иначе они обрезаются. */
+#webamp-context-menu .context-menu ul.with-submenus {
+  max-height: none;
+  overflow: visible;
+}
+
 #webamp-context-menu .context-menu li:hover > ul {
   display: block;
 }

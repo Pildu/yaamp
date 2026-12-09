@@ -50,8 +50,21 @@ interface ParentProps {
   children: React.ReactNode;
 }
 
+// Yaamp: длинное подменю прокручивается, но прокрутка обрезала бы
+// вложенные в него подменю. Поэтому у подменю, где есть свои подменю,
+// прокрутка отключается; проверяем при наведении, когда пункты уже загружены.
+function allowNestedSubmenus(e: React.MouseEvent<HTMLLIElement>) {
+  const list = e.currentTarget.querySelector(":scope > ul");
+  if (list) {
+    list.classList.toggle(
+      "with-submenus",
+      list.querySelector(":scope > li.parent") != null
+    );
+  }
+}
+
 export const Parent = ({ children, label }: ParentProps) => (
-  <li className="parent">
+  <li className="parent" onMouseEnter={allowNestedSubmenus}>
     <ul>{children}</ul>
     {label}
   </li>
