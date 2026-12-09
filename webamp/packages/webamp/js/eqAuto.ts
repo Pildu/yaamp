@@ -1,14 +1,14 @@
 // Yaamp: кнопка AUTO в эквалайзере. Для каждого трека берётся жанр альбома
-// из Яндекс Музыки и подбирается один из встроенных пресетов Winamp.
+// из Яндекс Музыки и ставится пресет под этот жанр (см. genrePresets.ts).
 //
 // - При включении AUTO запоминаются собственные настройки пользователя;
 //   для жанров без пресета (и при выключении AUTO) они возвращаются.
 // - Ползунки доезжают до новых значений плавно.
 // - Если пользователь сам двигает ползунок или выбирает пресет, AUTO
 //   выключается, а его настройки остаются.
-import builtin from "../presets/builtin.json";
 import { BANDS } from "./constants";
 import * as Utils from "./utils";
+import { GenreProfile, PROFILES, profileIdForGenre } from "./genrePresets";
 import {
   SET_BAND_VALUE,
   SET_EQ_AUTO,
@@ -23,43 +23,15 @@ const { ipcRenderer } = window.require("electron");
 const ANIMATION_MS = 300;
 const MESSAGE_MS = 1500;
 
-// Порядок важен: dubstep должен попасть в Techno раньше, чем dub в Reggae.
-const GENRE_PRESETS: Array<[RegExp, string]> = [
-  [/techno|trance|industrial|dnb|drumandbass|dubstep|electronic|edm|breakbeat/, "Techno"],
-  [/house|club/, "Club"],
-  [/dance|disco|eurodance/, "Dance"],
-  [/postrock|indie|shoegaze/, "Soft Rock"],
-  [/metal|rock|punk|grunge|alternative|hardcore/, "Rock"],
-  [/rap|hiphop|trap|phonk|grime/, "Full Bass"],
-  [/rnb|soul|funk/, "Full Bass & Treble"],
-  [/jazz|blues|swing/, "Live"],
-  [/classical|opera|baroque|symphon/, "Classical"],
-  [/reggae|dub/, "Reggae"],
-  [/^ska$/, "Ska"],
-  [/soundtrack|films|tvseries|videogame|musical|animated/, "Large hall"],
-  [/lounge|relax|ambient|newage|chill|meditation|folk|country|bard|shanson|romance|acoustic/, "Soft"],
-  [/pop|estrada|kpop|jpop/, "Pop"],
-];
-
 type Sliders = Record<Slider, number>;
-type Preset = { name: string; preamp: number; [hz: string]: number | string };
 
 const SLIDERS: Slider[] = ["preamp", ...BANDS];
 
-export function presetNameForGenre(genre: string | null | undefined): string | null {
-  if (!genre) return null;
-  const normalized = genre.toLowerCase().replace(/[^a-z]/g, "");
-  const match = GENRE_PRESETS.find(([pattern]) => pattern.test(normalized));
-  return match ? match[1] : null;
-}
-
-function presetSliders(name: string): Sliders | null {
-  const preset = (builtin.presets as Preset[]).find((p) => p.name === name);
-  if (!preset) return null;
-  const sliders = { preamp: Utils.normalizeEqBand(Number(preset.preamp)) } as Sliders;
-  for (const band of BANDS) {
-    sliders[band] = Utils.normalizeEqBand(Number(preset[`hz${band}`]));
-  }
+function profileSliders(profile: GenreProfile): Sliders {
+  const sliders = { preamp: Utils.dbToNormalized(profile.preamp) } as Sliders;
+  BANDS.forEach((band, i) => {
+    sliders[band] = Utils.dbToNormalized(profile.bands[i]);
+  });
   return sliders;
 }
 
@@ -137,8 +109,10 @@ export function startEqAuto(store: Store) {
   let lastPreset: string | null = null;
   const applyForTrack = (track: any) => {
     if (!store.getState().equalizer.auto || manual == null) return;
-    const name = presetNameForGenre(genreOfTrack(track));
-    const target = (name && presetSliders(name)) || manual;
+    const id = profileIdForGenre(genreOfTrack(track));
+    const profile: GenreProfile | null = id ? PROFILES[id] : null;
+    const target = profile ? profileSliders(profile) : manual;
+    const name = profile ? profile[store.getState().display.language] : null;
     if (!store.getState().equalizer.on) {
       store.dispatch({ type: SET_EQ_ON });
     }

@@ -231,7 +231,7 @@ exports.parseAni = parseAni;
 
 /***/ }),
 
-/***/ 9886:
+/***/ 6640:
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -2238,8 +2238,483 @@ function useT() {
   const language = useTypedSelector(state => state.display.language);
   return (0,react.useCallback)((key, vars) => translate(language, key, vars), [language]);
 }
-;// CONCATENATED MODULE: ./presets/builtin.json
-const builtin_namespaceObject = JSON.parse('{"u":[{"name":"Classical","hz60":33,"hz170":33,"hz310":33,"hz600":33,"hz1000":33,"hz3000":33,"hz6000":20,"hz12000":20,"hz14000":20,"hz16000":16,"preamp":33},{"name":"Club","hz60":33,"hz170":33,"hz310":38,"hz600":42,"hz1000":42,"hz3000":42,"hz6000":38,"hz12000":33,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Dance","hz60":48,"hz170":44,"hz310":36,"hz600":32,"hz1000":32,"hz3000":22,"hz6000":20,"hz12000":20,"hz14000":32,"hz16000":32,"preamp":33},{"name":"Laptop speakers/headphones","hz60":40,"hz170":50,"hz310":41,"hz600":26,"hz1000":28,"hz3000":35,"hz6000":40,"hz12000":48,"hz14000":53,"hz16000":56,"preamp":33},{"name":"Large hall","hz60":49,"hz170":49,"hz310":42,"hz600":42,"hz1000":33,"hz3000":24,"hz6000":24,"hz12000":24,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Party","hz60":44,"hz170":44,"hz310":33,"hz600":33,"hz1000":33,"hz3000":33,"hz6000":33,"hz12000":33,"hz14000":44,"hz16000":44,"preamp":33},{"name":"Pop","hz60":29,"hz170":40,"hz310":44,"hz600":45,"hz1000":41,"hz3000":30,"hz6000":28,"hz12000":28,"hz14000":29,"hz16000":29,"preamp":33},{"name":"Reggae","hz60":33,"hz170":33,"hz310":31,"hz600":22,"hz1000":33,"hz3000":43,"hz6000":43,"hz12000":33,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Rock","hz60":45,"hz170":40,"hz310":23,"hz600":19,"hz1000":26,"hz3000":39,"hz6000":47,"hz12000":50,"hz14000":50,"hz16000":50,"preamp":33},{"name":"Soft","hz60":40,"hz170":35,"hz310":30,"hz600":28,"hz1000":30,"hz3000":39,"hz6000":46,"hz12000":48,"hz14000":50,"hz16000":52,"preamp":33},{"name":"Ska","hz60":28,"hz170":24,"hz310":25,"hz600":31,"hz1000":39,"hz3000":42,"hz6000":47,"hz12000":48,"hz14000":50,"hz16000":48,"preamp":33},{"name":"Full Bass","hz60":48,"hz170":48,"hz310":48,"hz600":42,"hz1000":35,"hz3000":25,"hz6000":18,"hz12000":15,"hz14000":14,"hz16000":14,"preamp":33},{"name":"Soft Rock","hz60":39,"hz170":39,"hz310":36,"hz600":31,"hz1000":25,"hz3000":23,"hz6000":26,"hz12000":31,"hz14000":37,"hz16000":47,"preamp":33},{"name":"Full Treble","hz60":16,"hz170":16,"hz310":16,"hz600":25,"hz1000":37,"hz3000":50,"hz6000":58,"hz12000":58,"hz14000":58,"hz16000":60,"preamp":33},{"name":"Full Bass & Treble","hz60":44,"hz170":42,"hz310":33,"hz600":20,"hz1000":24,"hz3000":35,"hz6000":46,"hz12000":50,"hz14000":52,"hz16000":52,"preamp":33},{"name":"Live","hz60":24,"hz170":33,"hz310":39,"hz600":41,"hz1000":42,"hz3000":42,"hz6000":39,"hz12000":37,"hz14000":37,"hz16000":36,"preamp":33},{"name":"Techno","hz60":45,"hz170":42,"hz310":33,"hz600":23,"hz1000":24,"hz3000":33,"hz6000":45,"hz12000":48,"hz14000":48,"hz16000":47,"preamp":33}]}');
+;// CONCATENATED MODULE: ./js/genrePresets.ts
+// Yaamp: пресеты эквалайзера под жанры Яндекс Музыки (кнопка AUTO).
+//
+// Для каждого из 195 жанров, которые отдаёт https://api.music.yandex.net/genres,
+// задан профиль. Похожие жанры делят один профиль: русская и турецкая
+// поп-музыка звучат одинаково для эквалайзера.
+//
+// Значения ползунков в дБ подобраны под реальную цепочку фильтров плеера
+// (lowshelf 60 Гц, peaking Q=1, highshelf 16 кГц): соседние полосы
+// перекрываются, поэтому ползунки не равны итоговому отклику. Предусилитель
+// опускает пик отклика до 0 дБ, чтобы громкие треки не клиппировали.
+// Проверка: genrePresets.test.ts.
+
+const PROFILES = {
+  pop: {
+    ru: "Поп",
+    en: "Pop",
+    preamp: -3.4,
+    bands: [3, 3, -1, -1, 0.5, 0.5, 1.5, 1.5, 1.5, 2]
+  },
+  brightPop: {
+    ru: "Яркий поп",
+    en: "Bright pop",
+    preamp: -4.5,
+    bands: [3, 3, -1, -1, 0.5, 1.5, 2, 2, 2, 2.5]
+  },
+  worldPop: {
+    ru: "Поп мира",
+    en: "World pop",
+    preamp: -2.4,
+    bands: [2, 2.5, -1, -0.5, 1, 1.5, 1.5, 1, 1, 1.5]
+  },
+  disco: {
+    ru: "Диско",
+    en: "Disco",
+    preamp: -3.5,
+    bands: [3, 3.5, 0, -1, 0.5, 0.5, 1.5, 1.5, 1.5, 1]
+  },
+  estrada: {
+    ru: "Эстрада",
+    en: "Retro pop",
+    preamp: -2.2,
+    bands: [1, 2, 0.5, -1, 1, 1.5, 1.5, 0.5, 0, 0]
+  },
+  dance: {
+    ru: "Танцевальная",
+    en: "Dance",
+    preamp: -5.1,
+    bands: [5, 5, -1, -0.5, -1, -0.5, 2, 1.5, 1.5, 2]
+  },
+  electronic: {
+    ru: "Электроника",
+    en: "Electronic",
+    preamp: -4.1,
+    bands: [4, 4, -1.5, -1, 0.5, 0.5, 1.5, 1.5, 1.5, 2]
+  },
+  techno: {
+    ru: "Техно и хаус",
+    en: "Techno & house",
+    preamp: -5.1,
+    bands: [5, 5.5, -2, 0, -1, 0, 1, 1, 1, 1.5]
+  },
+  trance: {
+    ru: "Транс",
+    en: "Trance",
+    preamp: -4.6,
+    bands: [4, 4, -1.5, -1, 0.5, 0.5, 2.5, 2, 2, 2.5]
+  },
+  bass: {
+    ru: "Бейс и драм-н-бэйс",
+    en: "Bass & DnB",
+    preamp: -6,
+    bands: [6, 5, -2, 0, -1, 0, 1, 1, 1, 1.5]
+  },
+  phonk: {
+    ru: "Фонк",
+    en: "Phonk",
+    preamp: -7,
+    bands: [7, 5.5, -2, -1.5, -0.5, 0.5, 1.5, 1, 1, 1.5]
+  },
+  triphop: {
+    ru: "Трип-хоп",
+    en: "Trip-hop",
+    preamp: -4.1,
+    bands: [4, 4, -0.5, 0, 0, 0, 1, 0.5, 0.5, 0.5]
+  },
+  chill: {
+    ru: "Лёгкая музыка",
+    en: "Chill",
+    preamp: -2.6,
+    bands: [2, 2.5, 0, 0, 0, -1, 0, 0.5, 0.5, 0.5]
+  },
+  rap: {
+    ru: "Рэп и хип-хоп",
+    en: "Hip-hop",
+    preamp: -5,
+    bands: [5, 4.5, -1.5, -1, 0.5, 1.5, 1.5, 0.5, 0.5, 0.5]
+  },
+  rnb: {
+    ru: "R&B и соул",
+    en: "R&B & soul",
+    preamp: -3.4,
+    bands: [3, 3.5, -0.5, 0, 0, 0.5, 1.5, 1, 0.5, 0.5]
+  },
+  funk: {
+    ru: "Фанк",
+    en: "Funk",
+    preamp: -3.4,
+    bands: [3, 3.5, -0.5, -0.5, 1, 1.5, 1.5, 1, 0.5, 0.5]
+  },
+  rock: {
+    ru: "Рок",
+    en: "Rock",
+    preamp: -3.2,
+    bands: [3, 3, -1, -1, 0.5, 1.5, 2.5, 1, 0.5, 0.5]
+  },
+  hardRock: {
+    ru: "Хард-рок",
+    en: "Hard rock",
+    preamp: -4.1,
+    bands: [4, 4, -1.5, -1, 0.5, 1.5, 2.5, 1, 0.5, 0.5]
+  },
+  rnr: {
+    ru: "Рок-н-ролл",
+    en: "Rock'n'roll",
+    preamp: -2.2,
+    bands: [1, 2, 0.5, -1, 1, 1.5, 1.5, 0.5, 0, -0.5]
+  },
+  softRock: {
+    ru: "Инди и мягкий рок",
+    en: "Indie & soft rock",
+    preamp: -2.4,
+    bands: [2, 1.5, -0.5, 0, 0, 0.5, 1.5, 1, 1, 1.5]
+  },
+  punk: {
+    ru: "Панк и альтернатива",
+    en: "Punk & alternative",
+    preamp: -3.2,
+    bands: [2, 2.5, -0.5, -1, 0.5, 1.5, 2.5, 1, 0.5, 0.5]
+  },
+  metal: {
+    ru: "Метал",
+    en: "Metal",
+    preamp: -3,
+    bands: [3, 3, -1.5, -1.5, -0.5, 0.5, 2.5, 1.5, 0.5, 0]
+  },
+  heavyMetal: {
+    ru: "Экстремальный метал",
+    en: "Extreme metal",
+    preamp: -4,
+    bands: [4, 3.5, -1.5, -2.5, 0, 0.5, 2.5, 1, 0.5, 0.5]
+  },
+  doom: {
+    ru: "Дум и сладж",
+    en: "Doom & sludge",
+    preamp: -5.1,
+    bands: [5, 5, -1, -0.5, -1, 0.5, 1.5, 0.5, 0, 0]
+  },
+  epicMetal: {
+    ru: "Эпический метал",
+    en: "Epic metal",
+    preamp: -3.2,
+    bands: [3, 3, -1, -1, 0.5, 0.5, 1.5, 1.5, 1.5, 1]
+  },
+  jazz: {
+    ru: "Джаз",
+    en: "Jazz",
+    preamp: -2.6,
+    bands: [2, 2.5, 0, 0.5, -1, 0, 1, 1, 1, 1.5]
+  },
+  vocalJazz: {
+    ru: "Вокальный джаз",
+    en: "Vocal jazz",
+    preamp: -2.1,
+    bands: [1, 2, 0, 0, 0, 0.5, 1.5, 1, 0.5, 0.5]
+  },
+  blues: {
+    ru: "Блюз",
+    en: "Blues",
+    preamp: -2.6,
+    bands: [2, 2.5, 0, 0, 0, 0.5, 1.5, 0.5, 0, 0]
+  },
+  classical: {
+    ru: "Классика",
+    en: "Classical",
+    preamp: -2.3,
+    bands: [1, 1.5, -0.5, 0, 0, -0.5, 1, 1, 1, 1.5]
+  },
+  classicalVocal: {
+    ru: "Классический вокал",
+    en: "Classical vocal",
+    preamp: -2.2,
+    bands: [0, 0, 0, -0.5, 1, 1.5, 1.5, 0.5, 0.5, 0.5]
+  },
+  reggae: {
+    ru: "Регги",
+    en: "Reggae",
+    preamp: -5.1,
+    bands: [5, 5.5, -1.5, -1.5, -0.5, 0, 1, 0.5, 0.5, 0.5]
+  },
+  dub: {
+    ru: "Даб",
+    en: "Dub",
+    preamp: -7,
+    bands: [7, 6, -2, -1, -1.5, -1, 0, 0.5, 0.5, 0.5]
+  },
+  ska: {
+    ru: "Ска",
+    en: "Ska",
+    preamp: -3.3,
+    bands: [1, 1.5, -0.5, -0.5, 1, 1.5, 2.5, 1, 0.5, 0.5]
+  },
+  folk: {
+    ru: "Музыка мира",
+    en: "World music",
+    preamp: -2,
+    bands: [1, 1.5, -0.5, -0.5, 1, 0.5, 1.5, 1, 0.5, 0.5]
+  },
+  livelyFolk: {
+    ru: "Живой фолк",
+    en: "Lively folk",
+    preamp: -2.3,
+    bands: [2, 2.5, -1, -0.5, 1, 1.5, 1.5, 1, 0.5, 0.5]
+  },
+  eastern: {
+    ru: "Восточная музыка",
+    en: "Eastern music",
+    preamp: -2.2,
+    bands: [1, 1.5, -0.5, -0.5, 1, 1.5, 1.5, 0.5, 0.5, 0.5]
+  },
+  songwriter: {
+    ru: "Шансон и авторская",
+    en: "Singer-songwriter",
+    preamp: -2.2,
+    bands: [1, 2, 0.5, -1, 1, 1.5, 1.5, 0.5, 0, -0.5]
+  },
+  country: {
+    ru: "Кантри",
+    en: "Country",
+    preamp: -2.3,
+    bands: [1, 1.5, -0.5, -0.5, 1, 1.5, 1.5, 1, 0.5, 0.5]
+  },
+  soundtrack: {
+    ru: "Саундтрек",
+    en: "Soundtrack",
+    preamp: -3,
+    bands: [3, 2.5, 0, 0, 0, 0, 1, 1, 1, 1.5]
+  },
+  kids: {
+    ru: "Детская",
+    en: "Kids",
+    preamp: -1.4,
+    bands: [0, 0.5, 1, -1, 1, 1, 1, 0, -0.5, -1]
+  },
+  lullaby: {
+    ru: "Колыбельные",
+    en: "Lullaby",
+    preamp: -1.3,
+    bands: [0, 1, 0.5, 0, 0, -0.5, -1.5, -1.5, -1.5, -2]
+  },
+  speech: {
+    ru: "Речь",
+    en: "Speech",
+    preamp: -3.2,
+    bands: [-9.5, -4.5, 2, -0.5, 2, 2.5, 1.5, 0, -1, -2]
+  }
+};
+// null: у жанра нет своего звука (микс, звуки природы), остаются настройки пользователя.
+const GENRE_PROFILES = {
+  all: null,
+  naturesounds: null,
+  other: null,
+  pop: "pop",
+  ruspop: "pop",
+  disco: "disco",
+  kpop: "brightPop",
+  japanesepop: "brightPop",
+  hyperpopgenre: "brightPop",
+  turkishpop: "worldPop",
+  uzbekpop: "worldPop",
+  israelipop: "worldPop",
+  azerbaijanpop: "worldPop",
+  mizrahi: "worldPop",
+  arabicpop: "worldPop",
+  egyptianpop: "worldPop",
+  khaleejipop: "worldPop",
+  qazaqpop: "worldPop",
+  levantpop: "worldPop",
+  iraqipop: "worldPop",
+  moroccanpop: "worldPop",
+  punjabipopgenre: "worldPop",
+  urdupopgenre: "worldPop",
+  allrock: "rock",
+  rusrock: "rock",
+  rock: "rock",
+  ukrrock: "rock",
+  turkishrock: "rock",
+  israelirock: "rock",
+  rnr: "rnr",
+  prog: "softRock",
+  postrock: "softRock",
+  newwave: "softRock",
+  folkrock: "softRock",
+  stonerrock: "doom",
+  hardrock: "hardRock",
+  indie: "softRock",
+  "local-indie": "softRock",
+  metal: "metal",
+  progmetal: "metal",
+  classicmetal: "metal",
+  alternativemetal: "metal",
+  numetal: "metal",
+  epicmetal: "epicMetal",
+  folkmetal: "epicMetal",
+  gothicmetal: "epicMetal",
+  industrial: "heavyMetal",
+  metalcoregenre: "heavyMetal",
+  thrashmetal: "heavyMetal",
+  deathmetal: "heavyMetal",
+  blackmetal: "heavyMetal",
+  sludgemetal: "doom",
+  postmetal: "doom",
+  doommetal: "doom",
+  alternative: "punk",
+  posthardcore: "heavyMetal",
+  hardcore: "heavyMetal",
+  turkishalternative: "punk",
+  punk: "punk",
+  postpunk: "punk",
+  dance: "dance",
+  edmgenre: "dance",
+  phonkgenre: "phonk",
+  electronics: "electronic",
+  techno: "techno",
+  house: "techno",
+  trance: "trance",
+  breakbeatgenre: "bass",
+  bassgenre: "bass",
+  dnb: "bass",
+  dubstep: "bass",
+  ukgaragegenre: "bass",
+  triphopgenre: "triphop",
+  idmgenre: "electronic",
+  ambientgenre: "chill",
+  newage: "chill",
+  lounge: "chill",
+  experimental: "electronic",
+  rap: "rap",
+  rusrap: "rap",
+  foreignrap: "rap",
+  turkishrap: "rap",
+  israelirap: "rap",
+  arabicrap: "rap",
+  kazakhrap: "rap",
+  uzbekrap: "rap",
+  egyptrap: "rap",
+  khaleejirap: "rap",
+  levantrap: "rap",
+  moroccanrap: "rap",
+  urduhiphop: "rap",
+  rnb: "rnb",
+  soul: "rnb",
+  funk: "funk",
+  jazz: "jazz",
+  tradjazz: "jazz",
+  conjazz: "jazz",
+  bebopgenre: "jazz",
+  bigbands: "jazz",
+  bestofjazz: "jazz",
+  vocaljazz: "vocalJazz",
+  smoothjazz: "vocalJazz",
+  blues: "blues",
+  reggae: "reggae",
+  reggaeton: "dance",
+  dub: "dub",
+  ska: "ska",
+  folk: "folk",
+  rusfolk: "folk",
+  tatar: "folk",
+  celtic: "folk",
+  eurofolk: "folk",
+  jewish: "folk",
+  african: "livelyFolk",
+  amerfolk: "folk",
+  armenian: "folk",
+  georgian: "folk",
+  azerbaijani: "folk",
+  caucasian: "folk",
+  uzbekfolk: "folk",
+  kazakhfolk: "folk",
+  turkishfolk: "folk",
+  folkgenre: "folk",
+  balkan: "livelyFolk",
+  latinfolk: "livelyFolk",
+  argentinetango: "livelyFolk",
+  eastern: "eastern",
+  turkishclassical: "eastern",
+  arabesquemusic: "eastern",
+  tarab: "eastern",
+  shelatgenre: "eastern",
+  sufifolkgenre: "eastern",
+  islamicgenre: "eastern",
+  mahraganat: "dance",
+  raigenre: "dance",
+  dabkegenre: "dance",
+  romances: "songwriter",
+  shanson: "songwriter",
+  bard: "songwriter",
+  rusbards: "songwriter",
+  foreignbard: "songwriter",
+  estrada: "estrada",
+  rusestrada: "estrada",
+  kazestrada: "estrada",
+  uzretropop: "estrada",
+  country: "country",
+  soundtrack: "soundtrack",
+  films: "soundtrack",
+  tvseries: "soundtrack",
+  animated: "soundtrack",
+  videogame: "soundtrack",
+  musical: "soundtrack",
+  animemusic: "brightPop",
+  bollywood: "worldPop",
+  relax: "chill",
+  meditation: "chill",
+  children: "kids",
+  arabickids: "kids",
+  forchildren: "kids",
+  lullaby: "lullaby",
+  classicalmusic: "classical",
+  classical: "classical",
+  modern: "classical",
+  classicalmasterpieces: "classical",
+  vocal: "classicalVocal",
+  sport: "dance",
+  holiday: "pop",
+  fairytales: "speech",
+  poemsforchildren: "speech",
+  podcasts: "speech",
+  audiobooks: "speech",
+  fiction: "speech",
+  romancenovel: "speech",
+  historicalfiction: "speech",
+  sciencefiction: "speech",
+  fantasyliterature: "speech",
+  actionandadventure: "speech",
+  horrorandthrillers: "speech",
+  dramaliterature: "speech",
+  poetrygenre: "speech",
+  crimeandmystery: "speech",
+  nonfictionliterature: "speech",
+  community: "speech",
+  work: "speech",
+  technologies: "speech",
+  hls: "speech",
+  selfdevelopment: "speech",
+  psychologyandphilosophy: "speech",
+  religionandspirituality: "speech",
+  biographyandmemoirs: "speech",
+  popularsciencebooks: "speech",
+  childrensliterature: "speech",
+  booksnotinrussian: "speech",
+  audiobooksinenglish: "speech",
+  arabicpoetry: "speech"
+};
+
+// Для жанров, которых ещё нет в таблице: Яндекс иногда добавляет новые.
+const FALLBACKS = [[/book|literature|fiction|podcast|poem|poetry|audio|spoken/, "speech"], [/lullab/, "lullaby"], [/kid|child/, "kids"], [/doom|sludge|stoner/, "doom"], [/death|black|thrash|grind|metalcore|hardcore/, "heavyMetal"], [/metal/, "metal"], [/punk|alternative|grunge|emo/, "punk"], [/rock/, "rock"], [/phonk/, "phonk"], [/rap|hiphop|trap|drill|grime/, "rap"], [/techno|house/, "techno"], [/trance/, "trance"], [/dnb|drumandbass|dubstep|bass|garage|breakbeat|jungle/, "bass"], [/dub/, "dub"], [/reggae/, "reggae"], [/electro|edm|idm/, "electronic"], [/disco/, "disco"], [/dance|club/, "dance"], [/jazz|swing/, "jazz"], [/blues/, "blues"], [/funk/, "funk"], [/soul|rnb/, "rnb"], [/opera|vocal/, "classicalVocal"], [/classic|symphon|baroque|orchestr/, "classical"], [/ambient|chill|lounge|relax|meditat|newage/, "chill"], [/soundtrack|film|series|game|musical/, "soundtrack"], [/anime|kpop|jpop/, "brightPop"], [/bard|shanson|chanson|romance|songwriter/, "songwriter"], [/country/, "country"], [/folk|ethnic|world/, "folk"], [/estrada/, "estrada"], [/pop/, "pop"]];
+function profileIdForGenre(genre) {
+  if (!genre) return null;
+  const id = genre.toLowerCase();
+  if (id in GENRE_PROFILES) return GENRE_PROFILES[id];
+  const normalized = id.replace(/genre$/, "").replace(/[^a-z]/g, "");
+  if (normalized in GENRE_PROFILES) return GENRE_PROFILES[normalized];
+  const match = FALLBACKS.find(([pattern]) => pattern.test(normalized));
+  return match ? match[1] : null;
+}
 ;// CONCATENATED MODULE: ./js/actionTypes.ts
 const ADD_TRACK_FROM_URL = "ADD_TRACK_FROM_URL";
 const CLOSE_WINAMP = "CLOSE_WINAMP";
@@ -2342,7 +2817,7 @@ const SET_MILKDROP_LOCK = "SET_MILKDROP_LOCK";
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { (0,defineProperty/* default */.Z)(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 // Yaamp: кнопка AUTO в эквалайзере. Для каждого трека берётся жанр альбома
-// из Яндекс Музыки и подбирается один из встроенных пресетов Winamp.
+// из Яндекс Музыки и ставится пресет под этот жанр (см. genrePresets.ts).
 //
 // - При включении AUTO запоминаются собственные настройки пользователя;
 //   для жанров без пресета (и при выключении AUTO) они возвращаются.
@@ -2358,25 +2833,14 @@ const {
 } = window.require("electron");
 const ANIMATION_MS = 300;
 const MESSAGE_MS = 1500;
-
-// Порядок важен: dubstep должен попасть в Techno раньше, чем dub в Reggae.
-const GENRE_PRESETS = [[/techno|trance|industrial|dnb|drumandbass|dubstep|electronic|edm|breakbeat/, "Techno"], [/house|club/, "Club"], [/dance|disco|eurodance/, "Dance"], [/postrock|indie|shoegaze/, "Soft Rock"], [/metal|rock|punk|grunge|alternative|hardcore/, "Rock"], [/rap|hiphop|trap|phonk|grime/, "Full Bass"], [/rnb|soul|funk/, "Full Bass & Treble"], [/jazz|blues|swing/, "Live"], [/classical|opera|baroque|symphon/, "Classical"], [/reggae|dub/, "Reggae"], [/^ska$/, "Ska"], [/soundtrack|films|tvseries|videogame|musical|animated/, "Large hall"], [/lounge|relax|ambient|newage|chill|meditation|folk|country|bard|shanson|romance|acoustic/, "Soft"], [/pop|estrada|kpop|jpop/, "Pop"]];
 const SLIDERS = ["preamp", ...BANDS];
-function presetNameForGenre(genre) {
-  if (!genre) return null;
-  const normalized = genre.toLowerCase().replace(/[^a-z]/g, "");
-  const match = GENRE_PRESETS.find(([pattern]) => pattern.test(normalized));
-  return match ? match[1] : null;
-}
-function presetSliders(name) {
-  const preset = builtin_namespaceObject.u.find(p => p.name === name);
-  if (!preset) return null;
+function profileSliders(profile) {
   const sliders = {
-    preamp: normalizeEqBand(Number(preset.preamp))
+    preamp: dbToNormalized(profile.preamp)
   };
-  for (const band of BANDS) {
-    sliders[band] = normalizeEqBand(Number(preset[`hz${band}`]));
-  }
+  BANDS.forEach((band, i) => {
+    sliders[band] = dbToNormalized(profile.bands[i]);
+  });
   return sliders;
 }
 function genreOfTrack(track) {
@@ -2456,8 +2920,10 @@ function startEqAuto(store) {
   let lastPreset = null;
   const applyForTrack = track => {
     if (!store.getState().equalizer.auto || manual == null) return;
-    const name = presetNameForGenre(genreOfTrack(track));
-    const target = name && presetSliders(name) || manual;
+    const id = profileIdForGenre(genreOfTrack(track));
+    const profile = id ? PROFILES[id] : null;
+    const target = profile ? profileSliders(profile) : manual;
+    const name = profile ? profile[store.getState().display.language] : null;
     if (!store.getState().equalizer.on) {
       store.dispatch({
         type: SET_EQ_ON
@@ -14100,6 +14566,8 @@ function drawEqLine({
   }
 }
 /* harmony default export */ const EqualizerWindow_EqGraph = (EqGraph);
+;// CONCATENATED MODULE: ./presets/builtin.json
+const builtin_namespaceObject = JSON.parse('{"u":[{"name":"Classical","hz60":33,"hz170":33,"hz310":33,"hz600":33,"hz1000":33,"hz3000":33,"hz6000":20,"hz12000":20,"hz14000":20,"hz16000":16,"preamp":33},{"name":"Club","hz60":33,"hz170":33,"hz310":38,"hz600":42,"hz1000":42,"hz3000":42,"hz6000":38,"hz12000":33,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Dance","hz60":48,"hz170":44,"hz310":36,"hz600":32,"hz1000":32,"hz3000":22,"hz6000":20,"hz12000":20,"hz14000":32,"hz16000":32,"preamp":33},{"name":"Laptop speakers/headphones","hz60":40,"hz170":50,"hz310":41,"hz600":26,"hz1000":28,"hz3000":35,"hz6000":40,"hz12000":48,"hz14000":53,"hz16000":56,"preamp":33},{"name":"Large hall","hz60":49,"hz170":49,"hz310":42,"hz600":42,"hz1000":33,"hz3000":24,"hz6000":24,"hz12000":24,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Party","hz60":44,"hz170":44,"hz310":33,"hz600":33,"hz1000":33,"hz3000":33,"hz6000":33,"hz12000":33,"hz14000":44,"hz16000":44,"preamp":33},{"name":"Pop","hz60":29,"hz170":40,"hz310":44,"hz600":45,"hz1000":41,"hz3000":30,"hz6000":28,"hz12000":28,"hz14000":29,"hz16000":29,"preamp":33},{"name":"Reggae","hz60":33,"hz170":33,"hz310":31,"hz600":22,"hz1000":33,"hz3000":43,"hz6000":43,"hz12000":33,"hz14000":33,"hz16000":33,"preamp":33},{"name":"Rock","hz60":45,"hz170":40,"hz310":23,"hz600":19,"hz1000":26,"hz3000":39,"hz6000":47,"hz12000":50,"hz14000":50,"hz16000":50,"preamp":33},{"name":"Soft","hz60":40,"hz170":35,"hz310":30,"hz600":28,"hz1000":30,"hz3000":39,"hz6000":46,"hz12000":48,"hz14000":50,"hz16000":52,"preamp":33},{"name":"Ska","hz60":28,"hz170":24,"hz310":25,"hz600":31,"hz1000":39,"hz3000":42,"hz6000":47,"hz12000":48,"hz14000":50,"hz16000":48,"preamp":33},{"name":"Full Bass","hz60":48,"hz170":48,"hz310":48,"hz600":42,"hz1000":35,"hz3000":25,"hz6000":18,"hz12000":15,"hz14000":14,"hz16000":14,"preamp":33},{"name":"Soft Rock","hz60":39,"hz170":39,"hz310":36,"hz600":31,"hz1000":25,"hz3000":23,"hz6000":26,"hz12000":31,"hz14000":37,"hz16000":47,"preamp":33},{"name":"Full Treble","hz60":16,"hz170":16,"hz310":16,"hz600":25,"hz1000":37,"hz3000":50,"hz6000":58,"hz12000":58,"hz14000":58,"hz16000":60,"preamp":33},{"name":"Full Bass & Treble","hz60":44,"hz170":42,"hz310":33,"hz600":20,"hz1000":24,"hz3000":35,"hz6000":46,"hz12000":50,"hz14000":52,"hz16000":52,"preamp":33},{"name":"Live","hz60":24,"hz170":33,"hz310":39,"hz600":41,"hz1000":42,"hz3000":42,"hz6000":39,"hz12000":37,"hz14000":37,"hz16000":36,"preamp":33},{"name":"Techno","hz60":45,"hz170":42,"hz310":33,"hz600":23,"hz1000":24,"hz3000":33,"hz6000":45,"hz12000":48,"hz14000":48,"hz16000":47,"preamp":33}]}');
 ;// CONCATENATED MODULE: ./js/components/EqualizerWindow/PresetsContextMenu.tsx
 
 
@@ -16214,7 +16682,7 @@ const mapRegionNamesToMatcher = {
   equalizerws: "#equalizer-window.shade"
 };
 const numExIsUsed = skinImages => Boolean(skinImages.DIGIT_0_EX);
-const FALLBACKS = {
+const Skin_FALLBACKS = {
   MAIN_BALANCE_BACKGROUND: "MAIN_VOLUME_BACKGROUND",
   MAIN_BALANCE_THUMB: "MAIN_VOLUME_THUMB",
   MAIN_BALANCE_THUMB_ACTIVE: "MAIN_VOLUME_THUMB_SELECTED",
@@ -16236,7 +16704,7 @@ const getCssRules = (0,lib/* createSelector */.P1)(getSkinImages, getSkinCursors
   }
   const cssRules = [];
   Object.keys(imageSelectors).forEach(imageName => {
-    const imageUrl = skinImages[imageName] || skinImages[FALLBACKS[imageName]];
+    const imageUrl = skinImages[imageName] || skinImages[Skin_FALLBACKS[imageName]];
     if (imageUrl) {
       imageSelectors[imageName].forEach(selector => {
         cssRules.push(`${CSS_PREFIX} ${selector} {background-image: url(${imageUrl})}`);
@@ -16345,7 +16813,7 @@ function getSmoothCssRules(skinImages, upscaled) {
   // Полоски визуализации и графика эквалайзера остаются чёткими.
   `${CSS_PREFIX} canvas {image-rendering: pixelated}`];
   Object.keys(imageSelectors).forEach(imageName => {
-    const imageUrl = skinImages[imageName] || skinImages[FALLBACKS[imageName]];
+    const imageUrl = skinImages[imageName] || skinImages[Skin_FALLBACKS[imageName]];
     const sprite = imageUrl ? upscaled.get(imageUrl) : undefined;
     if (sprite) {
       imageSelectors[imageName].forEach(selector => {
@@ -55043,8 +55511,8 @@ async function parseFile(filePath, options = {}) {
     throw new Error('To load Web API File objects use parseBlob instead. For loading files, you need to import with the "node" condition is set.');
 }
 //# sourceMappingURL=core.js.map
-// EXTERNAL MODULE: ./js/webampLazy.tsx + 156 modules
-var webampLazy = __webpack_require__(9886);
+// EXTERNAL MODULE: ./js/webampLazy.tsx + 157 modules
+var webampLazy = __webpack_require__(6640);
 ;// CONCATENATED MODULE: ./js/webamp.js
 
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
