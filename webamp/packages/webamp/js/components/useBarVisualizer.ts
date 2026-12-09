@@ -141,7 +141,7 @@ export function usePaintBarFrame({
   const paintBar = usePaintBar({ height, renderHeight });
 
   return useCallback(
-    (canvasCtx: CanvasRenderingContext2D) => {
+    (canvasCtx: CanvasRenderingContext2D, steps: number = 1) => {
       analyser.getByteFrequencyData(dataArray);
       const heightMultiplier = renderHeight / 256;
       const xOffset = BAR_WIDTH + PIXEL_DENSITY; // Bar width, plus a pixel of spacing to the right.
@@ -154,16 +154,21 @@ export function usePaintBarFrame({
         }
         amplitude /= end - start;
 
-        // The drop rate should probably be normalized to the rendering FPS, for now assume 60 FPS
-        let barPeak =
-          barPeaks[j] - BAR_PEAK_DROP_RATE * Math.pow(barPeakFrames[j], 2);
-        if (barPeak < amplitude) {
-          barPeak = amplitude;
-          barPeakFrames[j] = 0;
-        } else {
-          barPeakFrames[j] += 1;
+        // Падение пика считается шагами по 1/60 секунды: при отрисовке
+        // 30 раз в секунду на кадр приходится два шага, и пики падают с
+        // той же скоростью, что и при 60 кадрах.
+        let barPeak = barPeaks[j];
+        for (let step = 0; step < steps; step++) {
+          barPeak =
+            barPeaks[j] - BAR_PEAK_DROP_RATE * Math.pow(barPeakFrames[j], 2);
+          if (barPeak < amplitude) {
+            barPeak = amplitude;
+            barPeakFrames[j] = 0;
+          } else {
+            barPeakFrames[j] += 1;
+          }
+          barPeaks[j] = barPeak;
         }
-        barPeaks[j] = barPeak;
 
         paintBar(
           canvasCtx,

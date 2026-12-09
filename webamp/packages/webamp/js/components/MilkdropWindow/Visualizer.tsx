@@ -162,11 +162,19 @@ function Visualizer({ analyser, width, height }: Props) {
       return;
     }
     let animationFrameRequest: number | null = null;
-    const loop = () => {
-      visualizer.render();
+    // Yaamp: не чаще 60 кадров в секунду. На дисплеях 120 Гц иначе
+    // butterchurn рисует вдвое больше кадров, а пресеты анимируются по
+    // прошедшему времени, так что движение от ограничения не замедляется.
+    const minFrameMs = 1000 / 60 - 2;
+    let lastRender = 0;
+    const loop = (time: number) => {
+      if (time - lastRender >= minFrameMs) {
+        lastRender = time;
+        visualizer.render();
+      }
       animationFrameRequest = window.requestAnimationFrame(loop);
     };
-    loop();
+    animationFrameRequest = window.requestAnimationFrame(loop);
     return () => {
       if (animationFrameRequest != null) {
         window.cancelAnimationFrame(animationFrameRequest);

@@ -8541,11 +8541,19 @@ function Visualizer({
       return;
     }
     let animationFrameRequest = null;
-    const loop = () => {
-      visualizer.render();
+    // Yaamp: не чаще 60 кадров в секунду. На дисплеях 120 Гц иначе
+    // butterchurn рисует вдвое больше кадров, а пресеты анимируются по
+    // прошедшему времени, так что движение от ограничения не замедляется.
+    const minFrameMs = 1000 / 60 - 2;
+    let lastRender = 0;
+    const loop = time => {
+      if (time - lastRender >= minFrameMs) {
+        lastRender = time;
+        visualizer.render();
+      }
       animationFrameRequest = window.requestAnimationFrame(loop);
     };
-    loop();
+    animationFrameRequest = window.requestAnimationFrame(loop);
     return () => {
       if (animationFrameRequest != null) {
         window.cancelAnimationFrame(animationFrameRequest);
@@ -10455,7 +10463,7 @@ function usePaintBarFrame({
     height,
     renderHeight
   });
-  return (0,react.useCallback)(canvasCtx => {
+  return (0,react.useCallback)((canvasCtx, steps = 1) => {
     analyser.getByteFrequencyData(dataArray);
     const heightMultiplier = renderHeight / 256;
     const xOffset = BAR_WIDTH + useBarVisualizer_PIXEL_DENSITY; // Bar width, plus a pixel of spacing to the right.
@@ -10468,15 +10476,20 @@ function usePaintBarFrame({
       }
       amplitude /= end - start;
 
-      // The drop rate should probably be normalized to the rendering FPS, for now assume 60 FPS
-      let barPeak = barPeaks[j] - BAR_PEAK_DROP_RATE * Math.pow(barPeakFrames[j], 2);
-      if (barPeak < amplitude) {
-        barPeak = amplitude;
-        barPeakFrames[j] = 0;
-      } else {
-        barPeakFrames[j] += 1;
+      // Падение пика считается шагами по 1/60 секунды: при отрисовке
+      // 30 раз в секунду на кадр приходится два шага, и пики падают с
+      // той же скоростью, что и при 60 кадрах.
+      let barPeak = barPeaks[j];
+      for (let step = 0; step < steps; step++) {
+        barPeak = barPeaks[j] - BAR_PEAK_DROP_RATE * Math.pow(barPeakFrames[j], 2);
+        if (barPeak < amplitude) {
+          barPeak = amplitude;
+          barPeakFrames[j] = 0;
+        } else {
+          barPeakFrames[j] += 1;
+        }
+        barPeaks[j] = barPeak;
       }
-      barPeaks[j] = barPeak;
       paintBar(canvasCtx, j * xOffset, amplitude * heightMultiplier, barPeak * heightMultiplier);
     }
   }, [analyser, barPeakFrames, barPeaks, dataArray, octaveBuckets, paintBar, renderHeight]);
@@ -10491,6 +10504,16 @@ function usePaintBarFrame({
 
 
 const Visualizer_PIXEL_DENSITY = 2;
+
+// Yaamp: визуализация перерисовывается 30 раз в секунду, а не на каждом
+// обновлении экрана (на дисплеях 120 Гц это 120 раз). Каждая перерисовка
+// заставляет систему заново собрать всё прозрачное окно плеера, поэтому
+// частота кадров напрямую определяет нагрузку на процессор и видеокарту.
+const VISUALIZER_FPS = 30;
+const FRAME_MS = 1000 / VISUALIZER_FPS;
+// Падение пиков в анализаторе рассчитано на 60 шагов в секунду.
+const PHYSICS_STEP_MS = 1000 / 60;
+const MAX_PHYSICS_STEPS = 4;
 // Pre-render the background grid
 function preRenderBg(width, height, bgColor, fgColor, windowShade) {
   // Off-screen canvas for pre-rendering the background
@@ -10549,7 +10572,7 @@ function Visualizer_Visualizer({
     height,
     renderHeight
   });
-  const paintFrame = (0,react.useCallback)(canvasCtx => {
+  const paintFrame = (0,react.useCallback)((canvasCtx, steps) => {
     if (status !== MEDIA_STATUS.PLAYING) {
       return;
     }
@@ -10567,7 +10590,7 @@ function Visualizer_Visualizer({
         break;
       case VISUALIZERS.BAR:
         canvasCtx.drawImage(bgCanvas, 0, 0);
-        paintBarFrame(canvasCtx);
+        paintBarFrame(canvasCtx, steps);
         break;
       default:
         canvasCtx.clearRect(0, 0, width, height);
@@ -10583,19 +10606,43 @@ function Visualizer_Visualizer({
       return;
     }
     canvasCtx.imageSmoothingEnabled = false;
+
+    // Пока ничего не играет, картинка не меняется: цикл не нужен.
+    if (status !== MEDIA_STATUS.PLAYING) {
+      return;
+    }
+    if (style === VISUALIZERS.NONE && !dummyVizData) {
+      canvasCtx.clearRect(0, 0, width, height);
+      return;
+    }
+    let timeout = null;
     let animationRequest = null;
-    // Kick off the animation loop
-    const loop = () => {
-      paintFrame(canvasCtx);
-      animationRequest = window.requestAnimationFrame(loop);
+    let lastTime = performance.now();
+    let pendingMs = 0;
+    const tick = () => {
+      animationRequest = null;
+      const now = performance.now();
+      pendingMs += now - lastTime;
+      lastTime = now;
+      const steps = Math.min(MAX_PHYSICS_STEPS, Math.max(1, Math.floor(pendingMs / PHYSICS_STEP_MS)));
+      pendingMs = Math.max(0, Math.min(pendingMs - steps * PHYSICS_STEP_MS, PHYSICS_STEP_MS));
+      paintFrame(canvasCtx, steps);
+      // Ждём почти до следующего кадра и рисуем синхронно с экраном.
+      timeout = window.setTimeout(() => {
+        timeout = null;
+        animationRequest = window.requestAnimationFrame(tick);
+      }, FRAME_MS - 8);
     };
-    loop();
+    tick();
     return () => {
+      if (timeout != null) {
+        window.clearTimeout(timeout);
+      }
       if (animationRequest != null) {
         window.cancelAnimationFrame(animationRequest);
       }
     };
-  }, [canvas, paintFrame]);
+  }, [canvas, paintFrame, status, style, dummyVizData, width, height]);
   return /*#__PURE__*/(0,jsx_runtime.jsx)("canvas", {
     id: "visualizer",
     ref: setCanvas,

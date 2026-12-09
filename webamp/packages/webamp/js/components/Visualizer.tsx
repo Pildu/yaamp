@@ -9,6 +9,16 @@ import { VISUALIZERS, MEDIA_STATUS } from "../constants";
 
 const PIXEL_DENSITY = 2;
 
+// Yaamp: визуализация перерисовывается 30 раз в секунду, а не на каждом
+// обновлении экрана (на дисплеях 120 Гц это 120 раз). Каждая перерисовка
+// заставляет систему заново собрать всё прозрачное окно плеера, поэтому
+// частота кадров напрямую определяет нагрузку на процессор и видеокарту.
+const VISUALIZER_FPS = 30;
+const FRAME_MS = 1000 / VISUALIZER_FPS;
+// Падение пиков в анализаторе рассчитано на 60 шагов в секунду.
+const PHYSICS_STEP_MS = 1000 / 60;
+const MAX_PHYSICS_STEPS = 4;
+
 type Props = {
   analyser: AnalyserNode;
 };
@@ -86,7 +96,7 @@ function Visualizer({ analyser }: Props) {
   const paintBar = usePaintBar({ height, renderHeight });
 
   const paintFrame = useCallback(
-    (canvasCtx: CanvasRenderingContext2D) => {
+    (canvasCtx: CanvasRenderingContext2D, steps: number) => {
       if (status !== MEDIA_STATUS.PLAYING) {
         return;
       }
@@ -104,7 +114,7 @@ function Visualizer({ analyser }: Props) {
           break;
         case VISUALIZERS.BAR:
           canvasCtx.drawImage(bgCanvas, 0, 0);
-          paintBarFrame(canvasCtx);
+          paintBarFrame(canvasCtx, steps);
           break;
         default:
           canvasCtx.clearRect(0, 0, width, height);
@@ -135,20 +145,47 @@ function Visualizer({ analyser }: Props) {
     }
     canvasCtx.imageSmoothingEnabled = false;
 
+    // Пока ничего не играет, картинка не меняется: цикл не нужен.
+    if (status !== MEDIA_STATUS.PLAYING) {
+      return;
+    }
+    if (style === VISUALIZERS.NONE && !dummyVizData) {
+      canvasCtx.clearRect(0, 0, width, height);
+      return;
+    }
+
+    let timeout: number | null = null;
     let animationRequest: number | null = null;
-    // Kick off the animation loop
-    const loop = () => {
-      paintFrame(canvasCtx);
-      animationRequest = window.requestAnimationFrame(loop);
+    let lastTime = performance.now();
+    let pendingMs = 0;
+    const tick = () => {
+      animationRequest = null;
+      const now = performance.now();
+      pendingMs += now - lastTime;
+      lastTime = now;
+      const steps = Math.min(
+        MAX_PHYSICS_STEPS,
+        Math.max(1, Math.floor(pendingMs / PHYSICS_STEP_MS))
+      );
+      pendingMs = Math.max(0, Math.min(pendingMs - steps * PHYSICS_STEP_MS, PHYSICS_STEP_MS));
+      paintFrame(canvasCtx, steps);
+      // Ждём почти до следующего кадра и рисуем синхронно с экраном.
+      timeout = window.setTimeout(() => {
+        timeout = null;
+        animationRequest = window.requestAnimationFrame(tick);
+      }, FRAME_MS - 8);
     };
-    loop();
+    tick();
 
     return () => {
+      if (timeout != null) {
+        window.clearTimeout(timeout);
+      }
       if (animationRequest != null) {
         window.cancelAnimationFrame(animationRequest);
       }
     };
-  }, [canvas, paintFrame]);
+  }, [canvas, paintFrame, status, style, dummyVizData, width, height]);
 
   return (
     <canvas
