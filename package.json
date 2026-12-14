@@ -86,10 +86,19 @@
     },
     "afterPack": "./scripts/after-pack.js",
     "pkg": {
-      "isRelocatable": false
+      "isRelocatable": false,
+      "allowAnywhere": false,
+      "allowCurrentUserHome": false,
+      "allowRootDirectory": true
     },
     "mac": {
       "category": "public.app-category.music",
+      "extraResources": [
+        {
+          "from": "res/app-update.yml",
+          "to": "app-update.yml"
+        }
+      ],
       "target": [
         "pkg",
         "zip"
@@ -104,7 +113,8 @@
         "AppImage",
         "deb"
       ],
-      "category": "AudioVideo"
+      "category": "AudioVideo",
+      "icon": "res/linux-icons"
     },
     "publish": {
       "provider": "github",

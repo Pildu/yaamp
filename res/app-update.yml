@@ -1,0 +1,4 @@
+owner: Pildu
+repo: yaamp
+provider: github
+updaterCacheDirName: yaamp-updater
