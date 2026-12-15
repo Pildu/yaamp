@@ -69,6 +69,7 @@ async function restoreSavedLayout() {
       webamp.store.dispatch({ type: 'SET_TRANSITION', mode: settings.transition });
     }
     applySavedWindows(webamp.store, settings.windows);
+    restoreMediaSettings(settings);
 
     await ipcRenderer.invoke('movingWindowStarted');
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -99,6 +100,43 @@ ipcRenderer.on('lockWindow', () => {
   }
 });
 
+// Громкость, баланс и повтор переживают перезапуск (#2). Shuffle не
+// восстанавливаем: в Yaamp он перемешивает сам плейлист.
+function restoreMediaSettings(settings: any) {
+  const { store } = webamp;
+  if (typeof settings.volume === 'number') {
+    store.dispatch({ type: 'SET_VOLUME', volume: Math.max(0, Math.min(100, Math.round(settings.volume))) });
+  }
+  if (typeof settings.balance === 'number') {
+    store.dispatch({ type: 'SET_BALANCE', balance: Math.max(-100, Math.min(100, Math.round(settings.balance))) });
+  }
+  if (typeof settings.repeat === 'boolean' && settings.repeat !== store.getState().media.repeat) {
+    store.dispatch({ type: 'TOGGLE_REPEAT' });
+  }
+}
+
+// Ползунок громкости шлёт много изменений подряд: пишем на диск, когда он
+// остановился.
+function persistMediaSettings() {
+  const pick = () => {
+    const { volume, balance, repeat } = webamp.store.getState().media;
+    return { volume, balance, repeat };
+  };
+  let last = pick();
+  let timer: number | undefined;
+  webamp.store.subscribe(() => {
+    const next = pick();
+    if (next.volume === last.volume && next.balance === last.balance && next.repeat === last.repeat) {
+      return;
+    }
+    last = next;
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      ipcRenderer.invoke('setMediaSettings', last).catch(() => {});
+    }, 400);
+  });
+}
+
 // Сохраняет видимость окон при любом её изменении: кнопки EQ/PL, крестики
 // окон, контекстное меню, хоткеи. Раньше часть этих путей состояние не
 // сохраняла, и закрытые окна открывались снова после перезапуска (#82).
@@ -127,7 +165,10 @@ webamp.renderWhenReady(document.getElementById('app')).then(() => {
   // кнопки панели задач) не должна оставлять окна в раскладке по умолчанию.
   // Подписку на видимость ставим после восстановления, чтобы раскладка по
   // умолчанию не перезаписала сохранённую.
-  restoreSavedLayout().then(persistWindowVisibility);
+  restoreSavedLayout().then(() => {
+    persistWindowVisibility();
+    persistMediaSettings();
+  });
   try {
     window.webampRendered();
   } catch (error) {

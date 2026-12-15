@@ -157,6 +157,22 @@ function registerAppHandlers() {
     return true;
   });
 
+  // Громкость, баланс и повтор: восстанавливаются при запуске (#2).
+  ipcMain.handle('setMediaSettings', async (event, data) => {
+    const settings = userData.settingsData;
+    if (Number.isFinite(data?.volume)) {
+      settings.volume = Math.max(0, Math.min(100, Math.round(data.volume)));
+    }
+    if (Number.isFinite(data?.balance)) {
+      settings.balance = Math.max(-100, Math.min(100, Math.round(data.balance)));
+    }
+    if (typeof data?.repeat === 'boolean') {
+      settings.repeat = data.repeat;
+    }
+    userData.saveSettings();
+    return true;
+  });
+
   ipcMain.handle('setEqAuto', async (event, data) => {
     userData.settingsData.eqAuto = !!data.enabled;
     userData.saveSettings();
